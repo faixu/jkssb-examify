@@ -8,7 +8,8 @@ export type CategoryId =
   | 'science'
   | 'cs'
   | 'history'
-  | 'current_affairs';
+  | 'current_affairs'
+  | 'jkpsi';
 
 export type Difficulty = 'beginner' | 'intermediate' | 'advanced';
 

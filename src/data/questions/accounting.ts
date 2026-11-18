@@ -2172,36 +2172,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-145",
-    "categoryId": "accounting",
-    "question": "A journal voucher (Transfer Voucher) is primarily used to record which type of transaction?",
-    "answer": "Non-cash transactions and year-end adjusting entries",
-    "options": [
-      "Non-cash transactions and year-end adjusting entries",
-      "Cash deposits into the bank current account",
-      "Cash withdrawals by the proprietor for personal use",
-      "Direct cash sales over the counter"
-    ],
-    "explanation": "Transfer vouchers document credit sales/purchases of assets, depreciation, rectification, and non-cash adjustments.",
-    "tip": "Transfer Voucher = Non-cash adjustment.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-146",
-    "categoryId": "accounting",
-    "question": "In a voucher system, an external source document like an invoice from supplier \"M/s ABC\" is termed as:",
-    "answer": "Supporting Voucher",
-    "options": [
-      "Supporting Voucher",
-      "Primary Journal Voucher",
-      "Contra Voucher",
-      "Petty Cash Cheque"
-    ],
-    "explanation": "Supporting vouchers are third-party documentary evidences (invoices, receipts, challans) attached to internal vouchers.",
-    "tip": "Supporting voucher = External source evidence.",
-    "difficulty": "beginner"
-  },
-  {
     "id": "acc-147",
     "categoryId": "accounting",
     "question": "A cheque of ₹5110 deposited into the bank was credited by the bank but not entered in the Cash Book. To reconcile starting from Cash Book balance, we must:",
@@ -2232,36 +2202,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-149",
-    "categoryId": "accounting",
-    "question": "What does a credit balance as per the Bank Pass Book signify?",
-    "answer": "A favourable deposit balance belonging to the customer",
-    "options": [
-      "A favourable deposit balance belonging to the customer",
-      "A dishonored cheque",
-      "An error in the trial balance",
-      "An overdraft owed by the customer to the bank"
-    ],
-    "explanation": "From the bank's perspective, customer deposits are a liability (credit). Hence, Pass Book credit = Favourable deposit.",
-    "tip": "Pass Book Credit = Favourable balance; Debit = Overdraft.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-150",
-    "categoryId": "accounting",
-    "question": "When starting BRS with \"Overdraft as per Pass Book\", cheques issued but not presented should be:",
-    "answer": "Deducted from the overdraft balance",
-    "options": [
-      "Deducted from the overdraft balance",
-      "Ignored completely",
-      "Added to the overdraft balance",
-      "Posted to Suspense Account"
-    ],
-    "explanation": "Cheques issued but not presented decrease the overdraft as per Cash Book. Thus, deduct from Pass Book overdraft to reach Cash Book.",
-    "tip": "Reverse normal rule when starting with Overdraft as per Pass Book.",
-    "difficulty": "advanced"
-  },
-  {
     "id": "acc-151",
     "categoryId": "accounting",
     "question": "Partners X and Y contribute ₹52000 and ₹56500 as capital without any partnership deed. If the firm earns a profit of ₹26000, how is it divided?",
@@ -2274,66 +2214,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     ],
     "explanation": "Section 13(b) of the Partnership Act 1932 states that without a partnership deed, profits must be shared equally.",
     "tip": "No deed = Equal profit sharing regardless of capital.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-152",
-    "categoryId": "accounting",
-    "question": "In a partnership, interest on a partner's loan is considered as:",
-    "answer": "A charge against profits (debited to Profit & Loss Account)",
-    "options": [
-      "A charge against profits (debited to Profit & Loss Account)",
-      "A capital receipt credited to partner equity",
-      "An appropriation of profits (debited to P&L Appropriation Account)",
-      "A transfer to General Reserve"
-    ],
-    "explanation": "Interest on partner loan is a business expense payable regardless of profit or loss, so it is debited to P&L Account.",
-    "tip": "Partner loan interest = Charge against profit.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-153",
-    "categoryId": "accounting",
-    "question": "Under the Fluctuating Capital method of partnership accounting, which of the following is credited to Partner's Capital Account?",
-    "answer": "Interest on Capital and Share of Profit",
-    "options": [
-      "Drawings and Interest on Drawings",
-      "Interest on Capital and Share of Profit",
-      "Share of Net Loss",
-      "Purchase of office equipment"
-    ],
-    "explanation": "Items that increase the partner's claim (capital introduced, interest on capital, salary, profit share) are credited.",
-    "tip": "Partner Capital Credit: Additions, Interest on Capital, Profits.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-154",
-    "categoryId": "accounting",
-    "question": "When a new partner brings premium for goodwill in cash upon admission, it is shared by old partners in their:",
-    "answer": "Sacrificing Ratio",
-    "options": [
-      "Sacrificing Ratio",
-      "Capital Ratio",
-      "New Profit Sharing Ratio",
-      "Old Profit Sharing Ratio"
-    ],
-    "explanation": "Goodwill premium compensates old partners for the portion of profit share sacrificed, so it is credited in the sacrificing ratio.",
-    "tip": "Goodwill premium credited in Sacrificing Ratio.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-155",
-    "categoryId": "accounting",
-    "question": "In which book of account are nominal accounts closed at the end of the financial year by transferring to Trading and P&L Account?",
-    "answer": "Ledger",
-    "options": [
-      "Trial Balance",
-      "Journal Proper",
-      "Cash Book",
-      "Ledger"
-    ],
-    "explanation": "All nominal accounts (revenues and expenses) in the ledger are closed at year-end by transfer to Trading/P&L.",
-    "tip": "Nominal accounts close into Trading & P&L.",
     "difficulty": "beginner"
   },
   {
@@ -2352,66 +2232,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-157",
-    "categoryId": "accounting",
-    "question": "Which column of a Three-Column Cash Book is totaled but NEVER balanced?",
-    "answer": "Discount columns (Discount Allowed and Discount Received)",
-    "options": [
-      "Discount columns (Discount Allowed and Discount Received)",
-      "Ledger Folio column",
-      "Bank column",
-      "Cash column"
-    ],
-    "explanation": "Discount columns are totaled and transferred directly to Discount Allowed A/c (debit) and Discount Received A/c (credit).",
-    "tip": "Discount columns are totaled, not balanced.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-158",
-    "categoryId": "accounting",
-    "question": "What is the primary duty of an independent statutory auditor under the Companies Act?",
-    "answer": "To report whether financial statements give a true and fair view of the state of affairs",
-    "options": [
-      "To report whether financial statements give a true and fair view of the state of affairs",
-      "To maintain daily petty cash registers for the client",
-      "To determine the market share price of company stock",
-      "To guarantee complete recovery of bad debts"
-    ],
-    "explanation": "The auditor provides an objective professional opinion on the truth and fairness of financial statements.",
-    "tip": "Auditor reports a \"True and Fair View\".",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-159",
-    "categoryId": "accounting",
-    "question": "Verification of an asset involves confirming which three essential aspects?",
-    "answer": "Existence, Ownership/Title, and Proper Valuation",
-    "options": [
-      "Purchase price, invoice number, and delivery date",
-      "Vendor identity, payment receipt, and check counterfoil",
-      "Daily physical counting, insurance status, and resale broker",
-      "Existence, Ownership/Title, and Proper Valuation"
-    ],
-    "explanation": "Verification checks existence, ownership/title, lack of encumbrance, and correct valuation on the balance sheet.",
-    "tip": "Verification = Existence + Ownership + Valuation.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-160",
-    "categoryId": "accounting",
-    "question": "An auditor issues a \"Disclaimer of Opinion\" when:",
-    "answer": "The auditor is unable to obtain sufficient appropriate audit evidence due to severe scope limitation",
-    "options": [
-      "The auditor is unable to obtain sufficient appropriate audit evidence due to severe scope limitation",
-      "Minor arithmetical errors are detected in petty cash",
-      "The internal audit team was appointed by the board",
-      "The company earns record high operating profits"
-    ],
-    "explanation": "A disclaimer is issued when scope limitations prevent forming an opinion on financial statements as a whole.",
-    "tip": "Disclaimer = Scope limitation prevents forming an opinion.",
-    "difficulty": "advanced"
-  },
-  {
     "id": "acc-161",
     "categoryId": "accounting",
     "question": "An amount of ₹1075 received from debtor \"Mr. A\" was correctly entered in Cash Book but omitted from Mr. A's ledger. What type of error is this?",
@@ -2425,21 +2245,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "explanation": "Omission from only one ledger account creates an error of partial omission, causing the trial balance to disagree.",
     "tip": "Partial omission causes trial balance disagreement.",
     "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-162",
-    "categoryId": "accounting",
-    "question": "Which of the following errors is classified as a \"Compensating Error\"?",
-    "answer": "An over-debit of ₹500 in one account offset by an over-credit of ₹500 in an unrelated account",
-    "options": [
-      "Posting ₹450 as ₹540 in the same ledger account",
-      "An over-debit of ₹500 in one account offset by an over-credit of ₹500 in an unrelated account",
-      "Failing to record a sales transaction in both books",
-      "Treating factory plant repairs as plant acquisition"
-    ],
-    "explanation": "Compensating errors occur when two independent mistakes neutralize each other so trial balance totals still balance.",
-    "tip": "Compensating errors offset each other.",
-    "difficulty": "beginner"
   },
   {
     "id": "acc-163",
@@ -2472,36 +2277,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-165",
-    "categoryId": "accounting",
-    "question": "Carriage Outwards (freight on sales to customers) is recorded in which account?",
-    "answer": "Debit side of Profit and Loss Account",
-    "options": [
-      "Debit side of Profit and Loss Account",
-      "Balance sheet Current Assets",
-      "Debit side of Trading Account",
-      "Credit side of Trading Account"
-    ],
-    "explanation": "Carriage Outward is an indirect selling and distribution expense, debited to Profit and Loss Account (Carriage Inward goes to Trading).",
-    "tip": "Carriage Inward = Trading; Carriage Outward = P&L.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-166",
-    "categoryId": "accounting",
-    "question": "In marshalling a balance sheet under the \"Order of Permanence\", which asset is presented first?",
-    "answer": "Land and Buildings (Fixed Assets)",
-    "options": [
-      "Land and Buildings (Fixed Assets)",
-      "Cash in Hand",
-      "Sundry Debtors",
-      "Marketable Securities"
-    ],
-    "explanation": "Order of permanence places the most permanent fixed assets (Land/Buildings) first and liquid assets (Cash) last.",
-    "tip": "Order of Permanence = Fixed assets first.",
-    "difficulty": "beginner"
-  },
-  {
     "id": "acc-167",
     "categoryId": "accounting",
     "question": "In single-entry accounting, if Closing Capital is ₹83500, Drawings ₹10000, Fresh Capital ₹5000, and Opening Capital ₹50000, what is Net Profit?",
@@ -2515,186 +2290,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "explanation": "Net Profit = Closing Capital + Drawings - Additional Capital - Opening Capital.",
     "tip": "Profit = (Closing Capital + Drawings) - (Opening Capital + Fresh Capital).",
     "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-168",
-    "categoryId": "accounting",
-    "question": "The statement prepared in single-entry bookkeeping to determine capital at the beginning or end of the year is called:",
-    "answer": "Statement of Affairs",
-    "options": [
-      "Income Statement",
-      "Statement of Affairs",
-      "Balance Sheet",
-      "Trial Balance"
-    ],
-    "explanation": "A Statement of Affairs lists assets and liabilities from incomplete records to calculate capital as a balancing figure.",
-    "tip": "Statement of Affairs = Single-entry equivalent of Balance Sheet.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-169",
-    "categoryId": "accounting",
-    "question": "What does \"Social Audit\" assess in public governance and corporate operations?",
-    "answer": "Social impact, ethical governance, community benefit, and scheme delivery",
-    "options": [
-      "Accuracy of income tax deductions under Section 80C",
-      "Stock market dividend yields of public enterprises",
-      "Social impact, ethical governance, community benefit, and scheme delivery",
-      "Physical wear and tear of computing hardware"
-    ],
-    "explanation": "Social audit evaluates an organization's performance in meeting social responsibility, public welfare, and community commitments.",
-    "tip": "Social Audit = Impact on society & public welfare.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-170",
-    "categoryId": "accounting",
-    "question": "The Public Financial Management System (PFMS) operates under the administrative control of which authority?",
-    "answer": "Controller General of Accounts (CGA), Department of Expenditure, Ministry of Finance",
-    "options": [
-      "Controller General of Accounts (CGA), Department of Expenditure, Ministry of Finance",
-      "Chairman, Central Board of Direct Taxes (CBDT)",
-      "Comptroller and Auditor General of India (CAG)",
-      "Governor, Reserve Bank of India"
-    ],
-    "explanation": "PFMS is developed and implemented by the Office of Controller General of Accounts (CGA), Ministry of Finance.",
-    "tip": "PFMS is managed by CGA, Ministry of Finance.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-171",
-    "categoryId": "accounting",
-    "question": "Which constitutional fund under Article 266(1) receives all government revenues, loans raised, and loan recoveries?",
-    "answer": "Consolidated Fund of India",
-    "options": [
-      "Consolidated Fund of India",
-      "Contingency Fund of India",
-      "Public Account of India",
-      "National Disaster Response Fund"
-    ],
-    "explanation": "Article 266(1) establishes the Consolidated Fund. No money can be appropriated from it except by law enacted by Parliament.",
-    "tip": "Consolidated Fund = Article 266(1).",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-172",
-    "categoryId": "accounting",
-    "question": "Under Article 267 of the Indian Constitution, the Contingency Fund of India is held at the disposal of:",
-    "answer": "The President of India",
-    "options": [
-      "The Speaker of the Lok Sabha",
-      "The President of India",
-      "The Comptroller and Auditor General",
-      "The Prime Minister of India"
-    ],
-    "explanation": "The Contingency Fund is held by the President to meet unforeseen urgent expenses pending legislative sanction.",
-    "tip": "Contingency Fund = President of India (Article 267).",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-173",
-    "categoryId": "accounting",
-    "question": "Public moneys held by the government as banker/custodian (like Provident Funds and judicial deposits) are credited to:",
-    "answer": "Public Account of India (Article 266(2))",
-    "options": [
-      "Public Account of India (Article 266(2))",
-      "Consolidated Fund of India",
-      "Prime Minister Relief Fund",
-      "Contingency Fund of India"
-    ],
-    "explanation": "Article 266(2) governs the Public Account where government acts as a trustee or banker.",
-    "tip": "Public Account = Article 266(2).",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-174",
-    "categoryId": "accounting",
-    "question": "The audit reports of the Comptroller and Auditor General (CAG) relating to the accounts of the Union are submitted under Article 151 to:",
-    "answer": "The President of India (who causes them to be laid before Parliament)",
-    "options": [
-      "The Central Vigilance Commissioner",
-      "The President of India (who causes them to be laid before Parliament)",
-      "The Chief Justice of India",
-      "The Prime Minister directly"
-    ],
-    "explanation": "Under Article 151(1), CAG reports on Union accounts are submitted to the President, who lays them before both Houses of Parliament.",
-    "tip": "CAG reports go to the President / Governor.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-175",
-    "categoryId": "accounting",
-    "question": "Under the Income Tax Act, 1961, what is the term for the financial year immediately following the Previous Year in which income is assessed?",
-    "answer": "Assessment Year",
-    "options": [
-      "Assessment Year",
-      "Base Year",
-      "Calendar Year",
-      "Previous Year"
-    ],
-    "explanation": "Income earned during the Previous Year is assessed and taxed during the Assessment Year.",
-    "tip": "Income earned in Previous Year; taxed in Assessment Year.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-176",
-    "categoryId": "accounting",
-    "question": "On an intra-state supply of goods within Jammu and Kashmir, which components of GST are levied?",
-    "answer": "CGST and SGST (or UTGST)",
-    "options": [
-      "CGST and SGST (or UTGST)",
-      "Customs Duty and Excise",
-      "IGST only",
-      "Service Tax and VAT"
-    ],
-    "explanation": "Intra-state transactions attract Central GST (CGST) and State/UT GST (SGST/UTGST) in equal proportions.",
-    "tip": "Intra-state = CGST + SGST; Inter-state = IGST.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-177",
-    "categoryId": "accounting",
-    "question": "The GST Council is a constitutional body established under which Article of the Constitution of India?",
-    "answer": "Article 279A",
-    "options": [
-      "Article 280",
-      "Article 246A",
-      "Article 269A",
-      "Article 279A"
-    ],
-    "explanation": "Article 279A, added by the 101st Amendment, establishes the GST Council chaired by the Union Finance Minister.",
-    "tip": "GST Council = Article 279A.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-178",
-    "categoryId": "accounting",
-    "question": "What is the purpose of Input Tax Credit (ITC) under GST law?",
-    "answer": "To prevent the cascading effect of taxation (tax on tax) across the supply chain",
-    "options": [
-      "To prevent the cascading effect of taxation (tax on tax) across the supply chain",
-      "To provide direct cash subsidies to manufacturers",
-      "To exempt luxury services from corporate tax",
-      "To eliminate customs tariffs on foreign imports"
-    ],
-    "explanation": "ITC allows offsetting taxes paid on inputs against taxes due on output supplies, ensuring tax is levied only on value addition.",
-    "tip": "ITC eliminates tax cascading.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-179",
-    "categoryId": "accounting",
-    "question": "Under Section 80D of the Income Tax Act, 1961, deductions are allowed for:",
-    "answer": "Medical insurance premium paid for self, family, and parents",
-    "options": [
-      "Repayment of housing loan principal",
-      "Interest on higher education loans",
-      "Medical insurance premium paid for self, family, and parents",
-      "Investments in Public Provident Fund (PPF)"
-    ],
-    "explanation": "Section 80D provides tax relief on health insurance premiums paid for self, spouse, children, and senior citizen parents.",
-    "tip": "Section 80D = Health insurance deductions.",
-    "difficulty": "beginner"
   },
   {
     "id": "acc-180",
@@ -2712,96 +2307,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-181",
-    "categoryId": "accounting",
-    "question": "A budget that is designed to remain unchanged regardless of the volume of output actually produced is called a:",
-    "answer": "Fixed Budget",
-    "options": [
-      "Zero-Based Budget",
-      "Flexible Budget",
-      "Master Budget",
-      "Fixed Budget"
-    ],
-    "explanation": "A fixed budget is prepared for a single predetermined level of operational activity.",
-    "tip": "Fixed budget does not adjust for volume.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-182",
-    "categoryId": "accounting",
-    "question": "In marginal costing, if Selling Price is ₹50, Variable Cost is ₹30, and Fixed Costs are ₹100000, what is the Break-Even Point in units?",
-    "answer": "5,000 units",
-    "options": [
-      "2,000 units",
-      "5,000 units",
-      "10,000 units",
-      "20,000 units"
-    ],
-    "explanation": "Contribution = SP - VC = 50 - 30 = ₹20. BEP (units) = Fixed Costs / Contribution per unit = 100,000 / 20 = 5,000 units.",
-    "tip": "BEP = Fixed Cost / Contribution per unit.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-183",
-    "categoryId": "accounting",
-    "question": "What is the P/V ratio if sales are ₹200000 and contribution is ₹80000?",
-    "answer": "40%",
-    "options": [
-      "25%",
-      "40%",
-      "50%",
-      "60%"
-    ],
-    "explanation": "P/V Ratio = (Contribution / Sales) × 100 = (80,000 / 200,000) × 100 = 40%.",
-    "tip": "P/V ratio = Contribution / Sales × 100.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-184",
-    "categoryId": "accounting",
-    "question": "Indian Accounting Standards (Ind AS) are formulated by the ICAI and converged with:",
-    "answer": "International Financial Reporting Standards (IFRS)",
-    "options": [
-      "US Generally Accepted Accounting Principles (US GAAP)",
-      "United Nations System of National Accounts",
-      "Basel III Banking Norms",
-      "International Financial Reporting Standards (IFRS)"
-    ],
-    "explanation": "Ind AS standards are converged with IFRS, enabling global comparability of Indian corporate statements.",
-    "tip": "Ind AS is converged with IFRS.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-185",
-    "categoryId": "accounting",
-    "question": "The investigative discipline that examines financial evidence for embezzlement, bribery, and court litigation is:",
-    "answer": "Forensic Accounting",
-    "options": [
-      "Forensic Accounting",
-      "Cost Accounting",
-      "Inflation Accounting",
-      "Social Accounting"
-    ],
-    "explanation": "Forensic accounting combines accounting, auditing, and investigative legal skills to detect fraud and support prosecution.",
-    "tip": "Forensic Accounting = Investigative accounting for fraud.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-186",
-    "categoryId": "accounting",
-    "question": "Under MCA rules for computerized accounting software, an \"Audit Trail\" feature must:",
-    "answer": "Record an immutable log of every edit, alteration, and deletion with date, time, and user ID",
-    "options": [
-      "Record an immutable log of every edit, alteration, and deletion with date, time, and user ID",
-      "Send quarterly tax summaries to the central registry",
-      "Automatically delete audit records after 90 days",
-      "Block all credit sales to customers"
-    ],
-    "explanation": "The audit trail mandate ensures traceability of all accounting entries to prevent retrospective fraud and tampering.",
-    "tip": "Audit Trail tracks all transaction modifications.",
-    "difficulty": "intermediate"
-  },
-  {
     "id": "acc-187",
     "categoryId": "accounting",
     "question": "Which voucher is prepared when cash of ₹1350 is paid for office electricity expense?",
@@ -2814,36 +2319,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     ],
     "explanation": "Payment vouchers (Debit Vouchers) are prepared to record cash or cheque disbursements with supporting bills.",
     "tip": "Debit Voucher = Cash outflow.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-188",
-    "categoryId": "accounting",
-    "question": "A journal voucher (Transfer Voucher) is primarily used to record which type of transaction?",
-    "answer": "Non-cash transactions and year-end adjusting entries",
-    "options": [
-      "Direct cash sales over the counter",
-      "Non-cash transactions and year-end adjusting entries",
-      "Cash withdrawals by the proprietor for personal use",
-      "Cash deposits into the bank current account"
-    ],
-    "explanation": "Transfer vouchers document credit sales/purchases of assets, depreciation, rectification, and non-cash adjustments.",
-    "tip": "Transfer Voucher = Non-cash adjustment.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-189",
-    "categoryId": "accounting",
-    "question": "In a voucher system, an external source document like an invoice from supplier \"M/s ABC\" is termed as:",
-    "answer": "Supporting Voucher",
-    "options": [
-      "Contra Voucher",
-      "Petty Cash Cheque",
-      "Primary Journal Voucher",
-      "Supporting Voucher"
-    ],
-    "explanation": "Supporting vouchers are third-party documentary evidences (invoices, receipts, challans) attached to internal vouchers.",
-    "tip": "Supporting voucher = External source evidence.",
     "difficulty": "beginner"
   },
   {
@@ -2877,36 +2352,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-192",
-    "categoryId": "accounting",
-    "question": "What does a credit balance as per the Bank Pass Book signify?",
-    "answer": "A favourable deposit balance belonging to the customer",
-    "options": [
-      "An overdraft owed by the customer to the bank",
-      "An error in the trial balance",
-      "A dishonored cheque",
-      "A favourable deposit balance belonging to the customer"
-    ],
-    "explanation": "From the bank's perspective, customer deposits are a liability (credit). Hence, Pass Book credit = Favourable deposit.",
-    "tip": "Pass Book Credit = Favourable balance; Debit = Overdraft.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-193",
-    "categoryId": "accounting",
-    "question": "When starting BRS with \"Overdraft as per Pass Book\", cheques issued but not presented should be:",
-    "answer": "Deducted from the overdraft balance",
-    "options": [
-      "Deducted from the overdraft balance",
-      "Ignored completely",
-      "Posted to Suspense Account",
-      "Added to the overdraft balance"
-    ],
-    "explanation": "Cheques issued but not presented decrease the overdraft as per Cash Book. Thus, deduct from Pass Book overdraft to reach Cash Book.",
-    "tip": "Reverse normal rule when starting with Overdraft as per Pass Book.",
-    "difficulty": "advanced"
-  },
-  {
     "id": "acc-194",
     "categoryId": "accounting",
     "question": "Partners X and Y contribute ₹88000 and ₹41000 as capital without any partnership deed. If the firm earns a profit of ₹44000, how is it divided?",
@@ -2919,66 +2364,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     ],
     "explanation": "Section 13(b) of the Partnership Act 1932 states that without a partnership deed, profits must be shared equally.",
     "tip": "No deed = Equal profit sharing regardless of capital.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-195",
-    "categoryId": "accounting",
-    "question": "In a partnership, interest on a partner's loan is considered as:",
-    "answer": "A charge against profits (debited to Profit & Loss Account)",
-    "options": [
-      "A charge against profits (debited to Profit & Loss Account)",
-      "An appropriation of profits (debited to P&L Appropriation Account)",
-      "A transfer to General Reserve",
-      "A capital receipt credited to partner equity"
-    ],
-    "explanation": "Interest on partner loan is a business expense payable regardless of profit or loss, so it is debited to P&L Account.",
-    "tip": "Partner loan interest = Charge against profit.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-196",
-    "categoryId": "accounting",
-    "question": "Under the Fluctuating Capital method of partnership accounting, which of the following is credited to Partner's Capital Account?",
-    "answer": "Interest on Capital and Share of Profit",
-    "options": [
-      "Purchase of office equipment",
-      "Share of Net Loss",
-      "Drawings and Interest on Drawings",
-      "Interest on Capital and Share of Profit"
-    ],
-    "explanation": "Items that increase the partner's claim (capital introduced, interest on capital, salary, profit share) are credited.",
-    "tip": "Partner Capital Credit: Additions, Interest on Capital, Profits.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-197",
-    "categoryId": "accounting",
-    "question": "When a new partner brings premium for goodwill in cash upon admission, it is shared by old partners in their:",
-    "answer": "Sacrificing Ratio",
-    "options": [
-      "Sacrificing Ratio",
-      "Capital Ratio",
-      "New Profit Sharing Ratio",
-      "Old Profit Sharing Ratio"
-    ],
-    "explanation": "Goodwill premium compensates old partners for the portion of profit share sacrificed, so it is credited in the sacrificing ratio.",
-    "tip": "Goodwill premium credited in Sacrificing Ratio.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-198",
-    "categoryId": "accounting",
-    "question": "In which book of account are nominal accounts closed at the end of the financial year by transferring to Trading and P&L Account?",
-    "answer": "Ledger",
-    "options": [
-      "Journal Proper",
-      "Ledger",
-      "Trial Balance",
-      "Cash Book"
-    ],
-    "explanation": "All nominal accounts (revenues and expenses) in the ledger are closed at year-end by transfer to Trading/P&L.",
-    "tip": "Nominal accounts close into Trading & P&L.",
     "difficulty": "beginner"
   },
   {
@@ -2997,66 +2382,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-200",
-    "categoryId": "accounting",
-    "question": "Which column of a Three-Column Cash Book is totaled but NEVER balanced?",
-    "answer": "Discount columns (Discount Allowed and Discount Received)",
-    "options": [
-      "Discount columns (Discount Allowed and Discount Received)",
-      "Ledger Folio column",
-      "Bank column",
-      "Cash column"
-    ],
-    "explanation": "Discount columns are totaled and transferred directly to Discount Allowed A/c (debit) and Discount Received A/c (credit).",
-    "tip": "Discount columns are totaled, not balanced.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-201",
-    "categoryId": "accounting",
-    "question": "What is the primary duty of an independent statutory auditor under the Companies Act?",
-    "answer": "To report whether financial statements give a true and fair view of the state of affairs",
-    "options": [
-      "To report whether financial statements give a true and fair view of the state of affairs",
-      "To maintain daily petty cash registers for the client",
-      "To determine the market share price of company stock",
-      "To guarantee complete recovery of bad debts"
-    ],
-    "explanation": "The auditor provides an objective professional opinion on the truth and fairness of financial statements.",
-    "tip": "Auditor reports a \"True and Fair View\".",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-202",
-    "categoryId": "accounting",
-    "question": "Verification of an asset involves confirming which three essential aspects?",
-    "answer": "Existence, Ownership/Title, and Proper Valuation",
-    "options": [
-      "Purchase price, invoice number, and delivery date",
-      "Existence, Ownership/Title, and Proper Valuation",
-      "Daily physical counting, insurance status, and resale broker",
-      "Vendor identity, payment receipt, and check counterfoil"
-    ],
-    "explanation": "Verification checks existence, ownership/title, lack of encumbrance, and correct valuation on the balance sheet.",
-    "tip": "Verification = Existence + Ownership + Valuation.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-203",
-    "categoryId": "accounting",
-    "question": "An auditor issues a \"Disclaimer of Opinion\" when:",
-    "answer": "The auditor is unable to obtain sufficient appropriate audit evidence due to severe scope limitation",
-    "options": [
-      "The company earns record high operating profits",
-      "The internal audit team was appointed by the board",
-      "Minor arithmetical errors are detected in petty cash",
-      "The auditor is unable to obtain sufficient appropriate audit evidence due to severe scope limitation"
-    ],
-    "explanation": "A disclaimer is issued when scope limitations prevent forming an opinion on financial statements as a whole.",
-    "tip": "Disclaimer = Scope limitation prevents forming an opinion.",
-    "difficulty": "advanced"
-  },
-  {
     "id": "acc-204",
     "categoryId": "accounting",
     "question": "An amount of ₹4300 received from debtor \"Mr. A\" was correctly entered in Cash Book but omitted from Mr. A's ledger. What type of error is this?",
@@ -3070,21 +2395,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "explanation": "Omission from only one ledger account creates an error of partial omission, causing the trial balance to disagree.",
     "tip": "Partial omission causes trial balance disagreement.",
     "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-205",
-    "categoryId": "accounting",
-    "question": "Which of the following errors is classified as a \"Compensating Error\"?",
-    "answer": "An over-debit of ₹500 in one account offset by an over-credit of ₹500 in an unrelated account",
-    "options": [
-      "An over-debit of ₹500 in one account offset by an over-credit of ₹500 in an unrelated account",
-      "Posting ₹450 as ₹540 in the same ledger account",
-      "Failing to record a sales transaction in both books",
-      "Treating factory plant repairs as plant acquisition"
-    ],
-    "explanation": "Compensating errors occur when two independent mistakes neutralize each other so trial balance totals still balance.",
-    "tip": "Compensating errors offset each other.",
-    "difficulty": "beginner"
   },
   {
     "id": "acc-206",
@@ -3117,36 +2427,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-208",
-    "categoryId": "accounting",
-    "question": "Carriage Outwards (freight on sales to customers) is recorded in which account?",
-    "answer": "Debit side of Profit and Loss Account",
-    "options": [
-      "Credit side of Trading Account",
-      "Debit side of Trading Account",
-      "Debit side of Profit and Loss Account",
-      "Balance sheet Current Assets"
-    ],
-    "explanation": "Carriage Outward is an indirect selling and distribution expense, debited to Profit and Loss Account (Carriage Inward goes to Trading).",
-    "tip": "Carriage Inward = Trading; Carriage Outward = P&L.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-209",
-    "categoryId": "accounting",
-    "question": "In marshalling a balance sheet under the \"Order of Permanence\", which asset is presented first?",
-    "answer": "Land and Buildings (Fixed Assets)",
-    "options": [
-      "Marketable Securities",
-      "Cash in Hand",
-      "Sundry Debtors",
-      "Land and Buildings (Fixed Assets)"
-    ],
-    "explanation": "Order of permanence places the most permanent fixed assets (Land/Buildings) first and liquid assets (Cash) last.",
-    "tip": "Order of Permanence = Fixed assets first.",
-    "difficulty": "beginner"
-  },
-  {
     "id": "acc-210",
     "categoryId": "accounting",
     "question": "In single-entry accounting, if Closing Capital is ₹75000, Drawings ₹10000, Fresh Capital ₹5000, and Opening Capital ₹50000, what is Net Profit?",
@@ -3160,186 +2440,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "explanation": "Net Profit = Closing Capital + Drawings - Additional Capital - Opening Capital.",
     "tip": "Profit = (Closing Capital + Drawings) - (Opening Capital + Fresh Capital).",
     "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-211",
-    "categoryId": "accounting",
-    "question": "The statement prepared in single-entry bookkeeping to determine capital at the beginning or end of the year is called:",
-    "answer": "Statement of Affairs",
-    "options": [
-      "Income Statement",
-      "Statement of Affairs",
-      "Balance Sheet",
-      "Trial Balance"
-    ],
-    "explanation": "A Statement of Affairs lists assets and liabilities from incomplete records to calculate capital as a balancing figure.",
-    "tip": "Statement of Affairs = Single-entry equivalent of Balance Sheet.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-212",
-    "categoryId": "accounting",
-    "question": "What does \"Social Audit\" assess in public governance and corporate operations?",
-    "answer": "Social impact, ethical governance, community benefit, and scheme delivery",
-    "options": [
-      "Accuracy of income tax deductions under Section 80C",
-      "Stock market dividend yields of public enterprises",
-      "Social impact, ethical governance, community benefit, and scheme delivery",
-      "Physical wear and tear of computing hardware"
-    ],
-    "explanation": "Social audit evaluates an organization's performance in meeting social responsibility, public welfare, and community commitments.",
-    "tip": "Social Audit = Impact on society & public welfare.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-213",
-    "categoryId": "accounting",
-    "question": "The Public Financial Management System (PFMS) operates under the administrative control of which authority?",
-    "answer": "Controller General of Accounts (CGA), Department of Expenditure, Ministry of Finance",
-    "options": [
-      "Controller General of Accounts (CGA), Department of Expenditure, Ministry of Finance",
-      "Governor, Reserve Bank of India",
-      "Chairman, Central Board of Direct Taxes (CBDT)",
-      "Comptroller and Auditor General of India (CAG)"
-    ],
-    "explanation": "PFMS is developed and implemented by the Office of Controller General of Accounts (CGA), Ministry of Finance.",
-    "tip": "PFMS is managed by CGA, Ministry of Finance.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-214",
-    "categoryId": "accounting",
-    "question": "Which constitutional fund under Article 266(1) receives all government revenues, loans raised, and loan recoveries?",
-    "answer": "Consolidated Fund of India",
-    "options": [
-      "National Disaster Response Fund",
-      "Contingency Fund of India",
-      "Public Account of India",
-      "Consolidated Fund of India"
-    ],
-    "explanation": "Article 266(1) establishes the Consolidated Fund. No money can be appropriated from it except by law enacted by Parliament.",
-    "tip": "Consolidated Fund = Article 266(1).",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-215",
-    "categoryId": "accounting",
-    "question": "Under Article 267 of the Indian Constitution, the Contingency Fund of India is held at the disposal of:",
-    "answer": "The President of India",
-    "options": [
-      "The Comptroller and Auditor General",
-      "The President of India",
-      "The Prime Minister of India",
-      "The Speaker of the Lok Sabha"
-    ],
-    "explanation": "The Contingency Fund is held by the President to meet unforeseen urgent expenses pending legislative sanction.",
-    "tip": "Contingency Fund = President of India (Article 267).",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-216",
-    "categoryId": "accounting",
-    "question": "Public moneys held by the government as banker/custodian (like Provident Funds and judicial deposits) are credited to:",
-    "answer": "Public Account of India (Article 266(2))",
-    "options": [
-      "Consolidated Fund of India",
-      "Prime Minister Relief Fund",
-      "Public Account of India (Article 266(2))",
-      "Contingency Fund of India"
-    ],
-    "explanation": "Article 266(2) governs the Public Account where government acts as a trustee or banker.",
-    "tip": "Public Account = Article 266(2).",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-217",
-    "categoryId": "accounting",
-    "question": "The audit reports of the Comptroller and Auditor General (CAG) relating to the accounts of the Union are submitted under Article 151 to:",
-    "answer": "The President of India (who causes them to be laid before Parliament)",
-    "options": [
-      "The Chief Justice of India",
-      "The Central Vigilance Commissioner",
-      "The President of India (who causes them to be laid before Parliament)",
-      "The Prime Minister directly"
-    ],
-    "explanation": "Under Article 151(1), CAG reports on Union accounts are submitted to the President, who lays them before both Houses of Parliament.",
-    "tip": "CAG reports go to the President / Governor.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-218",
-    "categoryId": "accounting",
-    "question": "Under the Income Tax Act, 1961, what is the term for the financial year immediately following the Previous Year in which income is assessed?",
-    "answer": "Assessment Year",
-    "options": [
-      "Calendar Year",
-      "Previous Year",
-      "Assessment Year",
-      "Base Year"
-    ],
-    "explanation": "Income earned during the Previous Year is assessed and taxed during the Assessment Year.",
-    "tip": "Income earned in Previous Year; taxed in Assessment Year.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-219",
-    "categoryId": "accounting",
-    "question": "On an intra-state supply of goods within Jammu and Kashmir, which components of GST are levied?",
-    "answer": "CGST and SGST (or UTGST)",
-    "options": [
-      "CGST and SGST (or UTGST)",
-      "Service Tax and VAT",
-      "Customs Duty and Excise",
-      "IGST only"
-    ],
-    "explanation": "Intra-state transactions attract Central GST (CGST) and State/UT GST (SGST/UTGST) in equal proportions.",
-    "tip": "Intra-state = CGST + SGST; Inter-state = IGST.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-220",
-    "categoryId": "accounting",
-    "question": "The GST Council is a constitutional body established under which Article of the Constitution of India?",
-    "answer": "Article 279A",
-    "options": [
-      "Article 246A",
-      "Article 269A",
-      "Article 279A",
-      "Article 280"
-    ],
-    "explanation": "Article 279A, added by the 101st Amendment, establishes the GST Council chaired by the Union Finance Minister.",
-    "tip": "GST Council = Article 279A.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-221",
-    "categoryId": "accounting",
-    "question": "What is the purpose of Input Tax Credit (ITC) under GST law?",
-    "answer": "To prevent the cascading effect of taxation (tax on tax) across the supply chain",
-    "options": [
-      "To prevent the cascading effect of taxation (tax on tax) across the supply chain",
-      "To provide direct cash subsidies to manufacturers",
-      "To eliminate customs tariffs on foreign imports",
-      "To exempt luxury services from corporate tax"
-    ],
-    "explanation": "ITC allows offsetting taxes paid on inputs against taxes due on output supplies, ensuring tax is levied only on value addition.",
-    "tip": "ITC eliminates tax cascading.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-222",
-    "categoryId": "accounting",
-    "question": "Under Section 80D of the Income Tax Act, 1961, deductions are allowed for:",
-    "answer": "Medical insurance premium paid for self, family, and parents",
-    "options": [
-      "Interest on higher education loans",
-      "Repayment of housing loan principal",
-      "Investments in Public Provident Fund (PPF)",
-      "Medical insurance premium paid for self, family, and parents"
-    ],
-    "explanation": "Section 80D provides tax relief on health insurance premiums paid for self, spouse, children, and senior citizen parents.",
-    "tip": "Section 80D = Health insurance deductions.",
-    "difficulty": "beginner"
   },
   {
     "id": "acc-223",
@@ -3357,96 +2457,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-224",
-    "categoryId": "accounting",
-    "question": "A budget that is designed to remain unchanged regardless of the volume of output actually produced is called a:",
-    "answer": "Fixed Budget",
-    "options": [
-      "Flexible Budget",
-      "Master Budget",
-      "Zero-Based Budget",
-      "Fixed Budget"
-    ],
-    "explanation": "A fixed budget is prepared for a single predetermined level of operational activity.",
-    "tip": "Fixed budget does not adjust for volume.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-225",
-    "categoryId": "accounting",
-    "question": "In marginal costing, if Selling Price is ₹50, Variable Cost is ₹30, and Fixed Costs are ₹100000, what is the Break-Even Point in units?",
-    "answer": "5,000 units",
-    "options": [
-      "2,000 units",
-      "5,000 units",
-      "10,000 units",
-      "20,000 units"
-    ],
-    "explanation": "Contribution = SP - VC = 50 - 30 = ₹20. BEP (units) = Fixed Costs / Contribution per unit = 100,000 / 20 = 5,000 units.",
-    "tip": "BEP = Fixed Cost / Contribution per unit.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-226",
-    "categoryId": "accounting",
-    "question": "What is the P/V ratio if sales are ₹200000 and contribution is ₹80000?",
-    "answer": "40%",
-    "options": [
-      "25%",
-      "40%",
-      "50%",
-      "60%"
-    ],
-    "explanation": "P/V Ratio = (Contribution / Sales) × 100 = (80,000 / 200,000) × 100 = 40%.",
-    "tip": "P/V ratio = Contribution / Sales × 100.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-227",
-    "categoryId": "accounting",
-    "question": "Indian Accounting Standards (Ind AS) are formulated by the ICAI and converged with:",
-    "answer": "International Financial Reporting Standards (IFRS)",
-    "options": [
-      "International Financial Reporting Standards (IFRS)",
-      "Basel III Banking Norms",
-      "US Generally Accepted Accounting Principles (US GAAP)",
-      "United Nations System of National Accounts"
-    ],
-    "explanation": "Ind AS standards are converged with IFRS, enabling global comparability of Indian corporate statements.",
-    "tip": "Ind AS is converged with IFRS.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-228",
-    "categoryId": "accounting",
-    "question": "The investigative discipline that examines financial evidence for embezzlement, bribery, and court litigation is:",
-    "answer": "Forensic Accounting",
-    "options": [
-      "Inflation Accounting",
-      "Cost Accounting",
-      "Social Accounting",
-      "Forensic Accounting"
-    ],
-    "explanation": "Forensic accounting combines accounting, auditing, and investigative legal skills to detect fraud and support prosecution.",
-    "tip": "Forensic Accounting = Investigative accounting for fraud.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-229",
-    "categoryId": "accounting",
-    "question": "Under MCA rules for computerized accounting software, an \"Audit Trail\" feature must:",
-    "answer": "Record an immutable log of every edit, alteration, and deletion with date, time, and user ID",
-    "options": [
-      "Record an immutable log of every edit, alteration, and deletion with date, time, and user ID",
-      "Send quarterly tax summaries to the central registry",
-      "Automatically delete audit records after 90 days",
-      "Block all credit sales to customers"
-    ],
-    "explanation": "The audit trail mandate ensures traceability of all accounting entries to prevent retrospective fraud and tampering.",
-    "tip": "Audit Trail tracks all transaction modifications.",
-    "difficulty": "intermediate"
-  },
-  {
     "id": "acc-230",
     "categoryId": "accounting",
     "question": "Which voucher is prepared when cash of ₹3500 is paid for office electricity expense?",
@@ -3459,36 +2469,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     ],
     "explanation": "Payment vouchers (Debit Vouchers) are prepared to record cash or cheque disbursements with supporting bills.",
     "tip": "Debit Voucher = Cash outflow.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-231",
-    "categoryId": "accounting",
-    "question": "A journal voucher (Transfer Voucher) is primarily used to record which type of transaction?",
-    "answer": "Non-cash transactions and year-end adjusting entries",
-    "options": [
-      "Cash deposits into the bank current account",
-      "Cash withdrawals by the proprietor for personal use",
-      "Non-cash transactions and year-end adjusting entries",
-      "Direct cash sales over the counter"
-    ],
-    "explanation": "Transfer vouchers document credit sales/purchases of assets, depreciation, rectification, and non-cash adjustments.",
-    "tip": "Transfer Voucher = Non-cash adjustment.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-232",
-    "categoryId": "accounting",
-    "question": "In a voucher system, an external source document like an invoice from supplier \"M/s ABC\" is termed as:",
-    "answer": "Supporting Voucher",
-    "options": [
-      "Primary Journal Voucher",
-      "Supporting Voucher",
-      "Petty Cash Cheque",
-      "Contra Voucher"
-    ],
-    "explanation": "Supporting vouchers are third-party documentary evidences (invoices, receipts, challans) attached to internal vouchers.",
-    "tip": "Supporting voucher = External source evidence.",
     "difficulty": "beginner"
   },
   {
@@ -3522,36 +2502,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-235",
-    "categoryId": "accounting",
-    "question": "What does a credit balance as per the Bank Pass Book signify?",
-    "answer": "A favourable deposit balance belonging to the customer",
-    "options": [
-      "A favourable deposit balance belonging to the customer",
-      "An overdraft owed by the customer to the bank",
-      "An error in the trial balance",
-      "A dishonored cheque"
-    ],
-    "explanation": "From the bank's perspective, customer deposits are a liability (credit). Hence, Pass Book credit = Favourable deposit.",
-    "tip": "Pass Book Credit = Favourable balance; Debit = Overdraft.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-236",
-    "categoryId": "accounting",
-    "question": "When starting BRS with \"Overdraft as per Pass Book\", cheques issued but not presented should be:",
-    "answer": "Deducted from the overdraft balance",
-    "options": [
-      "Added to the overdraft balance",
-      "Deducted from the overdraft balance",
-      "Posted to Suspense Account",
-      "Ignored completely"
-    ],
-    "explanation": "Cheques issued but not presented decrease the overdraft as per Cash Book. Thus, deduct from Pass Book overdraft to reach Cash Book.",
-    "tip": "Reverse normal rule when starting with Overdraft as per Pass Book.",
-    "difficulty": "advanced"
-  },
-  {
     "id": "acc-237",
     "categoryId": "accounting",
     "question": "Partners X and Y contribute ₹74000 and ₹65500 as capital without any partnership deed. If the firm earns a profit of ₹37000, how is it divided?",
@@ -3564,66 +2514,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     ],
     "explanation": "Section 13(b) of the Partnership Act 1932 states that without a partnership deed, profits must be shared equally.",
     "tip": "No deed = Equal profit sharing regardless of capital.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-238",
-    "categoryId": "accounting",
-    "question": "In a partnership, interest on a partner's loan is considered as:",
-    "answer": "A charge against profits (debited to Profit & Loss Account)",
-    "options": [
-      "An appropriation of profits (debited to P&L Appropriation Account)",
-      "A charge against profits (debited to Profit & Loss Account)",
-      "A capital receipt credited to partner equity",
-      "A transfer to General Reserve"
-    ],
-    "explanation": "Interest on partner loan is a business expense payable regardless of profit or loss, so it is debited to P&L Account.",
-    "tip": "Partner loan interest = Charge against profit.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-239",
-    "categoryId": "accounting",
-    "question": "Under the Fluctuating Capital method of partnership accounting, which of the following is credited to Partner's Capital Account?",
-    "answer": "Interest on Capital and Share of Profit",
-    "options": [
-      "Interest on Capital and Share of Profit",
-      "Purchase of office equipment",
-      "Drawings and Interest on Drawings",
-      "Share of Net Loss"
-    ],
-    "explanation": "Items that increase the partner's claim (capital introduced, interest on capital, salary, profit share) are credited.",
-    "tip": "Partner Capital Credit: Additions, Interest on Capital, Profits.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-240",
-    "categoryId": "accounting",
-    "question": "When a new partner brings premium for goodwill in cash upon admission, it is shared by old partners in their:",
-    "answer": "Sacrificing Ratio",
-    "options": [
-      "Capital Ratio",
-      "Sacrificing Ratio",
-      "New Profit Sharing Ratio",
-      "Old Profit Sharing Ratio"
-    ],
-    "explanation": "Goodwill premium compensates old partners for the portion of profit share sacrificed, so it is credited in the sacrificing ratio.",
-    "tip": "Goodwill premium credited in Sacrificing Ratio.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-241",
-    "categoryId": "accounting",
-    "question": "In which book of account are nominal accounts closed at the end of the financial year by transferring to Trading and P&L Account?",
-    "answer": "Ledger",
-    "options": [
-      "Journal Proper",
-      "Cash Book",
-      "Ledger",
-      "Trial Balance"
-    ],
-    "explanation": "All nominal accounts (revenues and expenses) in the ledger are closed at year-end by transfer to Trading/P&L.",
-    "tip": "Nominal accounts close into Trading & P&L.",
     "difficulty": "beginner"
   },
   {
@@ -3642,66 +2532,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-243",
-    "categoryId": "accounting",
-    "question": "Which column of a Three-Column Cash Book is totaled but NEVER balanced?",
-    "answer": "Discount columns (Discount Allowed and Discount Received)",
-    "options": [
-      "Discount columns (Discount Allowed and Discount Received)",
-      "Bank column",
-      "Cash column",
-      "Ledger Folio column"
-    ],
-    "explanation": "Discount columns are totaled and transferred directly to Discount Allowed A/c (debit) and Discount Received A/c (credit).",
-    "tip": "Discount columns are totaled, not balanced.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-244",
-    "categoryId": "accounting",
-    "question": "What is the primary duty of an independent statutory auditor under the Companies Act?",
-    "answer": "To report whether financial statements give a true and fair view of the state of affairs",
-    "options": [
-      "To report whether financial statements give a true and fair view of the state of affairs",
-      "To determine the market share price of company stock",
-      "To maintain daily petty cash registers for the client",
-      "To guarantee complete recovery of bad debts"
-    ],
-    "explanation": "The auditor provides an objective professional opinion on the truth and fairness of financial statements.",
-    "tip": "Auditor reports a \"True and Fair View\".",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-245",
-    "categoryId": "accounting",
-    "question": "Verification of an asset involves confirming which three essential aspects?",
-    "answer": "Existence, Ownership/Title, and Proper Valuation",
-    "options": [
-      "Purchase price, invoice number, and delivery date",
-      "Existence, Ownership/Title, and Proper Valuation",
-      "Daily physical counting, insurance status, and resale broker",
-      "Vendor identity, payment receipt, and check counterfoil"
-    ],
-    "explanation": "Verification checks existence, ownership/title, lack of encumbrance, and correct valuation on the balance sheet.",
-    "tip": "Verification = Existence + Ownership + Valuation.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-246",
-    "categoryId": "accounting",
-    "question": "An auditor issues a \"Disclaimer of Opinion\" when:",
-    "answer": "The auditor is unable to obtain sufficient appropriate audit evidence due to severe scope limitation",
-    "options": [
-      "The auditor is unable to obtain sufficient appropriate audit evidence due to severe scope limitation",
-      "Minor arithmetical errors are detected in petty cash",
-      "The internal audit team was appointed by the board",
-      "The company earns record high operating profits"
-    ],
-    "explanation": "A disclaimer is issued when scope limitations prevent forming an opinion on financial statements as a whole.",
-    "tip": "Disclaimer = Scope limitation prevents forming an opinion.",
-    "difficulty": "advanced"
-  },
-  {
     "id": "acc-247",
     "categoryId": "accounting",
     "question": "An amount of ₹3525 received from debtor \"Mr. A\" was correctly entered in Cash Book but omitted from Mr. A's ledger. What type of error is this?",
@@ -3715,21 +2545,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "explanation": "Omission from only one ledger account creates an error of partial omission, causing the trial balance to disagree.",
     "tip": "Partial omission causes trial balance disagreement.",
     "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-248",
-    "categoryId": "accounting",
-    "question": "Which of the following errors is classified as a \"Compensating Error\"?",
-    "answer": "An over-debit of ₹500 in one account offset by an over-credit of ₹500 in an unrelated account",
-    "options": [
-      "An over-debit of ₹500 in one account offset by an over-credit of ₹500 in an unrelated account",
-      "Posting ₹450 as ₹540 in the same ledger account",
-      "Failing to record a sales transaction in both books",
-      "Treating factory plant repairs as plant acquisition"
-    ],
-    "explanation": "Compensating errors occur when two independent mistakes neutralize each other so trial balance totals still balance.",
-    "tip": "Compensating errors offset each other.",
-    "difficulty": "beginner"
   },
   {
     "id": "acc-249",
@@ -3762,36 +2577,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-251",
-    "categoryId": "accounting",
-    "question": "Carriage Outwards (freight on sales to customers) is recorded in which account?",
-    "answer": "Debit side of Profit and Loss Account",
-    "options": [
-      "Debit side of Trading Account",
-      "Debit side of Profit and Loss Account",
-      "Credit side of Trading Account",
-      "Balance sheet Current Assets"
-    ],
-    "explanation": "Carriage Outward is an indirect selling and distribution expense, debited to Profit and Loss Account (Carriage Inward goes to Trading).",
-    "tip": "Carriage Inward = Trading; Carriage Outward = P&L.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-252",
-    "categoryId": "accounting",
-    "question": "In marshalling a balance sheet under the \"Order of Permanence\", which asset is presented first?",
-    "answer": "Land and Buildings (Fixed Assets)",
-    "options": [
-      "Land and Buildings (Fixed Assets)",
-      "Marketable Securities",
-      "Sundry Debtors",
-      "Cash in Hand"
-    ],
-    "explanation": "Order of permanence places the most permanent fixed assets (Land/Buildings) first and liquid assets (Cash) last.",
-    "tip": "Order of Permanence = Fixed assets first.",
-    "difficulty": "beginner"
-  },
-  {
     "id": "acc-253",
     "categoryId": "accounting",
     "question": "In single-entry accounting, if Closing Capital is ₹66500, Drawings ₹10000, Fresh Capital ₹5000, and Opening Capital ₹50000, what is Net Profit?",
@@ -3805,186 +2590,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "explanation": "Net Profit = Closing Capital + Drawings - Additional Capital - Opening Capital.",
     "tip": "Profit = (Closing Capital + Drawings) - (Opening Capital + Fresh Capital).",
     "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-254",
-    "categoryId": "accounting",
-    "question": "The statement prepared in single-entry bookkeeping to determine capital at the beginning or end of the year is called:",
-    "answer": "Statement of Affairs",
-    "options": [
-      "Balance Sheet",
-      "Trial Balance",
-      "Income Statement",
-      "Statement of Affairs"
-    ],
-    "explanation": "A Statement of Affairs lists assets and liabilities from incomplete records to calculate capital as a balancing figure.",
-    "tip": "Statement of Affairs = Single-entry equivalent of Balance Sheet.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-255",
-    "categoryId": "accounting",
-    "question": "What does \"Social Audit\" assess in public governance and corporate operations?",
-    "answer": "Social impact, ethical governance, community benefit, and scheme delivery",
-    "options": [
-      "Social impact, ethical governance, community benefit, and scheme delivery",
-      "Accuracy of income tax deductions under Section 80C",
-      "Physical wear and tear of computing hardware",
-      "Stock market dividend yields of public enterprises"
-    ],
-    "explanation": "Social audit evaluates an organization's performance in meeting social responsibility, public welfare, and community commitments.",
-    "tip": "Social Audit = Impact on society & public welfare.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-256",
-    "categoryId": "accounting",
-    "question": "The Public Financial Management System (PFMS) operates under the administrative control of which authority?",
-    "answer": "Controller General of Accounts (CGA), Department of Expenditure, Ministry of Finance",
-    "options": [
-      "Chairman, Central Board of Direct Taxes (CBDT)",
-      "Comptroller and Auditor General of India (CAG)",
-      "Governor, Reserve Bank of India",
-      "Controller General of Accounts (CGA), Department of Expenditure, Ministry of Finance"
-    ],
-    "explanation": "PFMS is developed and implemented by the Office of Controller General of Accounts (CGA), Ministry of Finance.",
-    "tip": "PFMS is managed by CGA, Ministry of Finance.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-257",
-    "categoryId": "accounting",
-    "question": "Which constitutional fund under Article 266(1) receives all government revenues, loans raised, and loan recoveries?",
-    "answer": "Consolidated Fund of India",
-    "options": [
-      "Contingency Fund of India",
-      "National Disaster Response Fund",
-      "Consolidated Fund of India",
-      "Public Account of India"
-    ],
-    "explanation": "Article 266(1) establishes the Consolidated Fund. No money can be appropriated from it except by law enacted by Parliament.",
-    "tip": "Consolidated Fund = Article 266(1).",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-258",
-    "categoryId": "accounting",
-    "question": "Under Article 267 of the Indian Constitution, the Contingency Fund of India is held at the disposal of:",
-    "answer": "The President of India",
-    "options": [
-      "The Comptroller and Auditor General",
-      "The Prime Minister of India",
-      "The Speaker of the Lok Sabha",
-      "The President of India"
-    ],
-    "explanation": "The Contingency Fund is held by the President to meet unforeseen urgent expenses pending legislative sanction.",
-    "tip": "Contingency Fund = President of India (Article 267).",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-259",
-    "categoryId": "accounting",
-    "question": "Public moneys held by the government as banker/custodian (like Provident Funds and judicial deposits) are credited to:",
-    "answer": "Public Account of India (Article 266(2))",
-    "options": [
-      "Contingency Fund of India",
-      "Public Account of India (Article 266(2))",
-      "Consolidated Fund of India",
-      "Prime Minister Relief Fund"
-    ],
-    "explanation": "Article 266(2) governs the Public Account where government acts as a trustee or banker.",
-    "tip": "Public Account = Article 266(2).",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-260",
-    "categoryId": "accounting",
-    "question": "The audit reports of the Comptroller and Auditor General (CAG) relating to the accounts of the Union are submitted under Article 151 to:",
-    "answer": "The President of India (who causes them to be laid before Parliament)",
-    "options": [
-      "The Central Vigilance Commissioner",
-      "The President of India (who causes them to be laid before Parliament)",
-      "The Chief Justice of India",
-      "The Prime Minister directly"
-    ],
-    "explanation": "Under Article 151(1), CAG reports on Union accounts are submitted to the President, who lays them before both Houses of Parliament.",
-    "tip": "CAG reports go to the President / Governor.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-261",
-    "categoryId": "accounting",
-    "question": "Under the Income Tax Act, 1961, what is the term for the financial year immediately following the Previous Year in which income is assessed?",
-    "answer": "Assessment Year",
-    "options": [
-      "Assessment Year",
-      "Calendar Year",
-      "Previous Year",
-      "Base Year"
-    ],
-    "explanation": "Income earned during the Previous Year is assessed and taxed during the Assessment Year.",
-    "tip": "Income earned in Previous Year; taxed in Assessment Year.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-262",
-    "categoryId": "accounting",
-    "question": "On an intra-state supply of goods within Jammu and Kashmir, which components of GST are levied?",
-    "answer": "CGST and SGST (or UTGST)",
-    "options": [
-      "Customs Duty and Excise",
-      "CGST and SGST (or UTGST)",
-      "IGST only",
-      "Service Tax and VAT"
-    ],
-    "explanation": "Intra-state transactions attract Central GST (CGST) and State/UT GST (SGST/UTGST) in equal proportions.",
-    "tip": "Intra-state = CGST + SGST; Inter-state = IGST.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-263",
-    "categoryId": "accounting",
-    "question": "The GST Council is a constitutional body established under which Article of the Constitution of India?",
-    "answer": "Article 279A",
-    "options": [
-      "Article 246A",
-      "Article 269A",
-      "Article 279A",
-      "Article 280"
-    ],
-    "explanation": "Article 279A, added by the 101st Amendment, establishes the GST Council chaired by the Union Finance Minister.",
-    "tip": "GST Council = Article 279A.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-264",
-    "categoryId": "accounting",
-    "question": "What is the purpose of Input Tax Credit (ITC) under GST law?",
-    "answer": "To prevent the cascading effect of taxation (tax on tax) across the supply chain",
-    "options": [
-      "To eliminate customs tariffs on foreign imports",
-      "To exempt luxury services from corporate tax",
-      "To provide direct cash subsidies to manufacturers",
-      "To prevent the cascading effect of taxation (tax on tax) across the supply chain"
-    ],
-    "explanation": "ITC allows offsetting taxes paid on inputs against taxes due on output supplies, ensuring tax is levied only on value addition.",
-    "tip": "ITC eliminates tax cascading.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-265",
-    "categoryId": "accounting",
-    "question": "Under Section 80D of the Income Tax Act, 1961, deductions are allowed for:",
-    "answer": "Medical insurance premium paid for self, family, and parents",
-    "options": [
-      "Investments in Public Provident Fund (PPF)",
-      "Medical insurance premium paid for self, family, and parents",
-      "Interest on higher education loans",
-      "Repayment of housing loan principal"
-    ],
-    "explanation": "Section 80D provides tax relief on health insurance premiums paid for self, spouse, children, and senior citizen parents.",
-    "tip": "Section 80D = Health insurance deductions.",
-    "difficulty": "beginner"
   },
   {
     "id": "acc-266",
@@ -4002,96 +2607,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-267",
-    "categoryId": "accounting",
-    "question": "A budget that is designed to remain unchanged regardless of the volume of output actually produced is called a:",
-    "answer": "Fixed Budget",
-    "options": [
-      "Flexible Budget",
-      "Master Budget",
-      "Fixed Budget",
-      "Zero-Based Budget"
-    ],
-    "explanation": "A fixed budget is prepared for a single predetermined level of operational activity.",
-    "tip": "Fixed budget does not adjust for volume.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-268",
-    "categoryId": "accounting",
-    "question": "In marginal costing, if Selling Price is ₹50, Variable Cost is ₹30, and Fixed Costs are ₹100000, what is the Break-Even Point in units?",
-    "answer": "5,000 units",
-    "options": [
-      "10,000 units",
-      "20,000 units",
-      "2,000 units",
-      "5,000 units"
-    ],
-    "explanation": "Contribution = SP - VC = 50 - 30 = ₹20. BEP (units) = Fixed Costs / Contribution per unit = 100,000 / 20 = 5,000 units.",
-    "tip": "BEP = Fixed Cost / Contribution per unit.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-269",
-    "categoryId": "accounting",
-    "question": "What is the P/V ratio if sales are ₹200000 and contribution is ₹80000?",
-    "answer": "40%",
-    "options": [
-      "25%",
-      "40%",
-      "50%",
-      "60%"
-    ],
-    "explanation": "P/V Ratio = (Contribution / Sales) × 100 = (80,000 / 200,000) × 100 = 40%.",
-    "tip": "P/V ratio = Contribution / Sales × 100.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-270",
-    "categoryId": "accounting",
-    "question": "Indian Accounting Standards (Ind AS) are formulated by the ICAI and converged with:",
-    "answer": "International Financial Reporting Standards (IFRS)",
-    "options": [
-      "International Financial Reporting Standards (IFRS)",
-      "United Nations System of National Accounts",
-      "US Generally Accepted Accounting Principles (US GAAP)",
-      "Basel III Banking Norms"
-    ],
-    "explanation": "Ind AS standards are converged with IFRS, enabling global comparability of Indian corporate statements.",
-    "tip": "Ind AS is converged with IFRS.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-271",
-    "categoryId": "accounting",
-    "question": "The investigative discipline that examines financial evidence for embezzlement, bribery, and court litigation is:",
-    "answer": "Forensic Accounting",
-    "options": [
-      "Social Accounting",
-      "Forensic Accounting",
-      "Inflation Accounting",
-      "Cost Accounting"
-    ],
-    "explanation": "Forensic accounting combines accounting, auditing, and investigative legal skills to detect fraud and support prosecution.",
-    "tip": "Forensic Accounting = Investigative accounting for fraud.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-272",
-    "categoryId": "accounting",
-    "question": "Under MCA rules for computerized accounting software, an \"Audit Trail\" feature must:",
-    "answer": "Record an immutable log of every edit, alteration, and deletion with date, time, and user ID",
-    "options": [
-      "Automatically delete audit records after 90 days",
-      "Block all credit sales to customers",
-      "Record an immutable log of every edit, alteration, and deletion with date, time, and user ID",
-      "Send quarterly tax summaries to the central registry"
-    ],
-    "explanation": "The audit trail mandate ensures traceability of all accounting entries to prevent retrospective fraud and tampering.",
-    "tip": "Audit Trail tracks all transaction modifications.",
-    "difficulty": "intermediate"
-  },
-  {
     "id": "acc-273",
     "categoryId": "accounting",
     "question": "Which voucher is prepared when cash of ₹5650 is paid for office electricity expense?",
@@ -4104,36 +2619,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     ],
     "explanation": "Payment vouchers (Debit Vouchers) are prepared to record cash or cheque disbursements with supporting bills.",
     "tip": "Debit Voucher = Cash outflow.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-274",
-    "categoryId": "accounting",
-    "question": "A journal voucher (Transfer Voucher) is primarily used to record which type of transaction?",
-    "answer": "Non-cash transactions and year-end adjusting entries",
-    "options": [
-      "Non-cash transactions and year-end adjusting entries",
-      "Cash withdrawals by the proprietor for personal use",
-      "Direct cash sales over the counter",
-      "Cash deposits into the bank current account"
-    ],
-    "explanation": "Transfer vouchers document credit sales/purchases of assets, depreciation, rectification, and non-cash adjustments.",
-    "tip": "Transfer Voucher = Non-cash adjustment.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-275",
-    "categoryId": "accounting",
-    "question": "In a voucher system, an external source document like an invoice from supplier \"M/s ABC\" is termed as:",
-    "answer": "Supporting Voucher",
-    "options": [
-      "Petty Cash Cheque",
-      "Primary Journal Voucher",
-      "Supporting Voucher",
-      "Contra Voucher"
-    ],
-    "explanation": "Supporting vouchers are third-party documentary evidences (invoices, receipts, challans) attached to internal vouchers.",
-    "tip": "Supporting voucher = External source evidence.",
     "difficulty": "beginner"
   },
   {
@@ -4167,36 +2652,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-278",
-    "categoryId": "accounting",
-    "question": "What does a credit balance as per the Bank Pass Book signify?",
-    "answer": "A favourable deposit balance belonging to the customer",
-    "options": [
-      "A favourable deposit balance belonging to the customer",
-      "An error in the trial balance",
-      "A dishonored cheque",
-      "An overdraft owed by the customer to the bank"
-    ],
-    "explanation": "From the bank's perspective, customer deposits are a liability (credit). Hence, Pass Book credit = Favourable deposit.",
-    "tip": "Pass Book Credit = Favourable balance; Debit = Overdraft.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-279",
-    "categoryId": "accounting",
-    "question": "When starting BRS with \"Overdraft as per Pass Book\", cheques issued but not presented should be:",
-    "answer": "Deducted from the overdraft balance",
-    "options": [
-      "Added to the overdraft balance",
-      "Posted to Suspense Account",
-      "Deducted from the overdraft balance",
-      "Ignored completely"
-    ],
-    "explanation": "Cheques issued but not presented decrease the overdraft as per Cash Book. Thus, deduct from Pass Book overdraft to reach Cash Book.",
-    "tip": "Reverse normal rule when starting with Overdraft as per Pass Book.",
-    "difficulty": "advanced"
-  },
-  {
     "id": "acc-280",
     "categoryId": "accounting",
     "question": "Partners X and Y contribute ₹60000 and ₹50000 as capital without any partnership deed. If the firm earns a profit of ₹30000, how is it divided?",
@@ -4209,66 +2664,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     ],
     "explanation": "Section 13(b) of the Partnership Act 1932 states that without a partnership deed, profits must be shared equally.",
     "tip": "No deed = Equal profit sharing regardless of capital.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-281",
-    "categoryId": "accounting",
-    "question": "In a partnership, interest on a partner's loan is considered as:",
-    "answer": "A charge against profits (debited to Profit & Loss Account)",
-    "options": [
-      "An appropriation of profits (debited to P&L Appropriation Account)",
-      "A capital receipt credited to partner equity",
-      "A charge against profits (debited to Profit & Loss Account)",
-      "A transfer to General Reserve"
-    ],
-    "explanation": "Interest on partner loan is a business expense payable regardless of profit or loss, so it is debited to P&L Account.",
-    "tip": "Partner loan interest = Charge against profit.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-282",
-    "categoryId": "accounting",
-    "question": "Under the Fluctuating Capital method of partnership accounting, which of the following is credited to Partner's Capital Account?",
-    "answer": "Interest on Capital and Share of Profit",
-    "options": [
-      "Purchase of office equipment",
-      "Share of Net Loss",
-      "Drawings and Interest on Drawings",
-      "Interest on Capital and Share of Profit"
-    ],
-    "explanation": "Items that increase the partner's claim (capital introduced, interest on capital, salary, profit share) are credited.",
-    "tip": "Partner Capital Credit: Additions, Interest on Capital, Profits.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-283",
-    "categoryId": "accounting",
-    "question": "When a new partner brings premium for goodwill in cash upon admission, it is shared by old partners in their:",
-    "answer": "Sacrificing Ratio",
-    "options": [
-      "New Profit Sharing Ratio",
-      "Old Profit Sharing Ratio",
-      "Capital Ratio",
-      "Sacrificing Ratio"
-    ],
-    "explanation": "Goodwill premium compensates old partners for the portion of profit share sacrificed, so it is credited in the sacrificing ratio.",
-    "tip": "Goodwill premium credited in Sacrificing Ratio.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-284",
-    "categoryId": "accounting",
-    "question": "In which book of account are nominal accounts closed at the end of the financial year by transferring to Trading and P&L Account?",
-    "answer": "Ledger",
-    "options": [
-      "Cash Book",
-      "Ledger",
-      "Trial Balance",
-      "Journal Proper"
-    ],
-    "explanation": "All nominal accounts (revenues and expenses) in the ledger are closed at year-end by transfer to Trading/P&L.",
-    "tip": "Nominal accounts close into Trading & P&L.",
     "difficulty": "beginner"
   },
   {
@@ -4287,66 +2682,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-286",
-    "categoryId": "accounting",
-    "question": "Which column of a Three-Column Cash Book is totaled but NEVER balanced?",
-    "answer": "Discount columns (Discount Allowed and Discount Received)",
-    "options": [
-      "Discount columns (Discount Allowed and Discount Received)",
-      "Ledger Folio column",
-      "Bank column",
-      "Cash column"
-    ],
-    "explanation": "Discount columns are totaled and transferred directly to Discount Allowed A/c (debit) and Discount Received A/c (credit).",
-    "tip": "Discount columns are totaled, not balanced.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-287",
-    "categoryId": "accounting",
-    "question": "What is the primary duty of an independent statutory auditor under the Companies Act?",
-    "answer": "To report whether financial statements give a true and fair view of the state of affairs",
-    "options": [
-      "To maintain daily petty cash registers for the client",
-      "To determine the market share price of company stock",
-      "To guarantee complete recovery of bad debts",
-      "To report whether financial statements give a true and fair view of the state of affairs"
-    ],
-    "explanation": "The auditor provides an objective professional opinion on the truth and fairness of financial statements.",
-    "tip": "Auditor reports a \"True and Fair View\".",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-288",
-    "categoryId": "accounting",
-    "question": "Verification of an asset involves confirming which three essential aspects?",
-    "answer": "Existence, Ownership/Title, and Proper Valuation",
-    "options": [
-      "Purchase price, invoice number, and delivery date",
-      "Vendor identity, payment receipt, and check counterfoil",
-      "Existence, Ownership/Title, and Proper Valuation",
-      "Daily physical counting, insurance status, and resale broker"
-    ],
-    "explanation": "Verification checks existence, ownership/title, lack of encumbrance, and correct valuation on the balance sheet.",
-    "tip": "Verification = Existence + Ownership + Valuation.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-289",
-    "categoryId": "accounting",
-    "question": "An auditor issues a \"Disclaimer of Opinion\" when:",
-    "answer": "The auditor is unable to obtain sufficient appropriate audit evidence due to severe scope limitation",
-    "options": [
-      "The auditor is unable to obtain sufficient appropriate audit evidence due to severe scope limitation",
-      "The company earns record high operating profits",
-      "Minor arithmetical errors are detected in petty cash",
-      "The internal audit team was appointed by the board"
-    ],
-    "explanation": "A disclaimer is issued when scope limitations prevent forming an opinion on financial statements as a whole.",
-    "tip": "Disclaimer = Scope limitation prevents forming an opinion.",
-    "difficulty": "advanced"
-  },
-  {
     "id": "acc-290",
     "categoryId": "accounting",
     "question": "An amount of ₹2750 received from debtor \"Mr. A\" was correctly entered in Cash Book but omitted from Mr. A's ledger. What type of error is this?",
@@ -4360,21 +2695,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "explanation": "Omission from only one ledger account creates an error of partial omission, causing the trial balance to disagree.",
     "tip": "Partial omission causes trial balance disagreement.",
     "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-291",
-    "categoryId": "accounting",
-    "question": "Which of the following errors is classified as a \"Compensating Error\"?",
-    "answer": "An over-debit of ₹500 in one account offset by an over-credit of ₹500 in an unrelated account",
-    "options": [
-      "Failing to record a sales transaction in both books",
-      "Treating factory plant repairs as plant acquisition",
-      "An over-debit of ₹500 in one account offset by an over-credit of ₹500 in an unrelated account",
-      "Posting ₹450 as ₹540 in the same ledger account"
-    ],
-    "explanation": "Compensating errors occur when two independent mistakes neutralize each other so trial balance totals still balance.",
-    "tip": "Compensating errors offset each other.",
-    "difficulty": "beginner"
   },
   {
     "id": "acc-292",
@@ -4407,36 +2727,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-294",
-    "categoryId": "accounting",
-    "question": "Carriage Outwards (freight on sales to customers) is recorded in which account?",
-    "answer": "Debit side of Profit and Loss Account",
-    "options": [
-      "Balance sheet Current Assets",
-      "Debit side of Trading Account",
-      "Credit side of Trading Account",
-      "Debit side of Profit and Loss Account"
-    ],
-    "explanation": "Carriage Outward is an indirect selling and distribution expense, debited to Profit and Loss Account (Carriage Inward goes to Trading).",
-    "tip": "Carriage Inward = Trading; Carriage Outward = P&L.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-295",
-    "categoryId": "accounting",
-    "question": "In marshalling a balance sheet under the \"Order of Permanence\", which asset is presented first?",
-    "answer": "Land and Buildings (Fixed Assets)",
-    "options": [
-      "Cash in Hand",
-      "Marketable Securities",
-      "Sundry Debtors",
-      "Land and Buildings (Fixed Assets)"
-    ],
-    "explanation": "Order of permanence places the most permanent fixed assets (Land/Buildings) first and liquid assets (Cash) last.",
-    "tip": "Order of Permanence = Fixed assets first.",
-    "difficulty": "beginner"
-  },
-  {
     "id": "acc-296",
     "categoryId": "accounting",
     "question": "In single-entry accounting, if Closing Capital is ₹88000, Drawings ₹10000, Fresh Capital ₹5000, and Opening Capital ₹50000, what is Net Profit?",
@@ -4450,186 +2740,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "explanation": "Net Profit = Closing Capital + Drawings - Additional Capital - Opening Capital.",
     "tip": "Profit = (Closing Capital + Drawings) - (Opening Capital + Fresh Capital).",
     "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-297",
-    "categoryId": "accounting",
-    "question": "The statement prepared in single-entry bookkeeping to determine capital at the beginning or end of the year is called:",
-    "answer": "Statement of Affairs",
-    "options": [
-      "Income Statement",
-      "Balance Sheet",
-      "Trial Balance",
-      "Statement of Affairs"
-    ],
-    "explanation": "A Statement of Affairs lists assets and liabilities from incomplete records to calculate capital as a balancing figure.",
-    "tip": "Statement of Affairs = Single-entry equivalent of Balance Sheet.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-298",
-    "categoryId": "accounting",
-    "question": "What does \"Social Audit\" assess in public governance and corporate operations?",
-    "answer": "Social impact, ethical governance, community benefit, and scheme delivery",
-    "options": [
-      "Social impact, ethical governance, community benefit, and scheme delivery",
-      "Stock market dividend yields of public enterprises",
-      "Physical wear and tear of computing hardware",
-      "Accuracy of income tax deductions under Section 80C"
-    ],
-    "explanation": "Social audit evaluates an organization's performance in meeting social responsibility, public welfare, and community commitments.",
-    "tip": "Social Audit = Impact on society & public welfare.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-299",
-    "categoryId": "accounting",
-    "question": "The Public Financial Management System (PFMS) operates under the administrative control of which authority?",
-    "answer": "Controller General of Accounts (CGA), Department of Expenditure, Ministry of Finance",
-    "options": [
-      "Controller General of Accounts (CGA), Department of Expenditure, Ministry of Finance",
-      "Chairman, Central Board of Direct Taxes (CBDT)",
-      "Comptroller and Auditor General of India (CAG)",
-      "Governor, Reserve Bank of India"
-    ],
-    "explanation": "PFMS is developed and implemented by the Office of Controller General of Accounts (CGA), Ministry of Finance.",
-    "tip": "PFMS is managed by CGA, Ministry of Finance.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-300",
-    "categoryId": "accounting",
-    "question": "Which constitutional fund under Article 266(1) receives all government revenues, loans raised, and loan recoveries?",
-    "answer": "Consolidated Fund of India",
-    "options": [
-      "National Disaster Response Fund",
-      "Consolidated Fund of India",
-      "Public Account of India",
-      "Contingency Fund of India"
-    ],
-    "explanation": "Article 266(1) establishes the Consolidated Fund. No money can be appropriated from it except by law enacted by Parliament.",
-    "tip": "Consolidated Fund = Article 266(1).",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-301",
-    "categoryId": "accounting",
-    "question": "Under Article 267 of the Indian Constitution, the Contingency Fund of India is held at the disposal of:",
-    "answer": "The President of India",
-    "options": [
-      "The Comptroller and Auditor General",
-      "The Prime Minister of India",
-      "The Speaker of the Lok Sabha",
-      "The President of India"
-    ],
-    "explanation": "The Contingency Fund is held by the President to meet unforeseen urgent expenses pending legislative sanction.",
-    "tip": "Contingency Fund = President of India (Article 267).",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-302",
-    "categoryId": "accounting",
-    "question": "Public moneys held by the government as banker/custodian (like Provident Funds and judicial deposits) are credited to:",
-    "answer": "Public Account of India (Article 266(2))",
-    "options": [
-      "Consolidated Fund of India",
-      "Prime Minister Relief Fund",
-      "Contingency Fund of India",
-      "Public Account of India (Article 266(2))"
-    ],
-    "explanation": "Article 266(2) governs the Public Account where government acts as a trustee or banker.",
-    "tip": "Public Account = Article 266(2).",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-303",
-    "categoryId": "accounting",
-    "question": "The audit reports of the Comptroller and Auditor General (CAG) relating to the accounts of the Union are submitted under Article 151 to:",
-    "answer": "The President of India (who causes them to be laid before Parliament)",
-    "options": [
-      "The Chief Justice of India",
-      "The Central Vigilance Commissioner",
-      "The President of India (who causes them to be laid before Parliament)",
-      "The Prime Minister directly"
-    ],
-    "explanation": "Under Article 151(1), CAG reports on Union accounts are submitted to the President, who lays them before both Houses of Parliament.",
-    "tip": "CAG reports go to the President / Governor.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-304",
-    "categoryId": "accounting",
-    "question": "Under the Income Tax Act, 1961, what is the term for the financial year immediately following the Previous Year in which income is assessed?",
-    "answer": "Assessment Year",
-    "options": [
-      "Assessment Year",
-      "Base Year",
-      "Calendar Year",
-      "Previous Year"
-    ],
-    "explanation": "Income earned during the Previous Year is assessed and taxed during the Assessment Year.",
-    "tip": "Income earned in Previous Year; taxed in Assessment Year.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-305",
-    "categoryId": "accounting",
-    "question": "On an intra-state supply of goods within Jammu and Kashmir, which components of GST are levied?",
-    "answer": "CGST and SGST (or UTGST)",
-    "options": [
-      "Customs Duty and Excise",
-      "CGST and SGST (or UTGST)",
-      "IGST only",
-      "Service Tax and VAT"
-    ],
-    "explanation": "Intra-state transactions attract Central GST (CGST) and State/UT GST (SGST/UTGST) in equal proportions.",
-    "tip": "Intra-state = CGST + SGST; Inter-state = IGST.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-306",
-    "categoryId": "accounting",
-    "question": "The GST Council is a constitutional body established under which Article of the Constitution of India?",
-    "answer": "Article 279A",
-    "options": [
-      "Article 246A",
-      "Article 269A",
-      "Article 279A",
-      "Article 280"
-    ],
-    "explanation": "Article 279A, added by the 101st Amendment, establishes the GST Council chaired by the Union Finance Minister.",
-    "tip": "GST Council = Article 279A.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-307",
-    "categoryId": "accounting",
-    "question": "What is the purpose of Input Tax Credit (ITC) under GST law?",
-    "answer": "To prevent the cascading effect of taxation (tax on tax) across the supply chain",
-    "options": [
-      "To prevent the cascading effect of taxation (tax on tax) across the supply chain",
-      "To eliminate customs tariffs on foreign imports",
-      "To provide direct cash subsidies to manufacturers",
-      "To exempt luxury services from corporate tax"
-    ],
-    "explanation": "ITC allows offsetting taxes paid on inputs against taxes due on output supplies, ensuring tax is levied only on value addition.",
-    "tip": "ITC eliminates tax cascading.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-308",
-    "categoryId": "accounting",
-    "question": "Under Section 80D of the Income Tax Act, 1961, deductions are allowed for:",
-    "answer": "Medical insurance premium paid for self, family, and parents",
-    "options": [
-      "Medical insurance premium paid for self, family, and parents",
-      "Repayment of housing loan principal",
-      "Investments in Public Provident Fund (PPF)",
-      "Interest on higher education loans"
-    ],
-    "explanation": "Section 80D provides tax relief on health insurance premiums paid for self, spouse, children, and senior citizen parents.",
-    "tip": "Section 80D = Health insurance deductions.",
-    "difficulty": "beginner"
   },
   {
     "id": "acc-309",
@@ -4647,96 +2757,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-310",
-    "categoryId": "accounting",
-    "question": "A budget that is designed to remain unchanged regardless of the volume of output actually produced is called a:",
-    "answer": "Fixed Budget",
-    "options": [
-      "Zero-Based Budget",
-      "Flexible Budget",
-      "Master Budget",
-      "Fixed Budget"
-    ],
-    "explanation": "A fixed budget is prepared for a single predetermined level of operational activity.",
-    "tip": "Fixed budget does not adjust for volume.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-311",
-    "categoryId": "accounting",
-    "question": "In marginal costing, if Selling Price is ₹50, Variable Cost is ₹30, and Fixed Costs are ₹100000, what is the Break-Even Point in units?",
-    "answer": "5,000 units",
-    "options": [
-      "10,000 units",
-      "20,000 units",
-      "2,000 units",
-      "5,000 units"
-    ],
-    "explanation": "Contribution = SP - VC = 50 - 30 = ₹20. BEP (units) = Fixed Costs / Contribution per unit = 100,000 / 20 = 5,000 units.",
-    "tip": "BEP = Fixed Cost / Contribution per unit.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-312",
-    "categoryId": "accounting",
-    "question": "What is the P/V ratio if sales are ₹200000 and contribution is ₹80000?",
-    "answer": "40%",
-    "options": [
-      "25%",
-      "40%",
-      "50%",
-      "60%"
-    ],
-    "explanation": "P/V Ratio = (Contribution / Sales) × 100 = (80,000 / 200,000) × 100 = 40%.",
-    "tip": "P/V ratio = Contribution / Sales × 100.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-313",
-    "categoryId": "accounting",
-    "question": "Indian Accounting Standards (Ind AS) are formulated by the ICAI and converged with:",
-    "answer": "International Financial Reporting Standards (IFRS)",
-    "options": [
-      "International Financial Reporting Standards (IFRS)",
-      "United Nations System of National Accounts",
-      "US Generally Accepted Accounting Principles (US GAAP)",
-      "Basel III Banking Norms"
-    ],
-    "explanation": "Ind AS standards are converged with IFRS, enabling global comparability of Indian corporate statements.",
-    "tip": "Ind AS is converged with IFRS.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-314",
-    "categoryId": "accounting",
-    "question": "The investigative discipline that examines financial evidence for embezzlement, bribery, and court litigation is:",
-    "answer": "Forensic Accounting",
-    "options": [
-      "Forensic Accounting",
-      "Social Accounting",
-      "Inflation Accounting",
-      "Cost Accounting"
-    ],
-    "explanation": "Forensic accounting combines accounting, auditing, and investigative legal skills to detect fraud and support prosecution.",
-    "tip": "Forensic Accounting = Investigative accounting for fraud.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-315",
-    "categoryId": "accounting",
-    "question": "Under MCA rules for computerized accounting software, an \"Audit Trail\" feature must:",
-    "answer": "Record an immutable log of every edit, alteration, and deletion with date, time, and user ID",
-    "options": [
-      "Record an immutable log of every edit, alteration, and deletion with date, time, and user ID",
-      "Automatically delete audit records after 90 days",
-      "Block all credit sales to customers",
-      "Send quarterly tax summaries to the central registry"
-    ],
-    "explanation": "The audit trail mandate ensures traceability of all accounting entries to prevent retrospective fraud and tampering.",
-    "tip": "Audit Trail tracks all transaction modifications.",
-    "difficulty": "intermediate"
-  },
-  {
     "id": "acc-316",
     "categoryId": "accounting",
     "question": "Which voucher is prepared when cash of ₹7800 is paid for office electricity expense?",
@@ -4749,36 +2769,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     ],
     "explanation": "Payment vouchers (Debit Vouchers) are prepared to record cash or cheque disbursements with supporting bills.",
     "tip": "Debit Voucher = Cash outflow.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-317",
-    "categoryId": "accounting",
-    "question": "A journal voucher (Transfer Voucher) is primarily used to record which type of transaction?",
-    "answer": "Non-cash transactions and year-end adjusting entries",
-    "options": [
-      "Cash withdrawals by the proprietor for personal use",
-      "Non-cash transactions and year-end adjusting entries",
-      "Cash deposits into the bank current account",
-      "Direct cash sales over the counter"
-    ],
-    "explanation": "Transfer vouchers document credit sales/purchases of assets, depreciation, rectification, and non-cash adjustments.",
-    "tip": "Transfer Voucher = Non-cash adjustment.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-318",
-    "categoryId": "accounting",
-    "question": "In a voucher system, an external source document like an invoice from supplier \"M/s ABC\" is termed as:",
-    "answer": "Supporting Voucher",
-    "options": [
-      "Petty Cash Cheque",
-      "Supporting Voucher",
-      "Contra Voucher",
-      "Primary Journal Voucher"
-    ],
-    "explanation": "Supporting vouchers are third-party documentary evidences (invoices, receipts, challans) attached to internal vouchers.",
-    "tip": "Supporting voucher = External source evidence.",
     "difficulty": "beginner"
   },
   {
@@ -4812,36 +2802,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-321",
-    "categoryId": "accounting",
-    "question": "What does a credit balance as per the Bank Pass Book signify?",
-    "answer": "A favourable deposit balance belonging to the customer",
-    "options": [
-      "An overdraft owed by the customer to the bank",
-      "An error in the trial balance",
-      "A dishonored cheque",
-      "A favourable deposit balance belonging to the customer"
-    ],
-    "explanation": "From the bank's perspective, customer deposits are a liability (credit). Hence, Pass Book credit = Favourable deposit.",
-    "tip": "Pass Book Credit = Favourable balance; Debit = Overdraft.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-322",
-    "categoryId": "accounting",
-    "question": "When starting BRS with \"Overdraft as per Pass Book\", cheques issued but not presented should be:",
-    "answer": "Deducted from the overdraft balance",
-    "options": [
-      "Posted to Suspense Account",
-      "Added to the overdraft balance",
-      "Deducted from the overdraft balance",
-      "Ignored completely"
-    ],
-    "explanation": "Cheques issued but not presented decrease the overdraft as per Cash Book. Thus, deduct from Pass Book overdraft to reach Cash Book.",
-    "tip": "Reverse normal rule when starting with Overdraft as per Pass Book.",
-    "difficulty": "advanced"
-  },
-  {
     "id": "acc-323",
     "categoryId": "accounting",
     "question": "Partners X and Y contribute ₹96000 and ₹34500 as capital without any partnership deed. If the firm earns a profit of ₹48000, how is it divided?",
@@ -4854,66 +2814,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     ],
     "explanation": "Section 13(b) of the Partnership Act 1932 states that without a partnership deed, profits must be shared equally.",
     "tip": "No deed = Equal profit sharing regardless of capital.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-324",
-    "categoryId": "accounting",
-    "question": "In a partnership, interest on a partner's loan is considered as:",
-    "answer": "A charge against profits (debited to Profit & Loss Account)",
-    "options": [
-      "A charge against profits (debited to Profit & Loss Account)",
-      "A transfer to General Reserve",
-      "A capital receipt credited to partner equity",
-      "An appropriation of profits (debited to P&L Appropriation Account)"
-    ],
-    "explanation": "Interest on partner loan is a business expense payable regardless of profit or loss, so it is debited to P&L Account.",
-    "tip": "Partner loan interest = Charge against profit.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-325",
-    "categoryId": "accounting",
-    "question": "Under the Fluctuating Capital method of partnership accounting, which of the following is credited to Partner's Capital Account?",
-    "answer": "Interest on Capital and Share of Profit",
-    "options": [
-      "Purchase of office equipment",
-      "Interest on Capital and Share of Profit",
-      "Share of Net Loss",
-      "Drawings and Interest on Drawings"
-    ],
-    "explanation": "Items that increase the partner's claim (capital introduced, interest on capital, salary, profit share) are credited.",
-    "tip": "Partner Capital Credit: Additions, Interest on Capital, Profits.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-326",
-    "categoryId": "accounting",
-    "question": "When a new partner brings premium for goodwill in cash upon admission, it is shared by old partners in their:",
-    "answer": "Sacrificing Ratio",
-    "options": [
-      "New Profit Sharing Ratio",
-      "Old Profit Sharing Ratio",
-      "Sacrificing Ratio",
-      "Capital Ratio"
-    ],
-    "explanation": "Goodwill premium compensates old partners for the portion of profit share sacrificed, so it is credited in the sacrificing ratio.",
-    "tip": "Goodwill premium credited in Sacrificing Ratio.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-327",
-    "categoryId": "accounting",
-    "question": "In which book of account are nominal accounts closed at the end of the financial year by transferring to Trading and P&L Account?",
-    "answer": "Ledger",
-    "options": [
-      "Trial Balance",
-      "Journal Proper",
-      "Ledger",
-      "Cash Book"
-    ],
-    "explanation": "All nominal accounts (revenues and expenses) in the ledger are closed at year-end by transfer to Trading/P&L.",
-    "tip": "Nominal accounts close into Trading & P&L.",
     "difficulty": "beginner"
   },
   {
@@ -4932,66 +2832,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-329",
-    "categoryId": "accounting",
-    "question": "Which column of a Three-Column Cash Book is totaled but NEVER balanced?",
-    "answer": "Discount columns (Discount Allowed and Discount Received)",
-    "options": [
-      "Discount columns (Discount Allowed and Discount Received)",
-      "Ledger Folio column",
-      "Bank column",
-      "Cash column"
-    ],
-    "explanation": "Discount columns are totaled and transferred directly to Discount Allowed A/c (debit) and Discount Received A/c (credit).",
-    "tip": "Discount columns are totaled, not balanced.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-330",
-    "categoryId": "accounting",
-    "question": "What is the primary duty of an independent statutory auditor under the Companies Act?",
-    "answer": "To report whether financial statements give a true and fair view of the state of affairs",
-    "options": [
-      "To determine the market share price of company stock",
-      "To maintain daily petty cash registers for the client",
-      "To guarantee complete recovery of bad debts",
-      "To report whether financial statements give a true and fair view of the state of affairs"
-    ],
-    "explanation": "The auditor provides an objective professional opinion on the truth and fairness of financial statements.",
-    "tip": "Auditor reports a \"True and Fair View\".",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-331",
-    "categoryId": "accounting",
-    "question": "Verification of an asset involves confirming which three essential aspects?",
-    "answer": "Existence, Ownership/Title, and Proper Valuation",
-    "options": [
-      "Purchase price, invoice number, and delivery date",
-      "Vendor identity, payment receipt, and check counterfoil",
-      "Existence, Ownership/Title, and Proper Valuation",
-      "Daily physical counting, insurance status, and resale broker"
-    ],
-    "explanation": "Verification checks existence, ownership/title, lack of encumbrance, and correct valuation on the balance sheet.",
-    "tip": "Verification = Existence + Ownership + Valuation.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-332",
-    "categoryId": "accounting",
-    "question": "An auditor issues a \"Disclaimer of Opinion\" when:",
-    "answer": "The auditor is unable to obtain sufficient appropriate audit evidence due to severe scope limitation",
-    "options": [
-      "The auditor is unable to obtain sufficient appropriate audit evidence due to severe scope limitation",
-      "The company earns record high operating profits",
-      "The internal audit team was appointed by the board",
-      "Minor arithmetical errors are detected in petty cash"
-    ],
-    "explanation": "A disclaimer is issued when scope limitations prevent forming an opinion on financial statements as a whole.",
-    "tip": "Disclaimer = Scope limitation prevents forming an opinion.",
-    "difficulty": "advanced"
-  },
-  {
     "id": "acc-333",
     "categoryId": "accounting",
     "question": "An amount of ₹1975 received from debtor \"Mr. A\" was correctly entered in Cash Book but omitted from Mr. A's ledger. What type of error is this?",
@@ -5005,21 +2845,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "explanation": "Omission from only one ledger account creates an error of partial omission, causing the trial balance to disagree.",
     "tip": "Partial omission causes trial balance disagreement.",
     "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-334",
-    "categoryId": "accounting",
-    "question": "Which of the following errors is classified as a \"Compensating Error\"?",
-    "answer": "An over-debit of ₹500 in one account offset by an over-credit of ₹500 in an unrelated account",
-    "options": [
-      "An over-debit of ₹500 in one account offset by an over-credit of ₹500 in an unrelated account",
-      "Posting ₹450 as ₹540 in the same ledger account",
-      "Failing to record a sales transaction in both books",
-      "Treating factory plant repairs as plant acquisition"
-    ],
-    "explanation": "Compensating errors occur when two independent mistakes neutralize each other so trial balance totals still balance.",
-    "tip": "Compensating errors offset each other.",
-    "difficulty": "beginner"
   },
   {
     "id": "acc-335",
@@ -5052,36 +2877,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-337",
-    "categoryId": "accounting",
-    "question": "Carriage Outwards (freight on sales to customers) is recorded in which account?",
-    "answer": "Debit side of Profit and Loss Account",
-    "options": [
-      "Credit side of Trading Account",
-      "Balance sheet Current Assets",
-      "Debit side of Profit and Loss Account",
-      "Debit side of Trading Account"
-    ],
-    "explanation": "Carriage Outward is an indirect selling and distribution expense, debited to Profit and Loss Account (Carriage Inward goes to Trading).",
-    "tip": "Carriage Inward = Trading; Carriage Outward = P&L.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-338",
-    "categoryId": "accounting",
-    "question": "In marshalling a balance sheet under the \"Order of Permanence\", which asset is presented first?",
-    "answer": "Land and Buildings (Fixed Assets)",
-    "options": [
-      "Marketable Securities",
-      "Cash in Hand",
-      "Land and Buildings (Fixed Assets)",
-      "Sundry Debtors"
-    ],
-    "explanation": "Order of permanence places the most permanent fixed assets (Land/Buildings) first and liquid assets (Cash) last.",
-    "tip": "Order of Permanence = Fixed assets first.",
-    "difficulty": "beginner"
-  },
-  {
     "id": "acc-339",
     "categoryId": "accounting",
     "question": "In single-entry accounting, if Closing Capital is ₹79500, Drawings ₹10000, Fresh Capital ₹5000, and Opening Capital ₹50000, what is Net Profit?",
@@ -5095,186 +2890,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "explanation": "Net Profit = Closing Capital + Drawings - Additional Capital - Opening Capital.",
     "tip": "Profit = (Closing Capital + Drawings) - (Opening Capital + Fresh Capital).",
     "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-340",
-    "categoryId": "accounting",
-    "question": "The statement prepared in single-entry bookkeeping to determine capital at the beginning or end of the year is called:",
-    "answer": "Statement of Affairs",
-    "options": [
-      "Income Statement",
-      "Balance Sheet",
-      "Trial Balance",
-      "Statement of Affairs"
-    ],
-    "explanation": "A Statement of Affairs lists assets and liabilities from incomplete records to calculate capital as a balancing figure.",
-    "tip": "Statement of Affairs = Single-entry equivalent of Balance Sheet.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-341",
-    "categoryId": "accounting",
-    "question": "What does \"Social Audit\" assess in public governance and corporate operations?",
-    "answer": "Social impact, ethical governance, community benefit, and scheme delivery",
-    "options": [
-      "Stock market dividend yields of public enterprises",
-      "Physical wear and tear of computing hardware",
-      "Accuracy of income tax deductions under Section 80C",
-      "Social impact, ethical governance, community benefit, and scheme delivery"
-    ],
-    "explanation": "Social audit evaluates an organization's performance in meeting social responsibility, public welfare, and community commitments.",
-    "tip": "Social Audit = Impact on society & public welfare.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-342",
-    "categoryId": "accounting",
-    "question": "The Public Financial Management System (PFMS) operates under the administrative control of which authority?",
-    "answer": "Controller General of Accounts (CGA), Department of Expenditure, Ministry of Finance",
-    "options": [
-      "Chairman, Central Board of Direct Taxes (CBDT)",
-      "Comptroller and Auditor General of India (CAG)",
-      "Governor, Reserve Bank of India",
-      "Controller General of Accounts (CGA), Department of Expenditure, Ministry of Finance"
-    ],
-    "explanation": "PFMS is developed and implemented by the Office of Controller General of Accounts (CGA), Ministry of Finance.",
-    "tip": "PFMS is managed by CGA, Ministry of Finance.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-343",
-    "categoryId": "accounting",
-    "question": "Which constitutional fund under Article 266(1) receives all government revenues, loans raised, and loan recoveries?",
-    "answer": "Consolidated Fund of India",
-    "options": [
-      "National Disaster Response Fund",
-      "Public Account of India",
-      "Contingency Fund of India",
-      "Consolidated Fund of India"
-    ],
-    "explanation": "Article 266(1) establishes the Consolidated Fund. No money can be appropriated from it except by law enacted by Parliament.",
-    "tip": "Consolidated Fund = Article 266(1).",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-344",
-    "categoryId": "accounting",
-    "question": "Under Article 267 of the Indian Constitution, the Contingency Fund of India is held at the disposal of:",
-    "answer": "The President of India",
-    "options": [
-      "The Speaker of the Lok Sabha",
-      "The Prime Minister of India",
-      "The President of India",
-      "The Comptroller and Auditor General"
-    ],
-    "explanation": "The Contingency Fund is held by the President to meet unforeseen urgent expenses pending legislative sanction.",
-    "tip": "Contingency Fund = President of India (Article 267).",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-345",
-    "categoryId": "accounting",
-    "question": "Public moneys held by the government as banker/custodian (like Provident Funds and judicial deposits) are credited to:",
-    "answer": "Public Account of India (Article 266(2))",
-    "options": [
-      "Public Account of India (Article 266(2))",
-      "Consolidated Fund of India",
-      "Prime Minister Relief Fund",
-      "Contingency Fund of India"
-    ],
-    "explanation": "Article 266(2) governs the Public Account where government acts as a trustee or banker.",
-    "tip": "Public Account = Article 266(2).",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-346",
-    "categoryId": "accounting",
-    "question": "The audit reports of the Comptroller and Auditor General (CAG) relating to the accounts of the Union are submitted under Article 151 to:",
-    "answer": "The President of India (who causes them to be laid before Parliament)",
-    "options": [
-      "The Chief Justice of India",
-      "The Central Vigilance Commissioner",
-      "The President of India (who causes them to be laid before Parliament)",
-      "The Prime Minister directly"
-    ],
-    "explanation": "Under Article 151(1), CAG reports on Union accounts are submitted to the President, who lays them before both Houses of Parliament.",
-    "tip": "CAG reports go to the President / Governor.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-347",
-    "categoryId": "accounting",
-    "question": "Under the Income Tax Act, 1961, what is the term for the financial year immediately following the Previous Year in which income is assessed?",
-    "answer": "Assessment Year",
-    "options": [
-      "Base Year",
-      "Assessment Year",
-      "Calendar Year",
-      "Previous Year"
-    ],
-    "explanation": "Income earned during the Previous Year is assessed and taxed during the Assessment Year.",
-    "tip": "Income earned in Previous Year; taxed in Assessment Year.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-348",
-    "categoryId": "accounting",
-    "question": "On an intra-state supply of goods within Jammu and Kashmir, which components of GST are levied?",
-    "answer": "CGST and SGST (or UTGST)",
-    "options": [
-      "Service Tax and VAT",
-      "CGST and SGST (or UTGST)",
-      "IGST only",
-      "Customs Duty and Excise"
-    ],
-    "explanation": "Intra-state transactions attract Central GST (CGST) and State/UT GST (SGST/UTGST) in equal proportions.",
-    "tip": "Intra-state = CGST + SGST; Inter-state = IGST.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-349",
-    "categoryId": "accounting",
-    "question": "The GST Council is a constitutional body established under which Article of the Constitution of India?",
-    "answer": "Article 279A",
-    "options": [
-      "Article 280",
-      "Article 246A",
-      "Article 269A",
-      "Article 279A"
-    ],
-    "explanation": "Article 279A, added by the 101st Amendment, establishes the GST Council chaired by the Union Finance Minister.",
-    "tip": "GST Council = Article 279A.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-350",
-    "categoryId": "accounting",
-    "question": "What is the purpose of Input Tax Credit (ITC) under GST law?",
-    "answer": "To prevent the cascading effect of taxation (tax on tax) across the supply chain",
-    "options": [
-      "To prevent the cascading effect of taxation (tax on tax) across the supply chain",
-      "To provide direct cash subsidies to manufacturers",
-      "To eliminate customs tariffs on foreign imports",
-      "To exempt luxury services from corporate tax"
-    ],
-    "explanation": "ITC allows offsetting taxes paid on inputs against taxes due on output supplies, ensuring tax is levied only on value addition.",
-    "tip": "ITC eliminates tax cascading.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-351",
-    "categoryId": "accounting",
-    "question": "Under Section 80D of the Income Tax Act, 1961, deductions are allowed for:",
-    "answer": "Medical insurance premium paid for self, family, and parents",
-    "options": [
-      "Investments in Public Provident Fund (PPF)",
-      "Interest on higher education loans",
-      "Repayment of housing loan principal",
-      "Medical insurance premium paid for self, family, and parents"
-    ],
-    "explanation": "Section 80D provides tax relief on health insurance premiums paid for self, spouse, children, and senior citizen parents.",
-    "tip": "Section 80D = Health insurance deductions.",
-    "difficulty": "beginner"
   },
   {
     "id": "acc-352",
@@ -5292,96 +2907,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-353",
-    "categoryId": "accounting",
-    "question": "A budget that is designed to remain unchanged regardless of the volume of output actually produced is called a:",
-    "answer": "Fixed Budget",
-    "options": [
-      "Zero-Based Budget",
-      "Flexible Budget",
-      "Master Budget",
-      "Fixed Budget"
-    ],
-    "explanation": "A fixed budget is prepared for a single predetermined level of operational activity.",
-    "tip": "Fixed budget does not adjust for volume.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-354",
-    "categoryId": "accounting",
-    "question": "In marginal costing, if Selling Price is ₹50, Variable Cost is ₹30, and Fixed Costs are ₹100000, what is the Break-Even Point in units?",
-    "answer": "5,000 units",
-    "options": [
-      "10,000 units",
-      "2,000 units",
-      "20,000 units",
-      "5,000 units"
-    ],
-    "explanation": "Contribution = SP - VC = 50 - 30 = ₹20. BEP (units) = Fixed Costs / Contribution per unit = 100,000 / 20 = 5,000 units.",
-    "tip": "BEP = Fixed Cost / Contribution per unit.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-355",
-    "categoryId": "accounting",
-    "question": "What is the P/V ratio if sales are ₹200000 and contribution is ₹80000?",
-    "answer": "40%",
-    "options": [
-      "25%",
-      "40%",
-      "50%",
-      "60%"
-    ],
-    "explanation": "P/V Ratio = (Contribution / Sales) × 100 = (80,000 / 200,000) × 100 = 40%.",
-    "tip": "P/V ratio = Contribution / Sales × 100.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-356",
-    "categoryId": "accounting",
-    "question": "Indian Accounting Standards (Ind AS) are formulated by the ICAI and converged with:",
-    "answer": "International Financial Reporting Standards (IFRS)",
-    "options": [
-      "US Generally Accepted Accounting Principles (US GAAP)",
-      "United Nations System of National Accounts",
-      "International Financial Reporting Standards (IFRS)",
-      "Basel III Banking Norms"
-    ],
-    "explanation": "Ind AS standards are converged with IFRS, enabling global comparability of Indian corporate statements.",
-    "tip": "Ind AS is converged with IFRS.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-357",
-    "categoryId": "accounting",
-    "question": "The investigative discipline that examines financial evidence for embezzlement, bribery, and court litigation is:",
-    "answer": "Forensic Accounting",
-    "options": [
-      "Social Accounting",
-      "Inflation Accounting",
-      "Cost Accounting",
-      "Forensic Accounting"
-    ],
-    "explanation": "Forensic accounting combines accounting, auditing, and investigative legal skills to detect fraud and support prosecution.",
-    "tip": "Forensic Accounting = Investigative accounting for fraud.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-358",
-    "categoryId": "accounting",
-    "question": "Under MCA rules for computerized accounting software, an \"Audit Trail\" feature must:",
-    "answer": "Record an immutable log of every edit, alteration, and deletion with date, time, and user ID",
-    "options": [
-      "Send quarterly tax summaries to the central registry",
-      "Record an immutable log of every edit, alteration, and deletion with date, time, and user ID",
-      "Block all credit sales to customers",
-      "Automatically delete audit records after 90 days"
-    ],
-    "explanation": "The audit trail mandate ensures traceability of all accounting entries to prevent retrospective fraud and tampering.",
-    "tip": "Audit Trail tracks all transaction modifications.",
-    "difficulty": "intermediate"
-  },
-  {
     "id": "acc-359",
     "categoryId": "accounting",
     "question": "Which voucher is prepared when cash of ₹9950 is paid for office electricity expense?",
@@ -5394,36 +2919,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     ],
     "explanation": "Payment vouchers (Debit Vouchers) are prepared to record cash or cheque disbursements with supporting bills.",
     "tip": "Debit Voucher = Cash outflow.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-360",
-    "categoryId": "accounting",
-    "question": "A journal voucher (Transfer Voucher) is primarily used to record which type of transaction?",
-    "answer": "Non-cash transactions and year-end adjusting entries",
-    "options": [
-      "Cash deposits into the bank current account",
-      "Direct cash sales over the counter",
-      "Cash withdrawals by the proprietor for personal use",
-      "Non-cash transactions and year-end adjusting entries"
-    ],
-    "explanation": "Transfer vouchers document credit sales/purchases of assets, depreciation, rectification, and non-cash adjustments.",
-    "tip": "Transfer Voucher = Non-cash adjustment.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-361",
-    "categoryId": "accounting",
-    "question": "In a voucher system, an external source document like an invoice from supplier \"M/s ABC\" is termed as:",
-    "answer": "Supporting Voucher",
-    "options": [
-      "Primary Journal Voucher",
-      "Supporting Voucher",
-      "Contra Voucher",
-      "Petty Cash Cheque"
-    ],
-    "explanation": "Supporting vouchers are third-party documentary evidences (invoices, receipts, challans) attached to internal vouchers.",
-    "tip": "Supporting voucher = External source evidence.",
     "difficulty": "beginner"
   },
   {
@@ -5457,36 +2952,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-364",
-    "categoryId": "accounting",
-    "question": "What does a credit balance as per the Bank Pass Book signify?",
-    "answer": "A favourable deposit balance belonging to the customer",
-    "options": [
-      "An overdraft owed by the customer to the bank",
-      "A favourable deposit balance belonging to the customer",
-      "A dishonored cheque",
-      "An error in the trial balance"
-    ],
-    "explanation": "From the bank's perspective, customer deposits are a liability (credit). Hence, Pass Book credit = Favourable deposit.",
-    "tip": "Pass Book Credit = Favourable balance; Debit = Overdraft.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-365",
-    "categoryId": "accounting",
-    "question": "When starting BRS with \"Overdraft as per Pass Book\", cheques issued but not presented should be:",
-    "answer": "Deducted from the overdraft balance",
-    "options": [
-      "Deducted from the overdraft balance",
-      "Posted to Suspense Account",
-      "Ignored completely",
-      "Added to the overdraft balance"
-    ],
-    "explanation": "Cheques issued but not presented decrease the overdraft as per Cash Book. Thus, deduct from Pass Book overdraft to reach Cash Book.",
-    "tip": "Reverse normal rule when starting with Overdraft as per Pass Book.",
-    "difficulty": "advanced"
-  },
-  {
     "id": "acc-366",
     "categoryId": "accounting",
     "question": "Partners X and Y contribute ₹82000 and ₹59000 as capital without any partnership deed. If the firm earns a profit of ₹41000, how is it divided?",
@@ -5499,66 +2964,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     ],
     "explanation": "Section 13(b) of the Partnership Act 1932 states that without a partnership deed, profits must be shared equally.",
     "tip": "No deed = Equal profit sharing regardless of capital.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-367",
-    "categoryId": "accounting",
-    "question": "In a partnership, interest on a partner's loan is considered as:",
-    "answer": "A charge against profits (debited to Profit & Loss Account)",
-    "options": [
-      "A capital receipt credited to partner equity",
-      "A charge against profits (debited to Profit & Loss Account)",
-      "A transfer to General Reserve",
-      "An appropriation of profits (debited to P&L Appropriation Account)"
-    ],
-    "explanation": "Interest on partner loan is a business expense payable regardless of profit or loss, so it is debited to P&L Account.",
-    "tip": "Partner loan interest = Charge against profit.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-368",
-    "categoryId": "accounting",
-    "question": "Under the Fluctuating Capital method of partnership accounting, which of the following is credited to Partner's Capital Account?",
-    "answer": "Interest on Capital and Share of Profit",
-    "options": [
-      "Purchase of office equipment",
-      "Interest on Capital and Share of Profit",
-      "Share of Net Loss",
-      "Drawings and Interest on Drawings"
-    ],
-    "explanation": "Items that increase the partner's claim (capital introduced, interest on capital, salary, profit share) are credited.",
-    "tip": "Partner Capital Credit: Additions, Interest on Capital, Profits.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-369",
-    "categoryId": "accounting",
-    "question": "When a new partner brings premium for goodwill in cash upon admission, it is shared by old partners in their:",
-    "answer": "Sacrificing Ratio",
-    "options": [
-      "New Profit Sharing Ratio",
-      "Old Profit Sharing Ratio",
-      "Sacrificing Ratio",
-      "Capital Ratio"
-    ],
-    "explanation": "Goodwill premium compensates old partners for the portion of profit share sacrificed, so it is credited in the sacrificing ratio.",
-    "tip": "Goodwill premium credited in Sacrificing Ratio.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-370",
-    "categoryId": "accounting",
-    "question": "In which book of account are nominal accounts closed at the end of the financial year by transferring to Trading and P&L Account?",
-    "answer": "Ledger",
-    "options": [
-      "Journal Proper",
-      "Cash Book",
-      "Ledger",
-      "Trial Balance"
-    ],
-    "explanation": "All nominal accounts (revenues and expenses) in the ledger are closed at year-end by transfer to Trading/P&L.",
-    "tip": "Nominal accounts close into Trading & P&L.",
     "difficulty": "beginner"
   },
   {
@@ -5577,66 +2982,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-372",
-    "categoryId": "accounting",
-    "question": "Which column of a Three-Column Cash Book is totaled but NEVER balanced?",
-    "answer": "Discount columns (Discount Allowed and Discount Received)",
-    "options": [
-      "Discount columns (Discount Allowed and Discount Received)",
-      "Ledger Folio column",
-      "Bank column",
-      "Cash column"
-    ],
-    "explanation": "Discount columns are totaled and transferred directly to Discount Allowed A/c (debit) and Discount Received A/c (credit).",
-    "tip": "Discount columns are totaled, not balanced.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-373",
-    "categoryId": "accounting",
-    "question": "What is the primary duty of an independent statutory auditor under the Companies Act?",
-    "answer": "To report whether financial statements give a true and fair view of the state of affairs",
-    "options": [
-      "To report whether financial statements give a true and fair view of the state of affairs",
-      "To determine the market share price of company stock",
-      "To maintain daily petty cash registers for the client",
-      "To guarantee complete recovery of bad debts"
-    ],
-    "explanation": "The auditor provides an objective professional opinion on the truth and fairness of financial statements.",
-    "tip": "Auditor reports a \"True and Fair View\".",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-374",
-    "categoryId": "accounting",
-    "question": "Verification of an asset involves confirming which three essential aspects?",
-    "answer": "Existence, Ownership/Title, and Proper Valuation",
-    "options": [
-      "Daily physical counting, insurance status, and resale broker",
-      "Existence, Ownership/Title, and Proper Valuation",
-      "Purchase price, invoice number, and delivery date",
-      "Vendor identity, payment receipt, and check counterfoil"
-    ],
-    "explanation": "Verification checks existence, ownership/title, lack of encumbrance, and correct valuation on the balance sheet.",
-    "tip": "Verification = Existence + Ownership + Valuation.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-375",
-    "categoryId": "accounting",
-    "question": "An auditor issues a \"Disclaimer of Opinion\" when:",
-    "answer": "The auditor is unable to obtain sufficient appropriate audit evidence due to severe scope limitation",
-    "options": [
-      "Minor arithmetical errors are detected in petty cash",
-      "The auditor is unable to obtain sufficient appropriate audit evidence due to severe scope limitation",
-      "The company earns record high operating profits",
-      "The internal audit team was appointed by the board"
-    ],
-    "explanation": "A disclaimer is issued when scope limitations prevent forming an opinion on financial statements as a whole.",
-    "tip": "Disclaimer = Scope limitation prevents forming an opinion.",
-    "difficulty": "advanced"
-  },
-  {
     "id": "acc-376",
     "categoryId": "accounting",
     "question": "An amount of ₹1200 received from debtor \"Mr. A\" was correctly entered in Cash Book but omitted from Mr. A's ledger. What type of error is this?",
@@ -5650,21 +2995,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "explanation": "Omission from only one ledger account creates an error of partial omission, causing the trial balance to disagree.",
     "tip": "Partial omission causes trial balance disagreement.",
     "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-377",
-    "categoryId": "accounting",
-    "question": "Which of the following errors is classified as a \"Compensating Error\"?",
-    "answer": "An over-debit of ₹500 in one account offset by an over-credit of ₹500 in an unrelated account",
-    "options": [
-      "Failing to record a sales transaction in both books",
-      "Treating factory plant repairs as plant acquisition",
-      "An over-debit of ₹500 in one account offset by an over-credit of ₹500 in an unrelated account",
-      "Posting ₹450 as ₹540 in the same ledger account"
-    ],
-    "explanation": "Compensating errors occur when two independent mistakes neutralize each other so trial balance totals still balance.",
-    "tip": "Compensating errors offset each other.",
-    "difficulty": "beginner"
   },
   {
     "id": "acc-378",
@@ -5697,36 +3027,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-380",
-    "categoryId": "accounting",
-    "question": "Carriage Outwards (freight on sales to customers) is recorded in which account?",
-    "answer": "Debit side of Profit and Loss Account",
-    "options": [
-      "Debit side of Profit and Loss Account",
-      "Debit side of Trading Account",
-      "Balance sheet Current Assets",
-      "Credit side of Trading Account"
-    ],
-    "explanation": "Carriage Outward is an indirect selling and distribution expense, debited to Profit and Loss Account (Carriage Inward goes to Trading).",
-    "tip": "Carriage Inward = Trading; Carriage Outward = P&L.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-381",
-    "categoryId": "accounting",
-    "question": "In marshalling a balance sheet under the \"Order of Permanence\", which asset is presented first?",
-    "answer": "Land and Buildings (Fixed Assets)",
-    "options": [
-      "Land and Buildings (Fixed Assets)",
-      "Sundry Debtors",
-      "Cash in Hand",
-      "Marketable Securities"
-    ],
-    "explanation": "Order of permanence places the most permanent fixed assets (Land/Buildings) first and liquid assets (Cash) last.",
-    "tip": "Order of Permanence = Fixed assets first.",
-    "difficulty": "beginner"
-  },
-  {
     "id": "acc-382",
     "categoryId": "accounting",
     "question": "In single-entry accounting, if Closing Capital is ₹71000, Drawings ₹10000, Fresh Capital ₹5000, and Opening Capital ₹50000, what is Net Profit?",
@@ -5740,186 +3040,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "explanation": "Net Profit = Closing Capital + Drawings - Additional Capital - Opening Capital.",
     "tip": "Profit = (Closing Capital + Drawings) - (Opening Capital + Fresh Capital).",
     "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-383",
-    "categoryId": "accounting",
-    "question": "The statement prepared in single-entry bookkeeping to determine capital at the beginning or end of the year is called:",
-    "answer": "Statement of Affairs",
-    "options": [
-      "Balance Sheet",
-      "Trial Balance",
-      "Income Statement",
-      "Statement of Affairs"
-    ],
-    "explanation": "A Statement of Affairs lists assets and liabilities from incomplete records to calculate capital as a balancing figure.",
-    "tip": "Statement of Affairs = Single-entry equivalent of Balance Sheet.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-384",
-    "categoryId": "accounting",
-    "question": "What does \"Social Audit\" assess in public governance and corporate operations?",
-    "answer": "Social impact, ethical governance, community benefit, and scheme delivery",
-    "options": [
-      "Social impact, ethical governance, community benefit, and scheme delivery",
-      "Stock market dividend yields of public enterprises",
-      "Accuracy of income tax deductions under Section 80C",
-      "Physical wear and tear of computing hardware"
-    ],
-    "explanation": "Social audit evaluates an organization's performance in meeting social responsibility, public welfare, and community commitments.",
-    "tip": "Social Audit = Impact on society & public welfare.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-385",
-    "categoryId": "accounting",
-    "question": "The Public Financial Management System (PFMS) operates under the administrative control of which authority?",
-    "answer": "Controller General of Accounts (CGA), Department of Expenditure, Ministry of Finance",
-    "options": [
-      "Controller General of Accounts (CGA), Department of Expenditure, Ministry of Finance",
-      "Governor, Reserve Bank of India",
-      "Chairman, Central Board of Direct Taxes (CBDT)",
-      "Comptroller and Auditor General of India (CAG)"
-    ],
-    "explanation": "PFMS is developed and implemented by the Office of Controller General of Accounts (CGA), Ministry of Finance.",
-    "tip": "PFMS is managed by CGA, Ministry of Finance.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-386",
-    "categoryId": "accounting",
-    "question": "Which constitutional fund under Article 266(1) receives all government revenues, loans raised, and loan recoveries?",
-    "answer": "Consolidated Fund of India",
-    "options": [
-      "National Disaster Response Fund",
-      "Contingency Fund of India",
-      "Consolidated Fund of India",
-      "Public Account of India"
-    ],
-    "explanation": "Article 266(1) establishes the Consolidated Fund. No money can be appropriated from it except by law enacted by Parliament.",
-    "tip": "Consolidated Fund = Article 266(1).",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-387",
-    "categoryId": "accounting",
-    "question": "Under Article 267 of the Indian Constitution, the Contingency Fund of India is held at the disposal of:",
-    "answer": "The President of India",
-    "options": [
-      "The Comptroller and Auditor General",
-      "The Speaker of the Lok Sabha",
-      "The Prime Minister of India",
-      "The President of India"
-    ],
-    "explanation": "The Contingency Fund is held by the President to meet unforeseen urgent expenses pending legislative sanction.",
-    "tip": "Contingency Fund = President of India (Article 267).",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-388",
-    "categoryId": "accounting",
-    "question": "Public moneys held by the government as banker/custodian (like Provident Funds and judicial deposits) are credited to:",
-    "answer": "Public Account of India (Article 266(2))",
-    "options": [
-      "Public Account of India (Article 266(2))",
-      "Contingency Fund of India",
-      "Consolidated Fund of India",
-      "Prime Minister Relief Fund"
-    ],
-    "explanation": "Article 266(2) governs the Public Account where government acts as a trustee or banker.",
-    "tip": "Public Account = Article 266(2).",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-389",
-    "categoryId": "accounting",
-    "question": "The audit reports of the Comptroller and Auditor General (CAG) relating to the accounts of the Union are submitted under Article 151 to:",
-    "answer": "The President of India (who causes them to be laid before Parliament)",
-    "options": [
-      "The Central Vigilance Commissioner",
-      "The President of India (who causes them to be laid before Parliament)",
-      "The Chief Justice of India",
-      "The Prime Minister directly"
-    ],
-    "explanation": "Under Article 151(1), CAG reports on Union accounts are submitted to the President, who lays them before both Houses of Parliament.",
-    "tip": "CAG reports go to the President / Governor.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-390",
-    "categoryId": "accounting",
-    "question": "Under the Income Tax Act, 1961, what is the term for the financial year immediately following the Previous Year in which income is assessed?",
-    "answer": "Assessment Year",
-    "options": [
-      "Calendar Year",
-      "Previous Year",
-      "Assessment Year",
-      "Base Year"
-    ],
-    "explanation": "Income earned during the Previous Year is assessed and taxed during the Assessment Year.",
-    "tip": "Income earned in Previous Year; taxed in Assessment Year.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-391",
-    "categoryId": "accounting",
-    "question": "On an intra-state supply of goods within Jammu and Kashmir, which components of GST are levied?",
-    "answer": "CGST and SGST (or UTGST)",
-    "options": [
-      "CGST and SGST (or UTGST)",
-      "IGST only",
-      "Service Tax and VAT",
-      "Customs Duty and Excise"
-    ],
-    "explanation": "Intra-state transactions attract Central GST (CGST) and State/UT GST (SGST/UTGST) in equal proportions.",
-    "tip": "Intra-state = CGST + SGST; Inter-state = IGST.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-392",
-    "categoryId": "accounting",
-    "question": "The GST Council is a constitutional body established under which Article of the Constitution of India?",
-    "answer": "Article 279A",
-    "options": [
-      "Article 246A",
-      "Article 269A",
-      "Article 279A",
-      "Article 280"
-    ],
-    "explanation": "Article 279A, added by the 101st Amendment, establishes the GST Council chaired by the Union Finance Minister.",
-    "tip": "GST Council = Article 279A.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-393",
-    "categoryId": "accounting",
-    "question": "What is the purpose of Input Tax Credit (ITC) under GST law?",
-    "answer": "To prevent the cascading effect of taxation (tax on tax) across the supply chain",
-    "options": [
-      "To eliminate customs tariffs on foreign imports",
-      "To exempt luxury services from corporate tax",
-      "To prevent the cascading effect of taxation (tax on tax) across the supply chain",
-      "To provide direct cash subsidies to manufacturers"
-    ],
-    "explanation": "ITC allows offsetting taxes paid on inputs against taxes due on output supplies, ensuring tax is levied only on value addition.",
-    "tip": "ITC eliminates tax cascading.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-394",
-    "categoryId": "accounting",
-    "question": "Under Section 80D of the Income Tax Act, 1961, deductions are allowed for:",
-    "answer": "Medical insurance premium paid for self, family, and parents",
-    "options": [
-      "Medical insurance premium paid for self, family, and parents",
-      "Investments in Public Provident Fund (PPF)",
-      "Repayment of housing loan principal",
-      "Interest on higher education loans"
-    ],
-    "explanation": "Section 80D provides tax relief on health insurance premiums paid for self, spouse, children, and senior citizen parents.",
-    "tip": "Section 80D = Health insurance deductions.",
-    "difficulty": "beginner"
   },
   {
     "id": "acc-395",
@@ -5937,96 +3057,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-396",
-    "categoryId": "accounting",
-    "question": "A budget that is designed to remain unchanged regardless of the volume of output actually produced is called a:",
-    "answer": "Fixed Budget",
-    "options": [
-      "Zero-Based Budget",
-      "Flexible Budget",
-      "Fixed Budget",
-      "Master Budget"
-    ],
-    "explanation": "A fixed budget is prepared for a single predetermined level of operational activity.",
-    "tip": "Fixed budget does not adjust for volume.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-397",
-    "categoryId": "accounting",
-    "question": "In marginal costing, if Selling Price is ₹50, Variable Cost is ₹30, and Fixed Costs are ₹100000, what is the Break-Even Point in units?",
-    "answer": "5,000 units",
-    "options": [
-      "2,000 units",
-      "5,000 units",
-      "10,000 units",
-      "20,000 units"
-    ],
-    "explanation": "Contribution = SP - VC = 50 - 30 = ₹20. BEP (units) = Fixed Costs / Contribution per unit = 100,000 / 20 = 5,000 units.",
-    "tip": "BEP = Fixed Cost / Contribution per unit.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-398",
-    "categoryId": "accounting",
-    "question": "What is the P/V ratio if sales are ₹200000 and contribution is ₹80000?",
-    "answer": "40%",
-    "options": [
-      "25%",
-      "40%",
-      "50%",
-      "60%"
-    ],
-    "explanation": "P/V Ratio = (Contribution / Sales) × 100 = (80,000 / 200,000) × 100 = 40%.",
-    "tip": "P/V ratio = Contribution / Sales × 100.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-399",
-    "categoryId": "accounting",
-    "question": "Indian Accounting Standards (Ind AS) are formulated by the ICAI and converged with:",
-    "answer": "International Financial Reporting Standards (IFRS)",
-    "options": [
-      "International Financial Reporting Standards (IFRS)",
-      "United Nations System of National Accounts",
-      "US Generally Accepted Accounting Principles (US GAAP)",
-      "Basel III Banking Norms"
-    ],
-    "explanation": "Ind AS standards are converged with IFRS, enabling global comparability of Indian corporate statements.",
-    "tip": "Ind AS is converged with IFRS.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-400",
-    "categoryId": "accounting",
-    "question": "The investigative discipline that examines financial evidence for embezzlement, bribery, and court litigation is:",
-    "answer": "Forensic Accounting",
-    "options": [
-      "Cost Accounting",
-      "Forensic Accounting",
-      "Inflation Accounting",
-      "Social Accounting"
-    ],
-    "explanation": "Forensic accounting combines accounting, auditing, and investigative legal skills to detect fraud and support prosecution.",
-    "tip": "Forensic Accounting = Investigative accounting for fraud.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-401",
-    "categoryId": "accounting",
-    "question": "Under MCA rules for computerized accounting software, an \"Audit Trail\" feature must:",
-    "answer": "Record an immutable log of every edit, alteration, and deletion with date, time, and user ID",
-    "options": [
-      "Record an immutable log of every edit, alteration, and deletion with date, time, and user ID",
-      "Send quarterly tax summaries to the central registry",
-      "Automatically delete audit records after 90 days",
-      "Block all credit sales to customers"
-    ],
-    "explanation": "The audit trail mandate ensures traceability of all accounting entries to prevent retrospective fraud and tampering.",
-    "tip": "Audit Trail tracks all transaction modifications.",
-    "difficulty": "intermediate"
-  },
-  {
     "id": "acc-402",
     "categoryId": "accounting",
     "question": "Which voucher is prepared when cash of ₹3100 is paid for office electricity expense?",
@@ -6039,36 +3069,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     ],
     "explanation": "Payment vouchers (Debit Vouchers) are prepared to record cash or cheque disbursements with supporting bills.",
     "tip": "Debit Voucher = Cash outflow.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-403",
-    "categoryId": "accounting",
-    "question": "A journal voucher (Transfer Voucher) is primarily used to record which type of transaction?",
-    "answer": "Non-cash transactions and year-end adjusting entries",
-    "options": [
-      "Non-cash transactions and year-end adjusting entries",
-      "Cash withdrawals by the proprietor for personal use",
-      "Direct cash sales over the counter",
-      "Cash deposits into the bank current account"
-    ],
-    "explanation": "Transfer vouchers document credit sales/purchases of assets, depreciation, rectification, and non-cash adjustments.",
-    "tip": "Transfer Voucher = Non-cash adjustment.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-404",
-    "categoryId": "accounting",
-    "question": "In a voucher system, an external source document like an invoice from supplier \"M/s ABC\" is termed as:",
-    "answer": "Supporting Voucher",
-    "options": [
-      "Primary Journal Voucher",
-      "Supporting Voucher",
-      "Contra Voucher",
-      "Petty Cash Cheque"
-    ],
-    "explanation": "Supporting vouchers are third-party documentary evidences (invoices, receipts, challans) attached to internal vouchers.",
-    "tip": "Supporting voucher = External source evidence.",
     "difficulty": "beginner"
   },
   {
@@ -6102,36 +3102,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-407",
-    "categoryId": "accounting",
-    "question": "What does a credit balance as per the Bank Pass Book signify?",
-    "answer": "A favourable deposit balance belonging to the customer",
-    "options": [
-      "A favourable deposit balance belonging to the customer",
-      "An error in the trial balance",
-      "An overdraft owed by the customer to the bank",
-      "A dishonored cheque"
-    ],
-    "explanation": "From the bank's perspective, customer deposits are a liability (credit). Hence, Pass Book credit = Favourable deposit.",
-    "tip": "Pass Book Credit = Favourable balance; Debit = Overdraft.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-408",
-    "categoryId": "accounting",
-    "question": "When starting BRS with \"Overdraft as per Pass Book\", cheques issued but not presented should be:",
-    "answer": "Deducted from the overdraft balance",
-    "options": [
-      "Deducted from the overdraft balance",
-      "Added to the overdraft balance",
-      "Posted to Suspense Account",
-      "Ignored completely"
-    ],
-    "explanation": "Cheques issued but not presented decrease the overdraft as per Cash Book. Thus, deduct from Pass Book overdraft to reach Cash Book.",
-    "tip": "Reverse normal rule when starting with Overdraft as per Pass Book.",
-    "difficulty": "advanced"
-  },
-  {
     "id": "acc-409",
     "categoryId": "accounting",
     "question": "Partners X and Y contribute ₹68000 and ₹43500 as capital without any partnership deed. If the firm earns a profit of ₹34000, how is it divided?",
@@ -6144,66 +3114,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     ],
     "explanation": "Section 13(b) of the Partnership Act 1932 states that without a partnership deed, profits must be shared equally.",
     "tip": "No deed = Equal profit sharing regardless of capital.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-410",
-    "categoryId": "accounting",
-    "question": "In a partnership, interest on a partner's loan is considered as:",
-    "answer": "A charge against profits (debited to Profit & Loss Account)",
-    "options": [
-      "A charge against profits (debited to Profit & Loss Account)",
-      "A capital receipt credited to partner equity",
-      "A transfer to General Reserve",
-      "An appropriation of profits (debited to P&L Appropriation Account)"
-    ],
-    "explanation": "Interest on partner loan is a business expense payable regardless of profit or loss, so it is debited to P&L Account.",
-    "tip": "Partner loan interest = Charge against profit.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-411",
-    "categoryId": "accounting",
-    "question": "Under the Fluctuating Capital method of partnership accounting, which of the following is credited to Partner's Capital Account?",
-    "answer": "Interest on Capital and Share of Profit",
-    "options": [
-      "Drawings and Interest on Drawings",
-      "Interest on Capital and Share of Profit",
-      "Share of Net Loss",
-      "Purchase of office equipment"
-    ],
-    "explanation": "Items that increase the partner's claim (capital introduced, interest on capital, salary, profit share) are credited.",
-    "tip": "Partner Capital Credit: Additions, Interest on Capital, Profits.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-412",
-    "categoryId": "accounting",
-    "question": "When a new partner brings premium for goodwill in cash upon admission, it is shared by old partners in their:",
-    "answer": "Sacrificing Ratio",
-    "options": [
-      "New Profit Sharing Ratio",
-      "Old Profit Sharing Ratio",
-      "Capital Ratio",
-      "Sacrificing Ratio"
-    ],
-    "explanation": "Goodwill premium compensates old partners for the portion of profit share sacrificed, so it is credited in the sacrificing ratio.",
-    "tip": "Goodwill premium credited in Sacrificing Ratio.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-413",
-    "categoryId": "accounting",
-    "question": "In which book of account are nominal accounts closed at the end of the financial year by transferring to Trading and P&L Account?",
-    "answer": "Ledger",
-    "options": [
-      "Journal Proper",
-      "Trial Balance",
-      "Cash Book",
-      "Ledger"
-    ],
-    "explanation": "All nominal accounts (revenues and expenses) in the ledger are closed at year-end by transfer to Trading/P&L.",
-    "tip": "Nominal accounts close into Trading & P&L.",
     "difficulty": "beginner"
   },
   {
@@ -6222,66 +3132,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-415",
-    "categoryId": "accounting",
-    "question": "Which column of a Three-Column Cash Book is totaled but NEVER balanced?",
-    "answer": "Discount columns (Discount Allowed and Discount Received)",
-    "options": [
-      "Discount columns (Discount Allowed and Discount Received)",
-      "Ledger Folio column",
-      "Bank column",
-      "Cash column"
-    ],
-    "explanation": "Discount columns are totaled and transferred directly to Discount Allowed A/c (debit) and Discount Received A/c (credit).",
-    "tip": "Discount columns are totaled, not balanced.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-416",
-    "categoryId": "accounting",
-    "question": "What is the primary duty of an independent statutory auditor under the Companies Act?",
-    "answer": "To report whether financial statements give a true and fair view of the state of affairs",
-    "options": [
-      "To report whether financial statements give a true and fair view of the state of affairs",
-      "To guarantee complete recovery of bad debts",
-      "To maintain daily petty cash registers for the client",
-      "To determine the market share price of company stock"
-    ],
-    "explanation": "The auditor provides an objective professional opinion on the truth and fairness of financial statements.",
-    "tip": "Auditor reports a \"True and Fair View\".",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-417",
-    "categoryId": "accounting",
-    "question": "Verification of an asset involves confirming which three essential aspects?",
-    "answer": "Existence, Ownership/Title, and Proper Valuation",
-    "options": [
-      "Existence, Ownership/Title, and Proper Valuation",
-      "Purchase price, invoice number, and delivery date",
-      "Vendor identity, payment receipt, and check counterfoil",
-      "Daily physical counting, insurance status, and resale broker"
-    ],
-    "explanation": "Verification checks existence, ownership/title, lack of encumbrance, and correct valuation on the balance sheet.",
-    "tip": "Verification = Existence + Ownership + Valuation.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-418",
-    "categoryId": "accounting",
-    "question": "An auditor issues a \"Disclaimer of Opinion\" when:",
-    "answer": "The auditor is unable to obtain sufficient appropriate audit evidence due to severe scope limitation",
-    "options": [
-      "The auditor is unable to obtain sufficient appropriate audit evidence due to severe scope limitation",
-      "The internal audit team was appointed by the board",
-      "Minor arithmetical errors are detected in petty cash",
-      "The company earns record high operating profits"
-    ],
-    "explanation": "A disclaimer is issued when scope limitations prevent forming an opinion on financial statements as a whole.",
-    "tip": "Disclaimer = Scope limitation prevents forming an opinion.",
-    "difficulty": "advanced"
-  },
-  {
     "id": "acc-419",
     "categoryId": "accounting",
     "question": "An amount of ₹4425 received from debtor \"Mr. A\" was correctly entered in Cash Book but omitted from Mr. A's ledger. What type of error is this?",
@@ -6295,21 +3145,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "explanation": "Omission from only one ledger account creates an error of partial omission, causing the trial balance to disagree.",
     "tip": "Partial omission causes trial balance disagreement.",
     "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-420",
-    "categoryId": "accounting",
-    "question": "Which of the following errors is classified as a \"Compensating Error\"?",
-    "answer": "An over-debit of ₹500 in one account offset by an over-credit of ₹500 in an unrelated account",
-    "options": [
-      "An over-debit of ₹500 in one account offset by an over-credit of ₹500 in an unrelated account",
-      "Posting ₹450 as ₹540 in the same ledger account",
-      "Failing to record a sales transaction in both books",
-      "Treating factory plant repairs as plant acquisition"
-    ],
-    "explanation": "Compensating errors occur when two independent mistakes neutralize each other so trial balance totals still balance.",
-    "tip": "Compensating errors offset each other.",
-    "difficulty": "beginner"
   },
   {
     "id": "acc-421",
@@ -6342,36 +3177,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-423",
-    "categoryId": "accounting",
-    "question": "Carriage Outwards (freight on sales to customers) is recorded in which account?",
-    "answer": "Debit side of Profit and Loss Account",
-    "options": [
-      "Balance sheet Current Assets",
-      "Debit side of Trading Account",
-      "Debit side of Profit and Loss Account",
-      "Credit side of Trading Account"
-    ],
-    "explanation": "Carriage Outward is an indirect selling and distribution expense, debited to Profit and Loss Account (Carriage Inward goes to Trading).",
-    "tip": "Carriage Inward = Trading; Carriage Outward = P&L.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-424",
-    "categoryId": "accounting",
-    "question": "In marshalling a balance sheet under the \"Order of Permanence\", which asset is presented first?",
-    "answer": "Land and Buildings (Fixed Assets)",
-    "options": [
-      "Land and Buildings (Fixed Assets)",
-      "Marketable Securities",
-      "Sundry Debtors",
-      "Cash in Hand"
-    ],
-    "explanation": "Order of permanence places the most permanent fixed assets (Land/Buildings) first and liquid assets (Cash) last.",
-    "tip": "Order of Permanence = Fixed assets first.",
-    "difficulty": "beginner"
-  },
-  {
     "id": "acc-425",
     "categoryId": "accounting",
     "question": "In single-entry accounting, if Closing Capital is ₹62500, Drawings ₹10000, Fresh Capital ₹5000, and Opening Capital ₹50000, what is Net Profit?",
@@ -6385,186 +3190,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "explanation": "Net Profit = Closing Capital + Drawings - Additional Capital - Opening Capital.",
     "tip": "Profit = (Closing Capital + Drawings) - (Opening Capital + Fresh Capital).",
     "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-426",
-    "categoryId": "accounting",
-    "question": "The statement prepared in single-entry bookkeeping to determine capital at the beginning or end of the year is called:",
-    "answer": "Statement of Affairs",
-    "options": [
-      "Income Statement",
-      "Balance Sheet",
-      "Statement of Affairs",
-      "Trial Balance"
-    ],
-    "explanation": "A Statement of Affairs lists assets and liabilities from incomplete records to calculate capital as a balancing figure.",
-    "tip": "Statement of Affairs = Single-entry equivalent of Balance Sheet.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-427",
-    "categoryId": "accounting",
-    "question": "What does \"Social Audit\" assess in public governance and corporate operations?",
-    "answer": "Social impact, ethical governance, community benefit, and scheme delivery",
-    "options": [
-      "Social impact, ethical governance, community benefit, and scheme delivery",
-      "Physical wear and tear of computing hardware",
-      "Accuracy of income tax deductions under Section 80C",
-      "Stock market dividend yields of public enterprises"
-    ],
-    "explanation": "Social audit evaluates an organization's performance in meeting social responsibility, public welfare, and community commitments.",
-    "tip": "Social Audit = Impact on society & public welfare.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-428",
-    "categoryId": "accounting",
-    "question": "The Public Financial Management System (PFMS) operates under the administrative control of which authority?",
-    "answer": "Controller General of Accounts (CGA), Department of Expenditure, Ministry of Finance",
-    "options": [
-      "Controller General of Accounts (CGA), Department of Expenditure, Ministry of Finance",
-      "Chairman, Central Board of Direct Taxes (CBDT)",
-      "Comptroller and Auditor General of India (CAG)",
-      "Governor, Reserve Bank of India"
-    ],
-    "explanation": "PFMS is developed and implemented by the Office of Controller General of Accounts (CGA), Ministry of Finance.",
-    "tip": "PFMS is managed by CGA, Ministry of Finance.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-429",
-    "categoryId": "accounting",
-    "question": "Which constitutional fund under Article 266(1) receives all government revenues, loans raised, and loan recoveries?",
-    "answer": "Consolidated Fund of India",
-    "options": [
-      "National Disaster Response Fund",
-      "Public Account of India",
-      "Consolidated Fund of India",
-      "Contingency Fund of India"
-    ],
-    "explanation": "Article 266(1) establishes the Consolidated Fund. No money can be appropriated from it except by law enacted by Parliament.",
-    "tip": "Consolidated Fund = Article 266(1).",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-430",
-    "categoryId": "accounting",
-    "question": "Under Article 267 of the Indian Constitution, the Contingency Fund of India is held at the disposal of:",
-    "answer": "The President of India",
-    "options": [
-      "The Speaker of the Lok Sabha",
-      "The Comptroller and Auditor General",
-      "The Prime Minister of India",
-      "The President of India"
-    ],
-    "explanation": "The Contingency Fund is held by the President to meet unforeseen urgent expenses pending legislative sanction.",
-    "tip": "Contingency Fund = President of India (Article 267).",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-431",
-    "categoryId": "accounting",
-    "question": "Public moneys held by the government as banker/custodian (like Provident Funds and judicial deposits) are credited to:",
-    "answer": "Public Account of India (Article 266(2))",
-    "options": [
-      "Consolidated Fund of India",
-      "Prime Minister Relief Fund",
-      "Contingency Fund of India",
-      "Public Account of India (Article 266(2))"
-    ],
-    "explanation": "Article 266(2) governs the Public Account where government acts as a trustee or banker.",
-    "tip": "Public Account = Article 266(2).",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-432",
-    "categoryId": "accounting",
-    "question": "The audit reports of the Comptroller and Auditor General (CAG) relating to the accounts of the Union are submitted under Article 151 to:",
-    "answer": "The President of India (who causes them to be laid before Parliament)",
-    "options": [
-      "The Chief Justice of India",
-      "The Prime Minister directly",
-      "The Central Vigilance Commissioner",
-      "The President of India (who causes them to be laid before Parliament)"
-    ],
-    "explanation": "Under Article 151(1), CAG reports on Union accounts are submitted to the President, who lays them before both Houses of Parliament.",
-    "tip": "CAG reports go to the President / Governor.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-433",
-    "categoryId": "accounting",
-    "question": "Under the Income Tax Act, 1961, what is the term for the financial year immediately following the Previous Year in which income is assessed?",
-    "answer": "Assessment Year",
-    "options": [
-      "Assessment Year",
-      "Base Year",
-      "Calendar Year",
-      "Previous Year"
-    ],
-    "explanation": "Income earned during the Previous Year is assessed and taxed during the Assessment Year.",
-    "tip": "Income earned in Previous Year; taxed in Assessment Year.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-434",
-    "categoryId": "accounting",
-    "question": "On an intra-state supply of goods within Jammu and Kashmir, which components of GST are levied?",
-    "answer": "CGST and SGST (or UTGST)",
-    "options": [
-      "Customs Duty and Excise",
-      "Service Tax and VAT",
-      "CGST and SGST (or UTGST)",
-      "IGST only"
-    ],
-    "explanation": "Intra-state transactions attract Central GST (CGST) and State/UT GST (SGST/UTGST) in equal proportions.",
-    "tip": "Intra-state = CGST + SGST; Inter-state = IGST.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-435",
-    "categoryId": "accounting",
-    "question": "The GST Council is a constitutional body established under which Article of the Constitution of India?",
-    "answer": "Article 279A",
-    "options": [
-      "Article 246A",
-      "Article 269A",
-      "Article 279A",
-      "Article 280"
-    ],
-    "explanation": "Article 279A, added by the 101st Amendment, establishes the GST Council chaired by the Union Finance Minister.",
-    "tip": "GST Council = Article 279A.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-436",
-    "categoryId": "accounting",
-    "question": "What is the purpose of Input Tax Credit (ITC) under GST law?",
-    "answer": "To prevent the cascading effect of taxation (tax on tax) across the supply chain",
-    "options": [
-      "To prevent the cascading effect of taxation (tax on tax) across the supply chain",
-      "To eliminate customs tariffs on foreign imports",
-      "To provide direct cash subsidies to manufacturers",
-      "To exempt luxury services from corporate tax"
-    ],
-    "explanation": "ITC allows offsetting taxes paid on inputs against taxes due on output supplies, ensuring tax is levied only on value addition.",
-    "tip": "ITC eliminates tax cascading.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-437",
-    "categoryId": "accounting",
-    "question": "Under Section 80D of the Income Tax Act, 1961, deductions are allowed for:",
-    "answer": "Medical insurance premium paid for self, family, and parents",
-    "options": [
-      "Investments in Public Provident Fund (PPF)",
-      "Interest on higher education loans",
-      "Repayment of housing loan principal",
-      "Medical insurance premium paid for self, family, and parents"
-    ],
-    "explanation": "Section 80D provides tax relief on health insurance premiums paid for self, spouse, children, and senior citizen parents.",
-    "tip": "Section 80D = Health insurance deductions.",
-    "difficulty": "beginner"
   },
   {
     "id": "acc-438",
@@ -6582,96 +3207,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-439",
-    "categoryId": "accounting",
-    "question": "A budget that is designed to remain unchanged regardless of the volume of output actually produced is called a:",
-    "answer": "Fixed Budget",
-    "options": [
-      "Master Budget",
-      "Zero-Based Budget",
-      "Fixed Budget",
-      "Flexible Budget"
-    ],
-    "explanation": "A fixed budget is prepared for a single predetermined level of operational activity.",
-    "tip": "Fixed budget does not adjust for volume.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-440",
-    "categoryId": "accounting",
-    "question": "In marginal costing, if Selling Price is ₹50, Variable Cost is ₹30, and Fixed Costs are ₹100000, what is the Break-Even Point in units?",
-    "answer": "5,000 units",
-    "options": [
-      "10,000 units",
-      "20,000 units",
-      "2,000 units",
-      "5,000 units"
-    ],
-    "explanation": "Contribution = SP - VC = 50 - 30 = ₹20. BEP (units) = Fixed Costs / Contribution per unit = 100,000 / 20 = 5,000 units.",
-    "tip": "BEP = Fixed Cost / Contribution per unit.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-441",
-    "categoryId": "accounting",
-    "question": "What is the P/V ratio if sales are ₹200000 and contribution is ₹80000?",
-    "answer": "40%",
-    "options": [
-      "25%",
-      "40%",
-      "50%",
-      "60%"
-    ],
-    "explanation": "P/V Ratio = (Contribution / Sales) × 100 = (80,000 / 200,000) × 100 = 40%.",
-    "tip": "P/V ratio = Contribution / Sales × 100.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-442",
-    "categoryId": "accounting",
-    "question": "Indian Accounting Standards (Ind AS) are formulated by the ICAI and converged with:",
-    "answer": "International Financial Reporting Standards (IFRS)",
-    "options": [
-      "US Generally Accepted Accounting Principles (US GAAP)",
-      "United Nations System of National Accounts",
-      "Basel III Banking Norms",
-      "International Financial Reporting Standards (IFRS)"
-    ],
-    "explanation": "Ind AS standards are converged with IFRS, enabling global comparability of Indian corporate statements.",
-    "tip": "Ind AS is converged with IFRS.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-443",
-    "categoryId": "accounting",
-    "question": "The investigative discipline that examines financial evidence for embezzlement, bribery, and court litigation is:",
-    "answer": "Forensic Accounting",
-    "options": [
-      "Cost Accounting",
-      "Inflation Accounting",
-      "Social Accounting",
-      "Forensic Accounting"
-    ],
-    "explanation": "Forensic accounting combines accounting, auditing, and investigative legal skills to detect fraud and support prosecution.",
-    "tip": "Forensic Accounting = Investigative accounting for fraud.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-444",
-    "categoryId": "accounting",
-    "question": "Under MCA rules for computerized accounting software, an \"Audit Trail\" feature must:",
-    "answer": "Record an immutable log of every edit, alteration, and deletion with date, time, and user ID",
-    "options": [
-      "Record an immutable log of every edit, alteration, and deletion with date, time, and user ID",
-      "Send quarterly tax summaries to the central registry",
-      "Block all credit sales to customers",
-      "Automatically delete audit records after 90 days"
-    ],
-    "explanation": "The audit trail mandate ensures traceability of all accounting entries to prevent retrospective fraud and tampering.",
-    "tip": "Audit Trail tracks all transaction modifications.",
-    "difficulty": "intermediate"
-  },
-  {
     "id": "acc-445",
     "categoryId": "accounting",
     "question": "Which voucher is prepared when cash of ₹5250 is paid for office electricity expense?",
@@ -6684,36 +3219,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     ],
     "explanation": "Payment vouchers (Debit Vouchers) are prepared to record cash or cheque disbursements with supporting bills.",
     "tip": "Debit Voucher = Cash outflow.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-446",
-    "categoryId": "accounting",
-    "question": "A journal voucher (Transfer Voucher) is primarily used to record which type of transaction?",
-    "answer": "Non-cash transactions and year-end adjusting entries",
-    "options": [
-      "Non-cash transactions and year-end adjusting entries",
-      "Cash deposits into the bank current account",
-      "Cash withdrawals by the proprietor for personal use",
-      "Direct cash sales over the counter"
-    ],
-    "explanation": "Transfer vouchers document credit sales/purchases of assets, depreciation, rectification, and non-cash adjustments.",
-    "tip": "Transfer Voucher = Non-cash adjustment.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-447",
-    "categoryId": "accounting",
-    "question": "In a voucher system, an external source document like an invoice from supplier \"M/s ABC\" is termed as:",
-    "answer": "Supporting Voucher",
-    "options": [
-      "Petty Cash Cheque",
-      "Supporting Voucher",
-      "Primary Journal Voucher",
-      "Contra Voucher"
-    ],
-    "explanation": "Supporting vouchers are third-party documentary evidences (invoices, receipts, challans) attached to internal vouchers.",
-    "tip": "Supporting voucher = External source evidence.",
     "difficulty": "beginner"
   },
   {
@@ -6747,36 +3252,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-450",
-    "categoryId": "accounting",
-    "question": "What does a credit balance as per the Bank Pass Book signify?",
-    "answer": "A favourable deposit balance belonging to the customer",
-    "options": [
-      "A favourable deposit balance belonging to the customer",
-      "An overdraft owed by the customer to the bank",
-      "An error in the trial balance",
-      "A dishonored cheque"
-    ],
-    "explanation": "From the bank's perspective, customer deposits are a liability (credit). Hence, Pass Book credit = Favourable deposit.",
-    "tip": "Pass Book Credit = Favourable balance; Debit = Overdraft.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-451",
-    "categoryId": "accounting",
-    "question": "When starting BRS with \"Overdraft as per Pass Book\", cheques issued but not presented should be:",
-    "answer": "Deducted from the overdraft balance",
-    "options": [
-      "Deducted from the overdraft balance",
-      "Ignored completely",
-      "Posted to Suspense Account",
-      "Added to the overdraft balance"
-    ],
-    "explanation": "Cheques issued but not presented decrease the overdraft as per Cash Book. Thus, deduct from Pass Book overdraft to reach Cash Book.",
-    "tip": "Reverse normal rule when starting with Overdraft as per Pass Book.",
-    "difficulty": "advanced"
-  },
-  {
     "id": "acc-452",
     "categoryId": "accounting",
     "question": "Partners X and Y contribute ₹54000 and ₹68000 as capital without any partnership deed. If the firm earns a profit of ₹27000, how is it divided?",
@@ -6789,66 +3264,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     ],
     "explanation": "Section 13(b) of the Partnership Act 1932 states that without a partnership deed, profits must be shared equally.",
     "tip": "No deed = Equal profit sharing regardless of capital.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-453",
-    "categoryId": "accounting",
-    "question": "In a partnership, interest on a partner's loan is considered as:",
-    "answer": "A charge against profits (debited to Profit & Loss Account)",
-    "options": [
-      "A charge against profits (debited to Profit & Loss Account)",
-      "A capital receipt credited to partner equity",
-      "An appropriation of profits (debited to P&L Appropriation Account)",
-      "A transfer to General Reserve"
-    ],
-    "explanation": "Interest on partner loan is a business expense payable regardless of profit or loss, so it is debited to P&L Account.",
-    "tip": "Partner loan interest = Charge against profit.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-454",
-    "categoryId": "accounting",
-    "question": "Under the Fluctuating Capital method of partnership accounting, which of the following is credited to Partner's Capital Account?",
-    "answer": "Interest on Capital and Share of Profit",
-    "options": [
-      "Purchase of office equipment",
-      "Interest on Capital and Share of Profit",
-      "Share of Net Loss",
-      "Drawings and Interest on Drawings"
-    ],
-    "explanation": "Items that increase the partner's claim (capital introduced, interest on capital, salary, profit share) are credited.",
-    "tip": "Partner Capital Credit: Additions, Interest on Capital, Profits.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-455",
-    "categoryId": "accounting",
-    "question": "When a new partner brings premium for goodwill in cash upon admission, it is shared by old partners in their:",
-    "answer": "Sacrificing Ratio",
-    "options": [
-      "New Profit Sharing Ratio",
-      "Old Profit Sharing Ratio",
-      "Capital Ratio",
-      "Sacrificing Ratio"
-    ],
-    "explanation": "Goodwill premium compensates old partners for the portion of profit share sacrificed, so it is credited in the sacrificing ratio.",
-    "tip": "Goodwill premium credited in Sacrificing Ratio.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-456",
-    "categoryId": "accounting",
-    "question": "In which book of account are nominal accounts closed at the end of the financial year by transferring to Trading and P&L Account?",
-    "answer": "Ledger",
-    "options": [
-      "Cash Book",
-      "Trial Balance",
-      "Journal Proper",
-      "Ledger"
-    ],
-    "explanation": "All nominal accounts (revenues and expenses) in the ledger are closed at year-end by transfer to Trading/P&L.",
-    "tip": "Nominal accounts close into Trading & P&L.",
     "difficulty": "beginner"
   },
   {
@@ -6867,66 +3282,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-458",
-    "categoryId": "accounting",
-    "question": "Which column of a Three-Column Cash Book is totaled but NEVER balanced?",
-    "answer": "Discount columns (Discount Allowed and Discount Received)",
-    "options": [
-      "Discount columns (Discount Allowed and Discount Received)",
-      "Bank column",
-      "Cash column",
-      "Ledger Folio column"
-    ],
-    "explanation": "Discount columns are totaled and transferred directly to Discount Allowed A/c (debit) and Discount Received A/c (credit).",
-    "tip": "Discount columns are totaled, not balanced.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-459",
-    "categoryId": "accounting",
-    "question": "What is the primary duty of an independent statutory auditor under the Companies Act?",
-    "answer": "To report whether financial statements give a true and fair view of the state of affairs",
-    "options": [
-      "To determine the market share price of company stock",
-      "To report whether financial statements give a true and fair view of the state of affairs",
-      "To guarantee complete recovery of bad debts",
-      "To maintain daily petty cash registers for the client"
-    ],
-    "explanation": "The auditor provides an objective professional opinion on the truth and fairness of financial statements.",
-    "tip": "Auditor reports a \"True and Fair View\".",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-460",
-    "categoryId": "accounting",
-    "question": "Verification of an asset involves confirming which three essential aspects?",
-    "answer": "Existence, Ownership/Title, and Proper Valuation",
-    "options": [
-      "Daily physical counting, insurance status, and resale broker",
-      "Existence, Ownership/Title, and Proper Valuation",
-      "Purchase price, invoice number, and delivery date",
-      "Vendor identity, payment receipt, and check counterfoil"
-    ],
-    "explanation": "Verification checks existence, ownership/title, lack of encumbrance, and correct valuation on the balance sheet.",
-    "tip": "Verification = Existence + Ownership + Valuation.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-461",
-    "categoryId": "accounting",
-    "question": "An auditor issues a \"Disclaimer of Opinion\" when:",
-    "answer": "The auditor is unable to obtain sufficient appropriate audit evidence due to severe scope limitation",
-    "options": [
-      "The company earns record high operating profits",
-      "The internal audit team was appointed by the board",
-      "Minor arithmetical errors are detected in petty cash",
-      "The auditor is unable to obtain sufficient appropriate audit evidence due to severe scope limitation"
-    ],
-    "explanation": "A disclaimer is issued when scope limitations prevent forming an opinion on financial statements as a whole.",
-    "tip": "Disclaimer = Scope limitation prevents forming an opinion.",
-    "difficulty": "advanced"
-  },
-  {
     "id": "acc-462",
     "categoryId": "accounting",
     "question": "An amount of ₹3650 received from debtor \"Mr. A\" was correctly entered in Cash Book but omitted from Mr. A's ledger. What type of error is this?",
@@ -6940,21 +3295,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "explanation": "Omission from only one ledger account creates an error of partial omission, causing the trial balance to disagree.",
     "tip": "Partial omission causes trial balance disagreement.",
     "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-463",
-    "categoryId": "accounting",
-    "question": "Which of the following errors is classified as a \"Compensating Error\"?",
-    "answer": "An over-debit of ₹500 in one account offset by an over-credit of ₹500 in an unrelated account",
-    "options": [
-      "An over-debit of ₹500 in one account offset by an over-credit of ₹500 in an unrelated account",
-      "Failing to record a sales transaction in both books",
-      "Treating factory plant repairs as plant acquisition",
-      "Posting ₹450 as ₹540 in the same ledger account"
-    ],
-    "explanation": "Compensating errors occur when two independent mistakes neutralize each other so trial balance totals still balance.",
-    "tip": "Compensating errors offset each other.",
-    "difficulty": "beginner"
   },
   {
     "id": "acc-464",
@@ -6987,36 +3327,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-466",
-    "categoryId": "accounting",
-    "question": "Carriage Outwards (freight on sales to customers) is recorded in which account?",
-    "answer": "Debit side of Profit and Loss Account",
-    "options": [
-      "Debit side of Profit and Loss Account",
-      "Credit side of Trading Account",
-      "Debit side of Trading Account",
-      "Balance sheet Current Assets"
-    ],
-    "explanation": "Carriage Outward is an indirect selling and distribution expense, debited to Profit and Loss Account (Carriage Inward goes to Trading).",
-    "tip": "Carriage Inward = Trading; Carriage Outward = P&L.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-467",
-    "categoryId": "accounting",
-    "question": "In marshalling a balance sheet under the \"Order of Permanence\", which asset is presented first?",
-    "answer": "Land and Buildings (Fixed Assets)",
-    "options": [
-      "Marketable Securities",
-      "Cash in Hand",
-      "Land and Buildings (Fixed Assets)",
-      "Sundry Debtors"
-    ],
-    "explanation": "Order of permanence places the most permanent fixed assets (Land/Buildings) first and liquid assets (Cash) last.",
-    "tip": "Order of Permanence = Fixed assets first.",
-    "difficulty": "beginner"
-  },
-  {
     "id": "acc-468",
     "categoryId": "accounting",
     "question": "In single-entry accounting, if Closing Capital is ₹84000, Drawings ₹10000, Fresh Capital ₹5000, and Opening Capital ₹50000, what is Net Profit?",
@@ -7030,186 +3340,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "explanation": "Net Profit = Closing Capital + Drawings - Additional Capital - Opening Capital.",
     "tip": "Profit = (Closing Capital + Drawings) - (Opening Capital + Fresh Capital).",
     "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-469",
-    "categoryId": "accounting",
-    "question": "The statement prepared in single-entry bookkeeping to determine capital at the beginning or end of the year is called:",
-    "answer": "Statement of Affairs",
-    "options": [
-      "Income Statement",
-      "Balance Sheet",
-      "Statement of Affairs",
-      "Trial Balance"
-    ],
-    "explanation": "A Statement of Affairs lists assets and liabilities from incomplete records to calculate capital as a balancing figure.",
-    "tip": "Statement of Affairs = Single-entry equivalent of Balance Sheet.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-470",
-    "categoryId": "accounting",
-    "question": "What does \"Social Audit\" assess in public governance and corporate operations?",
-    "answer": "Social impact, ethical governance, community benefit, and scheme delivery",
-    "options": [
-      "Social impact, ethical governance, community benefit, and scheme delivery",
-      "Accuracy of income tax deductions under Section 80C",
-      "Physical wear and tear of computing hardware",
-      "Stock market dividend yields of public enterprises"
-    ],
-    "explanation": "Social audit evaluates an organization's performance in meeting social responsibility, public welfare, and community commitments.",
-    "tip": "Social Audit = Impact on society & public welfare.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-471",
-    "categoryId": "accounting",
-    "question": "The Public Financial Management System (PFMS) operates under the administrative control of which authority?",
-    "answer": "Controller General of Accounts (CGA), Department of Expenditure, Ministry of Finance",
-    "options": [
-      "Controller General of Accounts (CGA), Department of Expenditure, Ministry of Finance",
-      "Governor, Reserve Bank of India",
-      "Chairman, Central Board of Direct Taxes (CBDT)",
-      "Comptroller and Auditor General of India (CAG)"
-    ],
-    "explanation": "PFMS is developed and implemented by the Office of Controller General of Accounts (CGA), Ministry of Finance.",
-    "tip": "PFMS is managed by CGA, Ministry of Finance.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-472",
-    "categoryId": "accounting",
-    "question": "Which constitutional fund under Article 266(1) receives all government revenues, loans raised, and loan recoveries?",
-    "answer": "Consolidated Fund of India",
-    "options": [
-      "National Disaster Response Fund",
-      "Contingency Fund of India",
-      "Public Account of India",
-      "Consolidated Fund of India"
-    ],
-    "explanation": "Article 266(1) establishes the Consolidated Fund. No money can be appropriated from it except by law enacted by Parliament.",
-    "tip": "Consolidated Fund = Article 266(1).",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-473",
-    "categoryId": "accounting",
-    "question": "Under Article 267 of the Indian Constitution, the Contingency Fund of India is held at the disposal of:",
-    "answer": "The President of India",
-    "options": [
-      "The President of India",
-      "The Speaker of the Lok Sabha",
-      "The Prime Minister of India",
-      "The Comptroller and Auditor General"
-    ],
-    "explanation": "The Contingency Fund is held by the President to meet unforeseen urgent expenses pending legislative sanction.",
-    "tip": "Contingency Fund = President of India (Article 267).",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-474",
-    "categoryId": "accounting",
-    "question": "Public moneys held by the government as banker/custodian (like Provident Funds and judicial deposits) are credited to:",
-    "answer": "Public Account of India (Article 266(2))",
-    "options": [
-      "Consolidated Fund of India",
-      "Prime Minister Relief Fund",
-      "Contingency Fund of India",
-      "Public Account of India (Article 266(2))"
-    ],
-    "explanation": "Article 266(2) governs the Public Account where government acts as a trustee or banker.",
-    "tip": "Public Account = Article 266(2).",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-475",
-    "categoryId": "accounting",
-    "question": "The audit reports of the Comptroller and Auditor General (CAG) relating to the accounts of the Union are submitted under Article 151 to:",
-    "answer": "The President of India (who causes them to be laid before Parliament)",
-    "options": [
-      "The Chief Justice of India",
-      "The Central Vigilance Commissioner",
-      "The President of India (who causes them to be laid before Parliament)",
-      "The Prime Minister directly"
-    ],
-    "explanation": "Under Article 151(1), CAG reports on Union accounts are submitted to the President, who lays them before both Houses of Parliament.",
-    "tip": "CAG reports go to the President / Governor.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-476",
-    "categoryId": "accounting",
-    "question": "Under the Income Tax Act, 1961, what is the term for the financial year immediately following the Previous Year in which income is assessed?",
-    "answer": "Assessment Year",
-    "options": [
-      "Assessment Year",
-      "Base Year",
-      "Calendar Year",
-      "Previous Year"
-    ],
-    "explanation": "Income earned during the Previous Year is assessed and taxed during the Assessment Year.",
-    "tip": "Income earned in Previous Year; taxed in Assessment Year.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-477",
-    "categoryId": "accounting",
-    "question": "On an intra-state supply of goods within Jammu and Kashmir, which components of GST are levied?",
-    "answer": "CGST and SGST (or UTGST)",
-    "options": [
-      "Customs Duty and Excise",
-      "CGST and SGST (or UTGST)",
-      "IGST only",
-      "Service Tax and VAT"
-    ],
-    "explanation": "Intra-state transactions attract Central GST (CGST) and State/UT GST (SGST/UTGST) in equal proportions.",
-    "tip": "Intra-state = CGST + SGST; Inter-state = IGST.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-478",
-    "categoryId": "accounting",
-    "question": "The GST Council is a constitutional body established under which Article of the Constitution of India?",
-    "answer": "Article 279A",
-    "options": [
-      "Article 280",
-      "Article 246A",
-      "Article 269A",
-      "Article 279A"
-    ],
-    "explanation": "Article 279A, added by the 101st Amendment, establishes the GST Council chaired by the Union Finance Minister.",
-    "tip": "GST Council = Article 279A.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-479",
-    "categoryId": "accounting",
-    "question": "What is the purpose of Input Tax Credit (ITC) under GST law?",
-    "answer": "To prevent the cascading effect of taxation (tax on tax) across the supply chain",
-    "options": [
-      "To prevent the cascading effect of taxation (tax on tax) across the supply chain",
-      "To exempt luxury services from corporate tax",
-      "To eliminate customs tariffs on foreign imports",
-      "To provide direct cash subsidies to manufacturers"
-    ],
-    "explanation": "ITC allows offsetting taxes paid on inputs against taxes due on output supplies, ensuring tax is levied only on value addition.",
-    "tip": "ITC eliminates tax cascading.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-480",
-    "categoryId": "accounting",
-    "question": "Under Section 80D of the Income Tax Act, 1961, deductions are allowed for:",
-    "answer": "Medical insurance premium paid for self, family, and parents",
-    "options": [
-      "Medical insurance premium paid for self, family, and parents",
-      "Interest on higher education loans",
-      "Investments in Public Provident Fund (PPF)",
-      "Repayment of housing loan principal"
-    ],
-    "explanation": "Section 80D provides tax relief on health insurance premiums paid for self, spouse, children, and senior citizen parents.",
-    "tip": "Section 80D = Health insurance deductions.",
-    "difficulty": "beginner"
   },
   {
     "id": "acc-481",
@@ -7227,96 +3357,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-482",
-    "categoryId": "accounting",
-    "question": "A budget that is designed to remain unchanged regardless of the volume of output actually produced is called a:",
-    "answer": "Fixed Budget",
-    "options": [
-      "Flexible Budget",
-      "Zero-Based Budget",
-      "Fixed Budget",
-      "Master Budget"
-    ],
-    "explanation": "A fixed budget is prepared for a single predetermined level of operational activity.",
-    "tip": "Fixed budget does not adjust for volume.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-483",
-    "categoryId": "accounting",
-    "question": "In marginal costing, if Selling Price is ₹50, Variable Cost is ₹30, and Fixed Costs are ₹100000, what is the Break-Even Point in units?",
-    "answer": "5,000 units",
-    "options": [
-      "2,000 units",
-      "5,000 units",
-      "10,000 units",
-      "20,000 units"
-    ],
-    "explanation": "Contribution = SP - VC = 50 - 30 = ₹20. BEP (units) = Fixed Costs / Contribution per unit = 100,000 / 20 = 5,000 units.",
-    "tip": "BEP = Fixed Cost / Contribution per unit.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-484",
-    "categoryId": "accounting",
-    "question": "What is the P/V ratio if sales are ₹200000 and contribution is ₹80000?",
-    "answer": "40%",
-    "options": [
-      "25%",
-      "40%",
-      "50%",
-      "60%"
-    ],
-    "explanation": "P/V Ratio = (Contribution / Sales) × 100 = (80,000 / 200,000) × 100 = 40%.",
-    "tip": "P/V ratio = Contribution / Sales × 100.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-485",
-    "categoryId": "accounting",
-    "question": "Indian Accounting Standards (Ind AS) are formulated by the ICAI and converged with:",
-    "answer": "International Financial Reporting Standards (IFRS)",
-    "options": [
-      "International Financial Reporting Standards (IFRS)",
-      "US Generally Accepted Accounting Principles (US GAAP)",
-      "United Nations System of National Accounts",
-      "Basel III Banking Norms"
-    ],
-    "explanation": "Ind AS standards are converged with IFRS, enabling global comparability of Indian corporate statements.",
-    "tip": "Ind AS is converged with IFRS.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-486",
-    "categoryId": "accounting",
-    "question": "The investigative discipline that examines financial evidence for embezzlement, bribery, and court litigation is:",
-    "answer": "Forensic Accounting",
-    "options": [
-      "Forensic Accounting",
-      "Cost Accounting",
-      "Inflation Accounting",
-      "Social Accounting"
-    ],
-    "explanation": "Forensic accounting combines accounting, auditing, and investigative legal skills to detect fraud and support prosecution.",
-    "tip": "Forensic Accounting = Investigative accounting for fraud.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-487",
-    "categoryId": "accounting",
-    "question": "Under MCA rules for computerized accounting software, an \"Audit Trail\" feature must:",
-    "answer": "Record an immutable log of every edit, alteration, and deletion with date, time, and user ID",
-    "options": [
-      "Record an immutable log of every edit, alteration, and deletion with date, time, and user ID",
-      "Automatically delete audit records after 90 days",
-      "Send quarterly tax summaries to the central registry",
-      "Block all credit sales to customers"
-    ],
-    "explanation": "The audit trail mandate ensures traceability of all accounting entries to prevent retrospective fraud and tampering.",
-    "tip": "Audit Trail tracks all transaction modifications.",
-    "difficulty": "intermediate"
-  },
-  {
     "id": "acc-488",
     "categoryId": "accounting",
     "question": "Which voucher is prepared when cash of ₹7400 is paid for office electricity expense?",
@@ -7329,36 +3369,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     ],
     "explanation": "Payment vouchers (Debit Vouchers) are prepared to record cash or cheque disbursements with supporting bills.",
     "tip": "Debit Voucher = Cash outflow.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-489",
-    "categoryId": "accounting",
-    "question": "A journal voucher (Transfer Voucher) is primarily used to record which type of transaction?",
-    "answer": "Non-cash transactions and year-end adjusting entries",
-    "options": [
-      "Cash withdrawals by the proprietor for personal use",
-      "Cash deposits into the bank current account",
-      "Direct cash sales over the counter",
-      "Non-cash transactions and year-end adjusting entries"
-    ],
-    "explanation": "Transfer vouchers document credit sales/purchases of assets, depreciation, rectification, and non-cash adjustments.",
-    "tip": "Transfer Voucher = Non-cash adjustment.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-490",
-    "categoryId": "accounting",
-    "question": "In a voucher system, an external source document like an invoice from supplier \"M/s ABC\" is termed as:",
-    "answer": "Supporting Voucher",
-    "options": [
-      "Petty Cash Cheque",
-      "Contra Voucher",
-      "Supporting Voucher",
-      "Primary Journal Voucher"
-    ],
-    "explanation": "Supporting vouchers are third-party documentary evidences (invoices, receipts, challans) attached to internal vouchers.",
-    "tip": "Supporting voucher = External source evidence.",
     "difficulty": "beginner"
   },
   {
@@ -7392,36 +3402,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     "difficulty": "beginner"
   },
   {
-    "id": "acc-493",
-    "categoryId": "accounting",
-    "question": "What does a credit balance as per the Bank Pass Book signify?",
-    "answer": "A favourable deposit balance belonging to the customer",
-    "options": [
-      "A favourable deposit balance belonging to the customer",
-      "An error in the trial balance",
-      "A dishonored cheque",
-      "An overdraft owed by the customer to the bank"
-    ],
-    "explanation": "From the bank's perspective, customer deposits are a liability (credit). Hence, Pass Book credit = Favourable deposit.",
-    "tip": "Pass Book Credit = Favourable balance; Debit = Overdraft.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-494",
-    "categoryId": "accounting",
-    "question": "When starting BRS with \"Overdraft as per Pass Book\", cheques issued but not presented should be:",
-    "answer": "Deducted from the overdraft balance",
-    "options": [
-      "Posted to Suspense Account",
-      "Ignored completely",
-      "Deducted from the overdraft balance",
-      "Added to the overdraft balance"
-    ],
-    "explanation": "Cheques issued but not presented decrease the overdraft as per Cash Book. Thus, deduct from Pass Book overdraft to reach Cash Book.",
-    "tip": "Reverse normal rule when starting with Overdraft as per Pass Book.",
-    "difficulty": "advanced"
-  },
-  {
     "id": "acc-495",
     "categoryId": "accounting",
     "question": "Partners X and Y contribute ₹90000 and ₹52500 as capital without any partnership deed. If the firm earns a profit of ₹45000, how is it divided?",
@@ -7434,66 +3414,6 @@ export const ACCOUNTING_QUESTIONS: Flashcard[] = [
     ],
     "explanation": "Section 13(b) of the Partnership Act 1932 states that without a partnership deed, profits must be shared equally.",
     "tip": "No deed = Equal profit sharing regardless of capital.",
-    "difficulty": "beginner"
-  },
-  {
-    "id": "acc-496",
-    "categoryId": "accounting",
-    "question": "In a partnership, interest on a partner's loan is considered as:",
-    "answer": "A charge against profits (debited to Profit & Loss Account)",
-    "options": [
-      "A capital receipt credited to partner equity",
-      "A charge against profits (debited to Profit & Loss Account)",
-      "An appropriation of profits (debited to P&L Appropriation Account)",
-      "A transfer to General Reserve"
-    ],
-    "explanation": "Interest on partner loan is a business expense payable regardless of profit or loss, so it is debited to P&L Account.",
-    "tip": "Partner loan interest = Charge against profit.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-497",
-    "categoryId": "accounting",
-    "question": "Under the Fluctuating Capital method of partnership accounting, which of the following is credited to Partner's Capital Account?",
-    "answer": "Interest on Capital and Share of Profit",
-    "options": [
-      "Drawings and Interest on Drawings",
-      "Purchase of office equipment",
-      "Share of Net Loss",
-      "Interest on Capital and Share of Profit"
-    ],
-    "explanation": "Items that increase the partner's claim (capital introduced, interest on capital, salary, profit share) are credited.",
-    "tip": "Partner Capital Credit: Additions, Interest on Capital, Profits.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-498",
-    "categoryId": "accounting",
-    "question": "When a new partner brings premium for goodwill in cash upon admission, it is shared by old partners in their:",
-    "answer": "Sacrificing Ratio",
-    "options": [
-      "New Profit Sharing Ratio",
-      "Old Profit Sharing Ratio",
-      "Capital Ratio",
-      "Sacrificing Ratio"
-    ],
-    "explanation": "Goodwill premium compensates old partners for the portion of profit share sacrificed, so it is credited in the sacrificing ratio.",
-    "tip": "Goodwill premium credited in Sacrificing Ratio.",
-    "difficulty": "intermediate"
-  },
-  {
-    "id": "acc-499",
-    "categoryId": "accounting",
-    "question": "In which book of account are nominal accounts closed at the end of the financial year by transferring to Trading and P&L Account?",
-    "answer": "Ledger",
-    "options": [
-      "Journal Proper",
-      "Ledger",
-      "Trial Balance",
-      "Cash Book"
-    ],
-    "explanation": "All nominal accounts (revenues and expenses) in the ledger are closed at year-end by transfer to Trading/P&L.",
-    "tip": "Nominal accounts close into Trading & P&L.",
     "difficulty": "beginner"
   },
   {

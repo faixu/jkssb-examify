@@ -460,13 +460,13 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
               </div>
             </div>
 
-            {/* Quick launch Mock 01 CTA */}
+            {/* Quick launch Series A 120-Q Exam Paper CTA */}
             <div className="w-full lg:w-auto shrink-0 flex flex-col gap-2.5">
               <button
-                onClick={() => handleStartFullMock(1)}
+                onClick={() => handleStartFullMock(10)}
                 className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-indigo-600 hover:from-emerald-400 hover:to-indigo-500 text-white font-extrabold text-sm sm:text-base shadow-xl shadow-indigo-600/40 transition-all hover:scale-102 active:scale-98 cursor-pointer flex items-center justify-center gap-2.5"
               >
-                <span>Launch Mock Test 01</span>
+                <span>Launch FAA Series A (120-Q)</span>
                 <ChevronRight className="w-5 h-5" />
               </button>
               <p className="text-[11px] text-center text-slate-400 font-mono">
@@ -476,7 +476,7 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
           </div>
         </div>
 
-        {/* Tab Navigation: 5 Full Syllabus Mocks vs Sectional Drills vs Past Results */}
+        {/* Tab Navigation: Full Syllabus Mocks vs Sectional Drills vs Past Results */}
         <div className="flex border-b border-slate-800 gap-2 sm:gap-4 overflow-x-auto pb-px">
           <button
             onClick={() => setHubTab('full')}
@@ -487,9 +487,9 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
             }`}
           >
             <Sparkles className="w-4 h-4 text-emerald-400" />
-            <span>5 Full Syllabus FAA Mock Tests</span>
+            <span>{FULL_MOCKS_META.length} Full Syllabus FAA Mock Tests</span>
             <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-300">
-              5
+              {FULL_MOCKS_META.length}
             </span>
           </button>
 
@@ -504,7 +504,7 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
             <BookOpen className="w-4 h-4 text-blue-400" />
             <span>Section-Wise 120-Q Intensive Mocks</span>
             <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">
-              9
+              {CATEGORIES.length}
             </span>
           </button>
 
@@ -524,65 +524,65 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
           </button>
         </div>
 
-        {/* TAB 1: 10 FULL SYLLABUS MOCK TESTS */}
+        {/* TAB 1: FULL SYLLABUS MOCK TESTS */}
         {hubTab === 'full' && (
           <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h2 className="text-lg font-bold text-white flex items-center gap-2">
                   <Award className="w-5 h-5 text-indigo-400" />
-                  <span>6 Complete Full-Length FAA Mock Tests (100% Unique Questions)</span>
+                  <span>{FULL_MOCKS_META.length} Complete Full-Length Mock Tests (Fisher-Yates Shuffled)</span>
                 </h2>
                 <p className="text-xs text-slate-400">
-                  Every test has 120 distinct questions matching the official FAA pattern: 30 GK (J&K Special) + 30 Accountancy + 10 English + 10 Statistics + 10 Math + 10 Economics + 10 Science + 10 Computers.
+                  Every FAA test has 120 distinct questions matching the official FAA pattern: 30 GK (J&K Special) + 30 Accountancy + 10 English + 10 Statistics + 10 Math + 10 Economics + 10 Science + 10 Computers.
                 </p>
               </div>
               <span className="text-xs text-emerald-400 font-semibold px-2.5 py-1 rounded-xl bg-emerald-500/10 border border-emerald-500/20 self-start sm:self-center">
-                720 Total Questions
+                1,160+ Total Mock Questions
               </span>
             </div>
 
-            {/* Featured Official PDF Mock Banner */}
-            <div className="p-6 rounded-3xl bg-gradient-to-r from-amber-500/15 via-indigo-950/40 to-slate-900 border-2 border-amber-500/40 shadow-xl relative overflow-hidden">
+            {/* Featured Official PDF Mock Banner (Series A 120-Q Examination Paper) */}
+            <div className="p-6 rounded-3xl bg-gradient-to-r from-emerald-500/15 via-indigo-950/40 to-slate-900 border-2 border-emerald-500/40 shadow-xl relative overflow-hidden">
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
                 <div className="space-y-2 max-w-2xl">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-xs font-black tracking-wide uppercase shadow-sm">
-                      Official Uploaded PDF Mock
+                    <span className="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 text-xs font-black tracking-wide uppercase shadow-sm">
+                      New Series A 120-Q Exam Paper
                     </span>
-                    <span className="text-xs font-mono font-bold text-amber-300 bg-amber-500/20 px-2 py-0.5 rounded-md border border-amber-500/30">
-                      120 MCQs · 120 Minutes · 0.25 Negative Marking
+                    <span className="text-xs font-mono font-bold text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded-md border border-emerald-500/30">
+                      120 MCQs · 120 Minutes · -0.25 Negative Marking
                     </span>
                   </div>
                   <h3 className="text-xl font-black text-white">
-                    JKSSB Accounts Assistant (Finance) — Full-Length Mock Examination
+                    JKSSB Accounts Assistant (Finance) — 120-Q Examination Paper (Series A)
                   </h3>
                   <p className="text-xs text-slate-300 leading-relaxed">
-                    Directly transcribed with 100% fidelity from your uploaded PDF document. Features complete 8-section syllabus coverage (Q1–Q120), exact 4 options per question, verified answer keys, and step-by-step explanatory notes.
+                    Complete 120-question Booklet Series A Examination Paper with Master OMR Answer Key across all 8 sections (Sections A–H). Automatically randomized with unbiased Fisher-Yates shuffle on every attempt.
                   </p>
                 </div>
                 <div className="flex items-center gap-3 shrink-0 flex-wrap">
                   <a
-                    href="/assets/aistudio/JKSSB_Accounts_Assistant__Finance__120-MCQ_Mock_Exam.md_5271e456.pdf"
+                    href="/assets/aistudio/JKSSB_Accounts_Assistant_Finance_120Q_Exam_Paper_de195f91.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition flex items-center gap-2 border border-slate-700"
                   >
-                    <BookOpen className="w-4 h-4 text-amber-400" />
-                    <span>View Original PDF</span>
+                    <BookOpen className="w-4 h-4 text-emerald-400" />
+                    <span>View Series A PDF</span>
                   </a>
                   <button
-                    onClick={() => handleStartFullMock(1)}
-                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 text-xs font-black shadow-lg shadow-amber-500/20 transition cursor-pointer flex items-center gap-2"
+                    onClick={() => handleStartFullMock(10)}
+                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-slate-950 text-xs font-black shadow-lg shadow-emerald-500/20 transition cursor-pointer flex items-center gap-2"
                   >
                     <Play className="w-4 h-4 fill-slate-950" />
-                    <span>Start PDF Mock Exam</span>
+                    <span>Start Series A 120-Q Exam</span>
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* Grid of 6 Full Mocks */}
+            {/* Grid of Full Mocks */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {FULL_MOCKS_META.map((mock) => {
                 const bestScore = getBestScoreForMock(mock.testNumber);
@@ -592,7 +592,7 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
                   <div
                     key={mock.testNumber}
                     className={`p-5 rounded-2xl bg-slate-900 border ${
-                      mock.testNumber === 1
+                      mock.testNumber === 10 || mock.testNumber === 1
                         ? 'border-amber-500/40 hover:border-amber-400 shadow-amber-500/10'
                         : 'border-slate-800 hover:border-indigo-500/60 shadow-indigo-500/10'
                     } transition-all group flex flex-col justify-between shadow-lg`}

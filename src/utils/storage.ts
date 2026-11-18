@@ -4,6 +4,7 @@ import {
   loadCategoryQuestions,
   loadAllCategoryQuestions,
   isValidFlashcard,
+  fisherYatesShuffle,
 } from '../data/initialDecks';
 
 const STATS_KEY = 'flashmind_stats_v1';
@@ -49,6 +50,7 @@ const defaultStats: UserStats = {
     general: { reviewed: 0, correct: 0 },
     math: { reviewed: 0, correct: 0 },
     current_affairs: { reviewed: 0, correct: 0 },
+    jkpsi: { reviewed: 0, correct: 0 },
   },
 };
 
@@ -236,7 +238,7 @@ export function saveCustomCards(cards: Flashcard[]) {
 
 export function getAllCards(): Flashcard[] {
   const custom = loadCustomCards();
-  return [...getCachedFlashcards(), ...custom].filter(isValidFlashcard);
+  return fisherYatesShuffle([...getCachedFlashcards(), ...custom].filter(isValidFlashcard));
 }
 
 export async function loadCardsForCategory(category: CategoryId | 'all'): Promise<Flashcard[]> {

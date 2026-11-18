@@ -1,0 +1,857 @@
+# SEO & Technical Fix Prompt for JKSSB MCQ Quiz Site
+
+**Context:** React SPA (Vite/Astro/Next.js) deployed on `*.ai.studio` subdomain. Cannot change domain. Must fix all on-page, technical, and content SEO issues via code changes only.
+
+**Goal:** Make every page indexable, content-rich, keyword-differentiated, and technically sound so Google can rank it for target JKSSB keywords (KD 25–40).
+
+---
+
+## 1. SERVER-SIDE RENDER QUIZ CONTENT (Critical)
+
+**Problem:** Actual MCQs, mock tests, flashcards render client-side only. Google sees empty containers.
+
+**Fix:** Pre-render all quiz content into initial HTML.
+
+### Implementation Options (pick one based on your stack):
+
+#### Option A: If using Next.js (App Router)
+```tsx
+// app/jkssb-faa-mock-test/page.tsx
+import { getFAAMockTestQuestions } from '@/lib/questions';
+
+export default async function Page() {
+  const questions = await getFAAMockTestQuestions(10); // First 10 for SEO
+  return (
+    <main>
+      {/* ... existing hero ... */}
+      <section className="prose max-w-3xl mx-auto" aria-labelledby="sample-questions">
+        <h2 id="sample-questions">Sample JKSSB FAA Questions with Solutions</h2>
+        {questions.map((q, i) => (
+          <article key={q.id} className="mb-8 p-4 border border-slate-700 rounded-xl">
+            <h3 className="font-semibold mb-2">Q{i + 1}. {q.question}</h3>
+            <ol className="list-decimal list-inside space-y-1 mb-3">
+              {q.options.map((opt, oi) => (
+                <li className={opt === q.correctAnswer ? 'text-green-400 font-medium' : ''}>
+                  {opt}
+                </li>
+              ))}
+            </ol>
+            <details className="text-sm text-slate-300">
+              <summary className="cursor-pointer font-medium text-indigo-300 mb-1">
+                View Explanation
+              </summary>
+              <div className="mt-2 p-3 bg-slate-900 rounded-lg">
+                {q.explanation}
+              </div>
+            </details>
+          </article>
+        ))}
+      </section>
+      {/* ... rest of page ... */}
+    </main>
+  );
+}
+```
+
+#### Option B: If using Vite + React (Static SSR via `vite-plugin-ssr` or Astro)
+```astro
+---
+// src/pages/jkssb-faa-mock-test.astro
+import { getFAAMockTestQuestions } from '../lib/questions';
+const questions = await getFAAMockTestQuestions(10);
+---
+<main>
+  {/* ... hero ... */}
+  <section class="prose max-w-3xl mx-auto">
+    <h2>Sample JKSSB FAA Questions with Solutions</h2>
+    {questions.map((q, i) => (
+      <article class="mb-8 p-4 border border-slate-700 rounded-xl">
+        <h3 class="font-semibold mb-2">Q{i + 1}. {q.question}</h3>
+        <ol class="list-decimal list-inside space-y-1 mb-3">
+          {q.options.map((opt, oi) => (
+            <li class={opt === q.correctAnswer ? 'text-green-400 font-medium' : ''}>
+              {opt}
+            </li>
+          ))}
+        </ol>
+        <details class="text-sm text-slate-300">
+          <summary class="cursor-pointer font-medium text-indigo-300 mb-1">
+            View Explanation
+          </summary>
+          <div class="mt-2 p-3 bg-slate-900 rounded-lg">
+            {q.explanation}
+          </div>
+        </details>
+      </article>
+    ))}
+  </section>
+  {/* ... rest ... */}
+</main>
+```
+
+#### Option C: If pure SPA (no SSR) — Use Prerender.io or Rendertron
+```yaml
+# prerender.yaml (for prerender.io)
+routes:
+  - /
+  - /jkssb-faa-mock-test
+  - /jkpsi-sub-inspector-mock-test
+  - /current-affairs
+  - /jkssb-current-affairs-quiz
+  - /jkssb-general-knowledge-quiz
+  - /jkssb-accountancy-mock-test
+  - /jkssb-computer-applications-mcq
+  - /jkssb-general-science-quiz
+  - /jkssb-general-english-quiz
+  - /jkssb-statistics-quiz
+  - /jkssb-mathematics-quiz
+  - /jkssb-economics-quiz
+  - /jkssb-modern-history-quiz
+  - /jkssb-negative-marking-calculator
+  - /jkssb-typing-test
+  - /flashcards
+crawlerUserAgents:
+  - googlebot
+  - bingbot
+  - twitterbot
+  - facebookexternalhit
+```
+
+**Required:** Every quiz/page route must output **minimum 10 real MCQs with explanations** in initial HTML. No empty `<div>` placeholders.
+
+---
+
+## 2. KEYWORD MAPPING & CANNIBALIZATION FIX
+
+**Problem:** All 16 pages target same 10 keywords. Google doesn't know which page ranks for what.
+
+**Fix:** Assign **one primary keyword + 2–3 secondary** per page. Update `<title>`, `<meta description>`, `<h1>`, and on-page usage.
+
+### Keyword Map (Edit `src/data/keyword-map.ts` or equivalent)
+
+```typescript
+export const keywordMap: Record<string, PageKeywords> = {
+  '/': {
+    primary: 'JKSSB mock test free',
+    secondary: ['JKSSB online test series', 'JKSSB practice test'],
+    h1: 'JKSSB Mock Test Free & MCQ Quiz 2026 | FlashMind',
+    description: 'Attempt free JKSSB mock tests, 6,290+ solved MCQs, and 120-question CBT simulators for FAA, Patwari, JKPSI, and more. Start practicing now.',
+  },
+  '/jkssb-faa-mock-test': {
+    primary: 'JKSSB FAA mock test 120 questions',
+    secondary: ['JKSSB account assistant mock test', 'JKSSB FAA CBT simulator'],
+    h1: 'JKSSB FAA Mock Test Online Free | 120 Questions CBT Simulator',
+    description: 'Free JKSSB FAA mock test with 120 questions, -0.25 negative marking, and detailed solutions. Covers J&K GK, Accountancy, Computer, Science, English, Statistics, Math, Economics.',
+  },
+  '/jkpsi-sub-inspector-mock-test': {
+    primary: 'JKPSI mock test',
+    secondary: ['JK police sub inspector practice test', 'JKPSI 200 marks mock test'],
+    h1: 'JKPSI Sub Inspector Mock Test Free | 100 Questions, 200 Marks',
+    description: 'Practice free JKPSI mock tests with 100 questions, +2/-0.5 marking scheme. Covers GK, Reasoning, Math, English, and J&K Police specific syllabus.',
+  },
+  '/current-affairs': {
+    primary: 'JK current affairs 2026',
+    secondary: ['Jammu Kashmir current affairs quiz', 'JK daily current affairs MCQ'],
+    h1: 'JK Current Affairs 2026 | Daily & Monthly J&K, India & World MCQs',
+    description: 'Daily and monthly JK Current Affairs 2026 MCQs with explanations. Covers J&K infrastructure, GI tags, schemes, national & international events for JKSSB, JKPSC, JKPSI exams.',
+  },
+  '/jkssb-current-affairs-quiz': {
+    primary: 'JKSSB current affairs MCQ',
+    secondary: ['JKSSB GK current affairs', 'JKSSB current affairs quiz 2026'],
+    h1: 'JKSSB Current Affairs Quiz 2026 | Exam-Focused MCQs',
+    description: 'JKSSB-specific current affairs MCQs for FAA, Patwari, Junior Assistant, and other posts. Topic-wise: J&K UT schemes, infrastructure, GI tags, budget highlights.',
+  },
+  '/jkssb-general-knowledge-quiz': {
+    primary: 'JKSSB general knowledge quiz',
+    secondary: ['J&K GK questions answers', 'JKSSB GK mock test'],
+    h1: 'JKSSB General Knowledge Quiz | J&K UT Special GK MCQs',
+    description: 'Free JKSSB GK quiz covering J&K history, geography, economy, culture, Reorganization Act 2019, and India GK. Topic-wise practice with instant explanations.',
+  },
+  '/jkssb-accountancy-mock-test': {
+    primary: 'JKSSB accountancy mock test',
+    secondary: ['JKSSB book keeping practice questions', 'JKSSB double entry system MCQ'],
+    h1: 'JKSSB Accountancy Mock Test | Double Entry, GST, Partnership MCQs',
+    description: 'Practice JKSSB accountancy MCQs: double entry system, journal, ledger, trial balance, BRS, partnership, GST, auditing. 30 marks weightage in FAA exam.',
+  },
+  '/jkssb-computer-applications-mcq': {
+    primary: 'JKSSB computer applications MCQ',
+    secondary: ['JKSSB computer questions', 'JKSSB MS Office MCQ'],
+    h1: 'JKSSB Computer Applications MCQ | Hardware, Software, MS Office, DBMS',
+    description: 'Free JKSSB computer applications mock test: hardware, software, MS Office, operating systems, DBMS, networking. 30 marks in FAA/Account Assistant exams.',
+  },
+  '/jkssb-general-science-quiz': {
+    primary: 'JKSSB general science quiz',
+    secondary: ['JKSSB science MCQ', 'JKSSB physics chemistry biology questions'],
+    h1: 'JKSSB General Science Quiz | Physics, Chemistry, Biology MCQs',
+    description: 'NCERT-level JKSSB general science MCQs for FAA and other exams. Physics, Chemistry, Biology conceptual and numerical questions with detailed solutions.',
+  },
+  '/jkssb-general-english-quiz': {
+    primary: 'JKSSB general english quiz',
+    secondary: ['JKSSB english MCQ', 'JKSSB grammar vocabulary questions'],
+    h1: 'JKSSB General English Quiz | Grammar, Vocabulary, Comprehension',
+    description: 'JKSSB English MCQs: grammar rules, vocabulary, comprehension, error detection, sentence improvement. Practice for FAA, Patwari, JKPSI exams.',
+  },
+  '/jkssb-statistics-quiz': {
+    primary: 'JKSSB statistics quiz',
+    secondary: ['JKSSB statistics MCQ', 'JKSSB mean median mode questions'],
+    h1: 'JKSSB Statistics Quiz | Measures of Central Tendency, Dispersion, Probability',
+    description: 'JKSSB statistics MCQs: mean, median, mode, standard deviation, probability, correlation, regression. Part of 30-mark combined section in FAA exam.',
+  },
+  '/jkssb-mathematics-quiz': {
+    primary: 'JKSSB mathematics quiz',
+    secondary: ['JKSSB math MCQ', 'JKSSB arithmetic algebra questions'],
+    h1: 'JKSSB Mathematics Quiz | Arithmetic, Algebra, Geometry, Trigonometry',
+    description: 'JKSSB math MCQs for FAA exam: arithmetic, algebra, geometry, trigonometry, mensuration. NCERT 10th/12th level with step-by-step solutions.',
+  },
+  '/jkssb-economics-quiz': {
+    primary: 'JKSSB economics quiz',
+    secondary: ['JKSSB economics MCQ', 'JKSSB micro macro economics questions'],
+    h1: 'JKSSB Economics Quiz | Micro, Macro, Indian Economy MCQs',
+    description: 'JKSSB economics MCQs: microeconomics, macroeconomics, Indian economy, statistics. Covers demand, supply, market structures, national income, banking.',
+  },
+  '/jkssb-modern-history-quiz': {
+    primary: 'JKSSB modern history quiz',
+    secondary: ['JKSSB history MCQ', 'JKSSB freedom struggle questions'],
+    h1: 'JKSSB Modern History Quiz | Freedom Struggle, National Movement MCQs',
+    description: 'JKSSB history MCQs: Indian freedom struggle, national movement, J&K history, Dogra rule, accession. Part of J&K Special GK section.',
+  },
+  '/jkssb-negative-marking-calculator': {
+    primary: 'JKSSB negative marking calculator',
+    secondary: ['JKSSB marks calculator -0.25', 'JKSSB score calculator CBT'],
+    h1: 'JKSSB Negative Marking Calculator | FAA, Patwari, JKPSI Score Predictor',
+    description: 'Calculate your JKSSB exam score with -0.25 (FAA/Patwari) or -0.50 (JKPSI) negative marking. Enter correct/wrong/unattempted to get estimated marks.',
+  },
+  '/jkssb-typing-test': {
+    primary: 'JKSSB typing test practice',
+    secondary: ['JKSSB typing speed test', 'JKSSB junior assistant typing test'],
+    h1: 'JKSSB Typing Test Practice | Junior Assistant 35 WPM English/Hindi',
+    description: 'Free JKSSB typing test simulator for Junior Assistant posts. Practice English/Hindi typing at 35 WPM with accuracy tracking and error highlighting.',
+  },
+  '/flashcards': {
+    primary: 'JKSSB flashcards',
+    secondary: ['JKSSB revision cards', 'JKSSB spaced repetition'],
+    h1: 'JKSSB Flashcards | Spaced Repetition for FAA, Patwari, JKPSI',
+    description: 'Smart flashcards for JKSSB prep using spaced repetition. Covers J&K GK, Accountancy, Computer, Science, English, Math, Economics, History. Track retention.',
+  },
+};
+```
+
+### Apply to Every Page Template
+```tsx
+// components/SEOHead.tsx
+import { keywordMap } from '@/data/keyword-map';
+
+export function SEOHead({ pathname }: { pathname: string }) {
+  const km = keywordMap[pathname] || keywordMap['/'];
+  return (
+    <>
+      <title>{km.h1}</title>
+      <meta name="description" content={km.description} />
+      <meta name="keywords" content={[km.primary, ...km.secondary].join(', ')} />
+      <link rel="canonical" href={`https://jkssb-mcq-quiz.ai.studio${pathname}`} />
+      {/* Open Graph */}
+      <meta property="og:title" content={km.h1} />
+      <meta property="og:description" content={km.description} />
+      <meta property="og:url" content={`https://jkssb-mcq-quiz.ai.studio${pathname}`} />
+      <meta property="og:image" content={`https://jkssb-mcq-quiz.ai.studio/assets/og/${pathname.replace('/', '') || 'home'}.png`} />
+      {/* Twitter */}
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={km.h1} />
+      <meta name="twitter:description" content={km.description} />
+      <meta name="twitter:image" content={`https://jkssb-mcq-quiz.ai.studio/assets/og/${pathname.replace('/', '') || 'home'}.png`} />
+    </>
+  );
+}
+```
+
+---
+
+## 3. CONTENT DEPTH EXPANSION (Every Money Page)
+
+**Target:** 2,000+ words of unique, indexable content per page (excluding quiz questions).
+
+### Required Sections Per Page (Add to each route)
+
+```tsx
+// components/PageContentSections.tsx
+export function PageContentSections({ pathname }: { pathname: string }) {
+  const config = contentConfig[pathname];
+  return (
+    <article className="max-w-5xl mx-auto px-4 sm:px-6 mt-12 pt-8 border-t border-slate-800/80 space-y-10 text-slate-200">
+      {/* 1. Exam Pattern Table */}
+      <section aria-labelledby="exam-pattern">
+        <h2 id="exam-pattern" className="text-xl font-extrabold text-white">
+          {config.examName} Exam Pattern & Marking Scheme
+        </h2>
+        <div className="overflow-x-auto mt-4">
+          <table className="w-full text-sm text-left">
+            <thead>
+              <tr className="border-b border-slate-700">
+                <th className="pb-2 font-semibold">Section</th>
+                <th className="pb-2 font-semibold">Questions</th>
+                <th className="pb-2 font-semibold">Marks</th>
+                <th className="pb-2 font-semibold">Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              {config.pattern.map((row) => (
+                <tr key={row.section} className="border-b border-slate-800/50">
+                  <td className="py-2">{row.section}</td>
+                  <td className="py-2">{row.questions}</td>
+                  <td className="py-2">{row.marks}</td>
+                  <td className="py-2">{row.time}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* 2. 10 Sample Questions (already SSR'd above) */}
+
+      {/* 3. Previous Year Papers */}
+      <section aria-labelledby="pyq">
+        <h2 id="pyq" className="text-xl font-extrabold text-white">
+          {config.examName} Previous Year Papers (Free PDF Download)
+        </h2>
+        <ul className="mt-4 space-y-3 list-disc pl-5">
+          {config.pyq.map((paper) => (
+            <li key={paper.year} className="flex items-center justify-between">
+              <span>{paper.label}</span>
+              <a
+                href={paper.pdfUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-indigo-400 hover:underline flex items-center gap-1"
+              >
+                Download PDF →
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 4. Preparation Strategy */}
+      <section aria-labelledby="strategy">
+        <h2 id="strategy" className="text-xl font-extrabold text-white">
+          {config.examName} Preparation Strategy (Topper-Recommended)
+        </h2>
+        <div className="mt-4 prose prose-invert max-w-none">
+          {config.strategy.map((para) => <p key={para}>{para}</p>)}
+        </div>
+      </section>
+
+      {/* 5. Subject-Wise Weightage */}
+      <section aria-labelledby="weightage">
+        <h2 id="weightage" className="text-xl font-extrabold text-white">
+          Subject-Wise Weightage & High-Yield Topics
+        </h2>
+        <ul className="mt-4 space-y-2 list-disc pl-5">
+          {config.weightage.map((w) => (
+            <li key={w.subject}>
+              <strong>{w.subject} ({w.marks} marks):</strong>{' '}
+              {w.topics.join(', ')}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 6. FAQ (8+ questions with schema) */}
+      <FAQSection faqs={config.faqs} />
+
+      {/* 7. Lead Magnet */}
+      <LeadMagnet exam={config.examName} pdfUrl={config.leadMagnetPdf} />
+    </article>
+  );
+}
+```
+
+### Content Config Example (`src/data/content-config.ts`)
+```typescript
+export const contentConfig: Record<string, PageContentConfig> = {
+  '/jkssb-faa-mock-test': {
+    examName: 'JKSSB FAA (Finance Accounts Assistant)',
+    pattern: [
+      { section: 'General Knowledge (J&K Special)', questions: 30, marks: 30, time: '120 min total' },
+      { section: 'Accountancy & Book Keeping', questions: 30, marks: 30, time: '' },
+      { section: 'Computer Applications', questions: 30, marks: 30, time: '' },
+      { section: 'Science, English, Statistics, Math, Economics', questions: 30, marks: 30, time: '' },
+    ],
+    pyq: [
+      { year: 2024, label: 'JKSSB FAA 2024 Question Paper with Solutions', pdfUrl: '/pdfs/jkssb-faa-2024.pdf' },
+      { year: 2023, label: 'JKSSB FAA 2023 Question Paper with Solutions', pdfUrl: '/pdfs/jkssb-faa-2023.pdf' },
+      { year: 2022, label: 'JKSSB FAA 2022 Question Paper with Solutions', pdfUrl: '/pdfs/jkssb-faa-2022.pdf' },
+    ],
+    strategy: [
+      'Start with J&K Special GK — it carries 30 marks and is static. Master the Reorganization Act 2019, GI tags, infrastructure projects, and UT schemes.',
+      'Accountancy is high-scoring if concepts are clear. Focus on double entry, BRS, partnership accounts, and GST basics. Solve 20 questions daily.',
+      'Computer Applications: MS Office shortcuts, DBMS basics, networking fundamentals. 15–20 marks come from direct definitions.',
+      'The combined section (Science/English/Stats/Math/Econ) is unpredictable. Prioritize Statistics (mean/median/mode), Economics (basic definitions), and English grammar.',
+      'Take 2 full-length mocks weekly. Analyze wrong answers. Maintain an error notebook. Target 90+ score consistently before exam.',
+    ],
+    weightage: [
+      { subject: 'J&K Special GK', marks: 30, topics: ['Reorganization Act 2019', 'GI Tags (9 products)', 'Infrastructure: Chenab Bridge, Tunnels, Hydropower', 'UT Schemes: HADP, Mission Youth, SEHAT', 'Ramsar Sites: Hygam, Shallabugh'] },
+      { subject: 'Accountancy', marks: 30, topics: ['Double Entry & Journal Entries', 'Ledger & Trial Balance', 'Bank Reconciliation Statement', 'Partnership: Admission, Retirement, Death', 'GST Basics & Auditing'] },
+      { subject: 'Computer Applications', marks: 30, topics: ['MS Word/Excel/PowerPoint Shortcuts', 'Operating Systems: Windows, Linux Basics', 'DBMS: SQL, Normalization, Keys', 'Networking: OSI Model, IP Addressing, Protocols'] },
+      { subject: 'Combined Section', marks: 30, topics: ['Statistics: Central Tendency, Dispersion', 'Economics: Demand/Supply, National Income', 'Science: NCERT 10th Physics/Chem/Bio', 'English: Grammar, Vocab, Comprehension', 'Math: Arithmetic, Algebra, Geometry'] },
+    ],
+    faqs: [
+      { q: 'Is the JKSSB FAA mock test on FlashMind free?', a: 'Yes, all JKSSB FAA mock tests on FlashMind are completely free. No login required for practice mode.' },
+      { q: 'What is the negative marking in JKSSB FAA exam?', a: 'JKSSB FAA (and most JKSSB graduate-level posts) has -0.25 marks per wrong answer. Each correct answer carries +1 mark.' },
+      { q: 'How many questions are in the JKSSB FAA CBT exam?', a: 'The JKSSB FAA Computer Based Test has 120 multiple-choice questions for 120 marks, to be completed in 2 hours (120 minutes).' },
+      { q: 'Can I download JKSSB FAA previous year papers as PDF?', a: 'Yes, we provide free PDF downloads of JKSSB FAA 2022, 2023, 2024 question papers with detailed solutions on this page.' },
+      { q: 'Which topics are most important in J&K GK for FAA?', a: 'Highest yield: J&K Reorganization Act 2019 (Sections 13, 53, 54), 9 GI-tagged products, Chenab Rail Bridge, Z-Morh/Zojila Tunnels, Ratle/Pakal Dul/Kiru/Kwar hydro projects, HADP agriculture mission, Mission Youth schemes.' },
+      { q: 'How many mock tests should I attempt before the real exam?', a: 'Minimum 15–20 full-length mocks. In the last 30 days, attempt one daily. Focus on time management and reducing negative marking.' },
+      { q: 'Does FlashMind provide JKSSB FAA mock test in Hindi?', a: 'Currently our mock tests are in English only. Questions are based on the official English-medium syllabus.' },
+      { q: 'What is the passing score for JKSSB FAA?', a: 'No fixed passing score. Selection is merit-based. General category typically needs 75–85/120. Reserved categories 60–70/120. Varies by vacancy and difficulty.' },
+    ],
+    leadMagnetPdf: '/pdfs/jkssb-faa-100-mcqs.pdf',
+  },
+  // ... repeat for other 15 pages with their specific configs
+};
+```
+
+---
+
+## 4. TECHNICAL SEO FIXES
+
+### 4.1 Unique OG Images Per Page
+```bash
+# Generate 16 unique 1200x630 OG images (one per page)
+# Save to public/assets/og/
+# /home.png, /jkssb-faa-mock-test.png, /current-affairs.png, etc.
+```
+Each image: Brand logo + Page title + "Free Mock Test & MCQs" + FlashMind badge.
+
+### 4.2 Breadcrumb Schema (Every Page)
+```tsx
+// components/BreadcrumbSchema.tsx
+export function BreadcrumbSchema({ pathname }: { pathname: string }) {
+  const segments = pathname.split('/').filter(Boolean);
+  const items = [
+    { name: 'Home', url: 'https://jkssb-mcq-quiz.ai.studio/' },
+    ...segments.map((seg, i) => ({
+      name: seg.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '),
+      url: `https://jkssb-mcq-quiz.ai.studio/${segments.slice(0, i + 1).join('/')}`,
+    })),
+  ];
+
+  return (
+    <script type="application/ld+json" dangerouslySetInnerHTML={{
+      __html: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: items.map((item, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: item.name,
+          item: item.url,
+        })),
+      }),
+    }} />
+  );
+}
+```
+
+### 4.3 Speakable Schema (Voice Search)
+```tsx
+// Add to each page's JSON-LD
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "speakable": {
+    "@type": "SpeakableSpecification",
+    "cssSelector": ["h1", "h2", ".key-takeaway"]
+  }
+}
+```
+
+### 4.4 Fix JS Bundle Size (Performance)
+```javascript
+// vite.config.ts or next.config.js
+export default defineConfig({
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'react-router-dom'],
+          'vendor-firebase': ['firebase/app', 'firebase/auth', 'firebase/firestore'],
+          'vendor-charts': ['chart.js', 'react-chartjs-2'],
+          'questions-core': [
+            './src/questions/general.ts',
+            './src/questions/history.ts',
+            // ... group by category
+          ],
+        },
+      },
+    },
+    minify: 'terser',
+    terserOptions: {
+      compress: { drop_console: true, drop_debugger: true },
+    },
+  },
+  // Enable gzip + brotli
+  // For Vite: use vite-plugin-compression
+});
+```
+
+### 4.5 Update Sitemap `lastmod` Dynamically
+```typescript
+// scripts/generate-sitemap.ts
+import { getAllQuestions } from '@/lib/questions';
+
+const pages = [
+  { path: '/', changefreq: 'daily', priority: 1.0 },
+  { path: '/current-affairs', changefreq: 'daily', priority: 0.98 },
+  // ... all 16 pages
+];
+
+const lastmod = pages.map(p => {
+  if (p.path.includes('current-affairs')) {
+    return new Date().toISOString().split('T')[0]; // Today
+  }
+  // For quiz pages: last modified = latest question update
+  const questions = getAllQuestionsForPage(p.path);
+  const latest = questions.reduce((max, q) => q.updatedAt > max ? q.updatedAt : max, '2026-01-01');
+  return latest;
+});
+
+const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${pages.map((p, i) => `  <url>
+    <loc>https://jkssb-mcq-quiz.ai.studio${p.path}</loc>
+    <lastmod>${lastmod[i]}</lastmod>
+    <changefreq>${p.changefreq}</changefreq>
+    <priority>${p.priority}</priority>
+  </url>`).join('\n')}
+</urlset>`;
+```
+
+---
+
+## 5. STRUCTURED DATA ENHANCEMENTS
+
+### 5.1 Course Schema (Already good — keep)
+
+### 5.2 Quiz Schema — Expand to 20+ Questions Per Page
+```typescript
+// lib/schema/quiz-schema.ts
+export function generateQuizSchema(questions: Question[], pageUrl: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Quiz',
+    name: `${examName} Practice Quiz`,
+    description: `Free ${examName} MCQ quiz with detailed explanations.`,
+    url: pageUrl,
+    learningResourceType: 'Practice problem',
+    about: { '@type': 'Thing', name: examName },
+    assesses: examName,
+    educationalAlignment: [
+      { '@type': 'AlignmentObject', alignmentType: 'educationalSubject', targetName: examName },
+      { '@type': 'AlignmentObject', alignmentType: 'educationalLevel', targetName: 'Competitive Examination (Graduate & 12th Standard)' },
+    ],
+    hasPart: questions.slice(0, 20).map((q, i) => ({
+      '@type': 'Question',
+      name: `Question ${i + 1}`,
+      eduQuestionType: 'Multiple choice',
+      text: q.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: q.correctAnswer,
+        answerExplanation: { '@type': 'Comment', text: q.explanation },
+      },
+      suggestedAnswer: q.options.filter(o => o !== q.correctAnswer).map(opt => ({
+        '@type': 'Answer',
+        text: opt,
+      })),
+    })),
+  };
+}
+```
+
+### 5.3 FAQ Schema — 8 Questions Minimum Per Page
+```tsx
+// components/FAQSection.tsx
+export function FAQSection({ faqs }: { faqs: FAQ[] }) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map(({ q, a }) => ({
+      '@type': 'Question',
+      name: q,
+      acceptedAnswer: { '@type': 'Answer', text: a },
+    })),
+  };
+
+  return (
+    <>
+      <section aria-labelledby="faq">
+        <h2 id="faq" className="text-xl font-extrabold text-white mb-4">
+          Frequently Asked Questions
+        </h2>
+        <dl className="space-y-4">
+          {faqs.map(({ q, a }, i) => (
+            <div key={i} className="border border-slate-700 rounded-xl p-4">
+              <dt className="font-semibold text-white mb-1">{q}</dt>
+              <dd className="text-slate-300 text-sm">{a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+    </>
+  );
+}
+```
+
+---
+
+## 6. PROGRAMMATIC SEO SETUP (Scale to 500+ Pages)
+
+**Goal:** Auto-generate pages from your 6,290 MCQ database.
+
+### 6.1 Data Model
+```typescript
+// lib/programmatic/types.ts
+export interface QuestionPageData {
+  slug: string;           // e.g., "accountancy-journal-entries"
+  title: string;          // "Journal Entries MCQs for JKSSB FAA"
+  h1: string;             // "Journal Entries MCQs for JKSSB FAA | Double Entry System"
+  description: string;    // Meta description
+  category: string;       // "Accountancy"
+  subcategory: string;    // "Journal Entries"
+  exam: string[];         // ["FAA", "Patwari", "Account Assistant"]
+  questions: Question[];  // 15-20 questions from DB
+  relatedSlugs: string[]; // For internal linking
+}
+```
+
+### 6.2 Generate Routes (Build-Time)
+```typescript
+// scripts/generate-question-pages.ts
+import { getAllQuestions } from '@/lib/questions';
+import { writeFileSync } from 'fs';
+
+const questions = getAllQuestions();
+
+// Group by (category, subcategory)
+const groups = groupBy(questions, q => `${q.category}/${q.subcategory}`);
+
+for (const [key, qList] of Object.entries(groups)) {
+  const [category, subcategory] = key.split('/');
+  const slug = `${category.toLowerCase()}-${subcategory.toLowerCase().replace(/\s+/g, '-')}`;
+
+  const pageData = {
+    slug,
+    title: `${subcategory} MCQs for JKSSB ${exams.join(', ')}`,
+    h1: `${subcategory} MCQs for JKSSB ${exams.join(', ')} | ${category}`,
+    description: `Practice ${qList.length} ${subcategory.toLowerCase()} MCQs for JKSSB ${exams.join(', ')} with detailed explanations. Free quiz, instant feedback, no login.`,
+    category,
+    subcategory,
+    exam: [...new Set(qList.map(q => q.exam).flat())],
+    questions: qList.slice(0, 20),
+    relatedSlugs: getRelatedSlugs(category, subcategory, groups),
+  };
+
+  writeFileSync(`src/data/programmatic/${slug}.json`, JSON.stringify(pageData, null, 2));
+}
+```
+
+### 6.3 Page Template (`src/pages/questions/[slug].astro` or `app/questions/[slug]/page.tsx`)
+```astro
+---
+// src/pages/questions/[slug].astro
+import { getQuestionPageData } from '../../lib/programmatic';
+const { slug } = Astro.params;
+const data = await getQuestionPageData(slug);
+if (!data) return Astro.redirect('/404');
+---
+<html lang="en">
+  <head>
+    <title>{data.h1}</title>
+    <meta name="description" content={data.description} />
+    <link rel="canonical" href={`https://jkssb-mcq-quiz.ai.studio/questions/${slug}`} />
+    <!-- OG, Twitter, Schema (Quiz + FAQ + Breadcrumb) -->
+  </head>
+  <body>
+    <main>
+      <h1>{data.h1}</h1>
+      <p class="lead">{data.description}</p>
+      {/* Quiz Questions (SSR'd) */}
+      {data.questions.map((q, i) => <QuestionCard question={q} index={i} />)}
+      {/* Related Topics */}
+      <nav aria-label="Related topics">
+        <h2>Related Topics</h2>
+        <ul>{data.relatedSlugs.map(s => <li><a href={`/questions/${s}`}>{s}</a></li>)}</ul>
+      </nav>
+    </main>
+  </body>
+</html>
+```
+
+### 6.4 Add to Sitemap
+```typescript
+// In sitemap generation
+const programmaticSlugs = fs.readdirSync('src/data/programmatic').map(f => f.replace('.json', ''));
+for (const slug of programmaticSlugs) {
+  pages.push({
+    path: `/questions/${slug}`,
+    changefreq: 'weekly',
+    priority: 0.7,
+  });
+}
+```
+
+---
+
+## 7. INTERNAL LINKING STRATEGY
+
+### 7.1 Hub Pages Link to Spokes
+- Homepage → Links to all 16 main category pages
+- Each category page → Links to its 10–20 programmatic question pages
+- Question pages → Link back to category + 3 related question pages
+
+### 7.2 Component: `RelatedTopics.tsx`
+```tsx
+export function RelatedTopics({ currentSlug, category, limit = 4 }) {
+  const related = getRelatedSlugs(category, currentSlug, limit);
+  return (
+    <nav aria-label="Related topics" className="mt-8">
+      <h2 className="text-lg font-bold text-white mb-3">Practice More Topics</h2>
+      <ul className="grid gap-2 sm:grid-cols-2">
+        {related.map(slug => (
+          <li key={slug}>
+            <Link href={`/questions/${slug}`} className="block p-3 bg-slate-900 border border-slate-700 rounded-lg hover:border-indigo-500 transition">
+              {slug.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ')}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+```
+
+---
+
+## 8. CONTENT FRESHNESS SIGNALS
+
+### 8.1 Current Affairs Pages — Auto-Update Date
+```typescript
+// For /current-affairs and /jkssb-current-affairs-quiz
+export function getCurrentAffairsLastMod() {
+  const latestQuestion = getLatestCurrentAffairsQuestion();
+  return latestQuestion?.updatedAt || new Date().toISOString().split('T')[0];
+}
+
+// In page component
+<meta name="lastmod" content={getCurrentAffairsLastMod()} />
+<script type="application/ld+json">
+{JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  dateModified: getCurrentAffairsLastMod(),
+  // ...
+})}
+</script>
+```
+
+### 8.2 "Last Updated" Visible on Page
+```tsx
+<p className="text-xs text-slate-500 mb-4">
+  Last updated: {formatDate(lastmod)} | {questionsCount} questions
+</p>
+```
+
+---
+
+## 9. CORE WEB VITALS TARGETS
+
+| Metric | Target | Fix |
+|--------|--------|-----|
+| **LCP** | < 2.5s | Preload hero font, optimize OG images, SSR content |
+| **INP** | < 200ms | Code-split quiz logic, defer non-critical JS |
+| **CLS** | < 0.1 | Reserve space for ads/placeholders, font-display: optional |
+
+### Quick Wins
+```html
+<!-- In <head> -->
+<link rel="preload" as="font" href="/fonts/PlusJakartaSans.woff2" crossorigin />
+<link rel="preload" as="font" href="/fonts/JetBrainsMono.woff2" crossorigin />
+<link rel="prefetch" href="/assets/index-C1uy53al.js" />
+```
+
+---
+
+## 10. DEPLOYMENT CHECKLIST
+
+Run before every deploy:
+
+```bash
+#!/bin/bash
+# pre-deploy-check.sh
+
+echo "🔍 Running SEO pre-deploy checks..."
+
+# 1. Validate all pages have unique titles/descriptions
+node scripts/validate-meta.js
+
+# 2. Check structured data validity
+node scripts/validate-schema.js
+
+# 3. Verify sitemap.xml has all URLs + valid lastmod
+node scripts/validate-sitemap.js
+
+# 4. Lighthouse CI (performance + SEO)
+npx lhci autorun
+
+# 5. Check for console errors in production build
+node scripts/check-console-errors.js
+
+# 6. Verify robots.txt allows all
+curl -s https://jkssb-mcq-quiz.ai.studio/robots.txt | grep -q "Allow: /" || exit 1
+
+echo "✅ All checks passed"
+```
+
+---
+
+## 11. MEASUREMENT & ITERATION
+
+### 11.1 Search Console Alerts to Monitor
+- **Indexing:** Pages "Discovered - currently not indexed" → add more content/internal links
+- **Coverage:** "Soft 404" → fix thin pages
+- **Performance:** Core Web Vitals failing → optimize bundles
+
+### 11.2 Monthly Content Audit
+| Metric | Tool | Target |
+|--------|------|--------|
+| Indexed pages | GSC | 16 main + 200+ programmatic |
+| Avg. position (target keywords) | GSC / Ahrefs | Top 10 for 5+ keywords |
+| Organic clicks | GSC | 500+/mo by month 3 |
+| Pages with FAQ rich results | GSC Enhancement | 100% of main pages |
+
+---
+
+## 📋 EXECUTION ORDER (Do Not Skip)
+
+1. **Week 1:** SSR quiz content + Keyword map + Unique meta per page
+2. **Week 2:** Content depth (2k words/page) + FAQ schema + PDF downloads
+3. **Week 3:** Breadcrumb + Speakable + OG images + Bundle optimization
+4. **Week 4:** Programmatic SEO (generate 100 question pages) + Internal linking
+5. **Ongoing:** Weekly current affairs updates + Monthly PYQ additions + Search Console monitoring
+
+---
+
+## 🎯 SUCCESS DEFINITION
+
+| Timeline | Metric |
+|----------|--------|
+| **Month 1** | All 16 main pages indexed, 0 "Discovered - not indexed" |
+| **Month 2** | 3+ keywords in top 20, 100+ programmatic pages indexed |
+| **Month 3** | 1,000 organic clicks/mo, 5+ keywords top 10 |
+| **Month 6** | 5,000 organic clicks/mo, 20+ keywords top 10, ₹15k+ revenue |
+
+---
+
+**Note:** This prompt assumes you have access to the codebase and can modify: page components, data layer, build scripts, and deployment pipeline. If any stack constraint exists (e.g., "we can't add SSR"), note it and I'll adapt the specific section.

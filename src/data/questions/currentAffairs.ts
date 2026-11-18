@@ -4337,21 +4337,6 @@ export const CURRENT_AFFAIRS_QUESTIONS: Flashcard[] = [
     "difficulty": "intermediate"
   },
   {
-    "id": "ca-290",
-    "categoryId": "current_affairs",
-    "question": "In the Environmental! Performance Index 2026, India ranked:",
-    "answer": "176th of 177",
-    "options": [
-      "176th of 177",
-      "180th of 180",
-      "168th of 180",
-      "150th of 177"
-    ],
-    "explanation": "Germanwatch publishes the Climate Risk Index and co-publishes CCP! with NewClimate Institute and CAN. 20 Cc The Economic Division of the Department of Economic Affairs prepares the Survey under the Chief Economic Adviser.",
-    "tip": "Germanwatch publishes the Climate Risk Index and co-publishes CCP! with NewClimate Institute and CAN. 20 Cc The Economic...",
-    "difficulty": "intermediate"
-  },
-  {
     "id": "ca-291",
     "categoryId": "current_affairs",
     "question": "The Environmental Performance Index is published by:",

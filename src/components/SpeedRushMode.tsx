@@ -10,6 +10,7 @@ import {
   Play,
 } from 'lucide-react';
 import { Flashcard, UserStats } from '../types';
+import { deduplicateFlashcards, fisherYatesShuffle } from '../data/initialDecks';
 import { recordStudyActivity } from '../utils/storage';
 import {
   playCorrectSound,
@@ -46,7 +47,8 @@ export const SpeedRushMode: React.FC<SpeedRushModeProps> = ({
   });
 
   const startRush = () => {
-    const shuffled = [...cards].sort(() => Math.random() - 0.5);
+    const uniqueCards = deduplicateFlashcards(cards);
+    const shuffled = fisherYatesShuffle(uniqueCards);
     setDeck(shuffled);
     setIndex(0);
     setCorrect(0);
@@ -59,10 +61,10 @@ export const SpeedRushMode: React.FC<SpeedRushModeProps> = ({
 
   const currentCard = deck[index % (deck.length || 1)];
 
-  // Randomized 4 choices
+  // Randomized 4 choices using unbiased Fisher-Yates shuffle
   const randomizedOptions = useMemo(() => {
     if (!currentCard) return [];
-    return [...currentCard.options].sort(() => Math.random() - 0.5);
+    return fisherYatesShuffle(currentCard.options);
   }, [currentCard]);
 
   const handlePickAnswer = (picked: string) => {

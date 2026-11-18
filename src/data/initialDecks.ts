@@ -1,17 +1,18 @@
 import { CategoryId, CategoryMeta, Flashcard } from '../types';
 
 export const CATEGORY_QUESTION_COUNTS: Record<CategoryId | 'all', number> = {
-  all: 7756,
-  general: 1227,
-  accounting: 805,
-  grammar: 1054,
-  statistics: 518,
-  math: 570,
-  economics: 840,
-  science: 510,
-  cs: 1136,
-  history: 796,
-  current_affairs: 401,
+  all: 4404,
+  jkpsi: 1632,
+  general: 688,
+  accounting: 563,
+  grammar: 679,
+  statistics: 150,
+  math: 239,
+  economics: 467,
+  science: 132,
+  cs: 772,
+  history: 300,
+  current_affairs: 400,
 };
 
 export const CATEGORIES: CategoryMeta[] = [
@@ -145,6 +146,19 @@ export const CATEGORIES: CategoryMeta[] = [
     iconName: 'Newspaper',
     badge: '400+ Qs',
   },
+  {
+    id: 'jkpsi',
+    name: 'JKPSI Sub-Inspector (J&K Police)',
+    marks: 200,
+    syllabusRef: 'Notification 02 of 2024 • Parts A–F (100 Qs / 200M)',
+    description:
+      'Official JKSSB Sub-Inspector (Home Department) syllabus: Part A General Intelligence & Reasoning (20 Qs, 40M), Part B General Awareness & J&K Special (20 Qs, 40M), Part C Quantitative Aptitude (15 Qs, 30M), Part D English Comprehension (15 Qs, 30M), Part E Mathematical Abilities, Geometry, Mensuration, Trigonometry & Statistics (15 Qs, 30M), and Part F Computer Proficiency (15 Qs, 30M).',
+    color: 'from-indigo-600 to-emerald-700',
+    borderColor: 'border-indigo-500',
+    bgLight: 'bg-indigo-500/15 text-indigo-300',
+    iconName: 'Shield',
+    badge: '100 Qs • 200M',
+  },
 ];
 
 export function isValidFlashcard(c: Flashcard | null | undefined): boolean {
@@ -154,6 +168,42 @@ export function isValidFlashcard(c: Flashcard | null | undefined): boolean {
   if (!Array.isArray(c.options) || c.options.length < 2) return false;
   if (c.options.some((opt) => !opt || !opt.trim())) return false;
   return true;
+}
+
+export function normalizeQuestionKey(question: string): string {
+  return question
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .replace(/[^a-z0-9 ]/g, '');
+}
+
+export function deduplicateFlashcards(cards: Flashcard[]): Flashcard[] {
+  const seen = new Set<string>();
+  const unique: Flashcard[] = [];
+  for (const card of cards) {
+    if (!isValidFlashcard(card)) continue;
+    const key = normalizeQuestionKey(card.question);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    unique.push(card);
+  }
+  return unique;
+}
+
+/**
+ * Unbiased Fisher-Yates (Knuth) shuffle algorithm.
+ * Returns a new randomized array without mutating the source array.
+ */
+export function fisherYatesShuffle<T>(items: readonly T[]): T[] {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const temp = copy[i];
+    copy[i] = copy[j];
+    copy[j] = temp;
+  }
+  return copy;
 }
 
 /**
@@ -291,6 +341,71 @@ export const STARTER_FLASHCARDS: Flashcard[] = [
     explanation: 'The Chenab Rail Bridge in Reasi stands 359 meters above the Chenab riverbed on the USBRL line.',
     difficulty: 'beginner',
   },
+  {
+    id: 'starter-jkpsi-1',
+    categoryId: 'jkpsi',
+    question: 'Find the missing number in the series: 7, 15, 31, 63, 127, ?',
+    answer: '255',
+    options: ['253', '254', '255', '256'],
+    explanation: 'The pattern follows ×2 + 1 at each step: 7×2+1=15, 15×2+1=31, 31×2+1=63, 63×2+1=127, 127×2+1=255.',
+    tip: '[Part A: Reasoning] Number Series (×2 + 1)',
+    difficulty: 'beginner',
+  },
+  {
+    id: 'starter-jkpsi-2',
+    categoryId: 'jkpsi',
+    question: 'Under the Jammu & Kashmir Reorganisation (Amendment) Act, how many members can be nominated by the Lieutenant Governor to the J&K Legislative Assembly?',
+    answer: '5',
+    options: ['2', '3', '4', '5'],
+    explanation: 'The Lieutenant Governor can nominate 5 members: 2 women, 2 from the Kashmiri migrant community (including 1 woman), and 1 representing displaced persons from PoJK.',
+    tip: '[Part B: General Awareness] J&K Polity & Reorganisation Act',
+    difficulty: 'intermediate',
+  },
+  {
+    id: 'starter-jkpsi-3',
+    categoryId: 'jkpsi',
+    question: 'If a sum doubles itself in 5 years at simple interest, what is the annual rate of interest?',
+    answer: '20%',
+    options: ['20%', '25%', '15%', '10%'],
+    explanation: 'When a sum doubles under Simple Interest, SI = Principal P. Using SI = (P × R × T)/100 => R = 100 / 5 = 20%.',
+    tip: '[Part C: Quant Aptitude] Simple Interest Formula',
+    difficulty: 'beginner',
+  },
+  {
+    id: 'starter-jkpsi-4',
+    categoryId: 'jkpsi',
+    question: 'Identify the sentence that correctly converts the direct speech into indirect speech: He said, "I am going to the market now."',
+    answer: 'He said that he was going to the market then.',
+    options: [
+      'He said that he was going to the market then.',
+      'He said that he is going to the market now.',
+      'He says that he is going to the market now.',
+      'He said that I was going to the market then.',
+    ],
+    explanation: 'With past reporting verb "said", "I" changes to "he", "am going" shifts to past continuous "was going", and "now" shifts to "then".',
+    tip: '[Part D: English Comprehension] Direct & Indirect Narration',
+    difficulty: 'beginner',
+  },
+  {
+    id: 'starter-jkpsi-5',
+    categoryId: 'jkpsi',
+    question: 'In a circle of radius 10 cm, what is the length of a chord that is at a perpendicular distance of 6 cm from the centre?',
+    answer: '16 cm',
+    options: ['8 cm', '12 cm', '16 cm', '18 cm'],
+    explanation: 'The perpendicular from the centre bisects the chord. Half-chord = √(10² − 6²) = √64 = 8 cm. Full chord length = 16 cm.',
+    tip: '[Part E: Mathematical Abilities] Circle & Chords Geometry',
+    difficulty: 'intermediate',
+  },
+  {
+    id: 'starter-jkpsi-6',
+    categoryId: 'jkpsi',
+    question: 'Which email protocol is used specifically for sending emails from a client to a mail server or between mail servers?',
+    answer: 'SMTP',
+    options: ['POP3', 'IMAP', 'SMTP', 'SNMP'],
+    explanation: 'Simple Mail Transfer Protocol (SMTP) handles outgoing mail transmission, while POP3 and IMAP retrieve incoming messages.',
+    tip: '[Part F: Computer Proficiency] Internet & E-mail Protocols',
+    difficulty: 'beginner',
+  },
 ];
 
 // In-memory cache of dynamically loaded category question arrays
@@ -314,88 +429,104 @@ export async function loadCategoryQuestions(categoryId: CategoryId): Promise<Fla
     let raw: Flashcard[] = [];
     switch (categoryId) {
       case 'general': {
-        const [mod, mockMod] = await Promise.all([
+        const [mod, mockMod, seriesAMod] = await Promise.all([
           import('./questions/general'),
           import('./questions/jkssbFaaFullMockPdfQuestions'),
+          import('./questions/jkssbFaaSeriesA120ExamPaperQuestions'),
         ]);
         raw = [
+          ...seriesAMod.JKSSB_FAA_SERIES_A_120_EXAM_QUESTIONS.filter((q) => q.categoryId === 'general'),
           ...mod.GENERAL_QUESTIONS,
           ...mockMod.JKSSB_FAA_PDF_MOCK_QUESTIONS.filter((q) => q.categoryId === 'general'),
         ];
         break;
       }
       case 'accounting': {
-        const [mod, mockMod] = await Promise.all([
+        const [mod, mockMod, seriesAMod] = await Promise.all([
           import('./questions/accounting'),
           import('./questions/jkssbFaaFullMockPdfQuestions'),
+          import('./questions/jkssbFaaSeriesA120ExamPaperQuestions'),
         ]);
         raw = [
+          ...seriesAMod.JKSSB_FAA_SERIES_A_120_EXAM_QUESTIONS.filter((q) => q.categoryId === 'accounting'),
           ...mod.ACCOUNTING_QUESTIONS,
           ...mockMod.JKSSB_FAA_PDF_MOCK_QUESTIONS.filter((q) => q.categoryId === 'accounting'),
         ];
         break;
       }
       case 'grammar': {
-        const [mod, mockMod] = await Promise.all([
+        const [mod, mockMod, seriesAMod] = await Promise.all([
           import('./questions/grammar'),
           import('./questions/jkssbFaaFullMockPdfQuestions'),
+          import('./questions/jkssbFaaSeriesA120ExamPaperQuestions'),
         ]);
         raw = [
+          ...seriesAMod.JKSSB_FAA_SERIES_A_120_EXAM_QUESTIONS.filter((q) => q.categoryId === 'grammar'),
           ...mod.GRAMMAR_QUESTIONS,
           ...mockMod.JKSSB_FAA_PDF_MOCK_QUESTIONS.filter((q) => q.categoryId === 'grammar'),
         ];
         break;
       }
       case 'statistics': {
-        const [mod, mockMod] = await Promise.all([
+        const [mod, mockMod, seriesAMod] = await Promise.all([
           import('./questions/statistics'),
           import('./questions/jkssbFaaFullMockPdfQuestions'),
+          import('./questions/jkssbFaaSeriesA120ExamPaperQuestions'),
         ]);
         raw = [
+          ...seriesAMod.JKSSB_FAA_SERIES_A_120_EXAM_QUESTIONS.filter((q) => q.categoryId === 'statistics'),
           ...mod.STATISTICS_QUESTIONS,
           ...mockMod.JKSSB_FAA_PDF_MOCK_QUESTIONS.filter((q) => q.categoryId === 'statistics'),
         ];
         break;
       }
       case 'math': {
-        const [mod, mockMod] = await Promise.all([
+        const [mod, mockMod, seriesAMod] = await Promise.all([
           import('./questions/math'),
           import('./questions/jkssbFaaFullMockPdfQuestions'),
+          import('./questions/jkssbFaaSeriesA120ExamPaperQuestions'),
         ]);
         raw = [
+          ...seriesAMod.JKSSB_FAA_SERIES_A_120_EXAM_QUESTIONS.filter((q) => q.categoryId === 'math'),
           ...mod.MATHEMATICS_QUESTIONS,
           ...mockMod.JKSSB_FAA_PDF_MOCK_QUESTIONS.filter((q) => q.categoryId === 'math'),
         ];
         break;
       }
       case 'economics': {
-        const [mod, mockMod] = await Promise.all([
+        const [mod, mockMod, seriesAMod] = await Promise.all([
           import('./questions/economics'),
           import('./questions/jkssbFaaFullMockPdfQuestions'),
+          import('./questions/jkssbFaaSeriesA120ExamPaperQuestions'),
         ]);
         raw = [
+          ...seriesAMod.JKSSB_FAA_SERIES_A_120_EXAM_QUESTIONS.filter((q) => q.categoryId === 'economics'),
           ...mod.ECONOMICS_QUESTIONS,
           ...mockMod.JKSSB_FAA_PDF_MOCK_QUESTIONS.filter((q) => q.categoryId === 'economics'),
         ];
         break;
       }
       case 'science': {
-        const [mod, mockMod] = await Promise.all([
+        const [mod, mockMod, seriesAMod] = await Promise.all([
           import('./questions/science'),
           import('./questions/jkssbFaaFullMockPdfQuestions'),
+          import('./questions/jkssbFaaSeriesA120ExamPaperQuestions'),
         ]);
         raw = [
+          ...seriesAMod.JKSSB_FAA_SERIES_A_120_EXAM_QUESTIONS.filter((q) => q.categoryId === 'science'),
           ...mod.SCIENCE_QUESTIONS,
           ...mockMod.JKSSB_FAA_PDF_MOCK_QUESTIONS.filter((q) => q.categoryId === 'science'),
         ];
         break;
       }
       case 'cs': {
-        const [mod, mockMod] = await Promise.all([
+        const [mod, mockMod, seriesAMod] = await Promise.all([
           import('./questions/cs'),
           import('./questions/jkssbFaaFullMockPdfQuestions'),
+          import('./questions/jkssbFaaSeriesA120ExamPaperQuestions'),
         ]);
         raw = [
+          ...seriesAMod.JKSSB_FAA_SERIES_A_120_EXAM_QUESTIONS.filter((q) => q.categoryId === 'cs'),
           ...mod.CS_QUESTIONS,
           ...mockMod.JKSSB_FAA_PDF_MOCK_QUESTIONS.filter((q) => q.categoryId === 'cs'),
         ];
@@ -411,9 +542,14 @@ export async function loadCategoryQuestions(categoryId: CategoryId): Promise<Fla
         raw = mod.CURRENT_AFFAIRS_QUESTIONS;
         break;
       }
+      case 'jkpsi': {
+        const mod = await import('./questions/jkpsi');
+        raw = mod.buildJkpsiQuestionBank();
+        break;
+      }
     }
 
-    const valid = raw.filter(isValidFlashcard);
+    const valid = fisherYatesShuffle(deduplicateFlashcards(raw));
     categoryCache.set(categoryId, valid);
     inFlightPromises.delete(categoryId);
     return valid;
@@ -445,13 +581,13 @@ export async function loadAllCategoryQuestions(): Promise<Flashcard[]> {
 }
 
 /**
- * Returns currently cached flashcards synchronously.
+ * Returns currently cached flashcards synchronously, randomized with Fisher-Yates shuffle.
  * For any category not yet dynamically fetched, includes its starter flashcards
- * so synchronous callers always have valid questions immediately.
+ * so synchronous callers always have valid randomized questions immediately.
  */
 export function getCachedFlashcards(): Flashcard[] {
   if (categoryCache.size === 0) {
-    return STARTER_FLASHCARDS;
+    return fisherYatesShuffle(STARTER_FLASHCARDS);
   }
 
   const result: Flashcard[] = [];
@@ -463,7 +599,7 @@ export function getCachedFlashcards(): Flashcard[] {
       result.push(...STARTER_FLASHCARDS.filter((s) => s.categoryId === cat.id));
     }
   }
-  return result;
+  return fisherYatesShuffle(result);
 }
 
 export function isCategoryLoaded(categoryId: CategoryId | 'all'): boolean {

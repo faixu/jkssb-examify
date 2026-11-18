@@ -10,10 +10,20 @@ import {
   Check,
   X,
   Cloud,
+  Copy,
+  Download,
+  Tag,
 } from 'lucide-react';
 import { CategoryId, Difficulty, Flashcard } from '../types';
-import { CATEGORIES } from '../data/initialDecks';
+import { CATEGORIES, deduplicateFlashcards } from '../data/initialDecks';
 import { saveCustomCards, loadCustomCards, toggleBookmark, loadBookmarks } from '../utils/storage';
+import { PushToTelegramButton } from './PushToTelegramButton';
+import { BulkTelegramBroadcaster } from './BulkTelegramBroadcaster';
+import {
+  getFaaTaxonomyTag,
+  classifyMcqListWithFaaTaxonomy,
+} from '../utils/faaTaxonomyEngine';
+import { FaaSyllabusSelector } from './FaaSyllabusSelector';
 
 interface DeckManagerProps {
   cards: Flashcard[];
@@ -28,9 +38,11 @@ export const DeckManager: React.FC<DeckManagerProps> = ({
 }) => {
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<CategoryId | 'all'>('all');
+  const [selectedSubTopic, setSelectedSubTopic] = useState<string>('All Topics');
   const [difficultyFilter, setDifficultyFilter] = useState<Difficulty | 'all'>('all');
   const [bookmarks, setBookmarks] = useState<string[]>(loadBookmarks());
   const [showCreateModal, setShowCreateModal] = useState(false);
+  const [copiedTaxonomyJson, setCopiedTaxonomyJson] = useState(false);
 
   // New Card Form State
   const [newQuestion, setNewQuestion] = useState('');
@@ -44,30 +56,63 @@ export const DeckManager: React.FC<DeckManagerProps> = ({
   const [newDifficulty, setNewDifficulty] = useState<Difficulty>('intermediate');
 
   const [visibleLimit, setVisibleLimit] = useState(30);
+  const uniqueAllCardsCount = useMemo(() => deduplicateFlashcards(cards).length, [cards]);
 
   const filteredCards = useMemo(() => {
-    return cards.filter((c) => {
+    const matched = cards.filter((c) => {
       if (selectedCategory !== 'all' && c.categoryId !== selectedCategory) return false;
       if (difficultyFilter !== 'all' && c.difficulty !== difficultyFilter) return false;
+      if (selectedSubTopic !== 'All Topics') {
+        const tag = getFaaTaxonomyTag(c);
+        if (tag.sub_topic !== selectedSubTopic) return false;
+      }
       if (search.trim()) {
         const q = search.toLowerCase();
+        const tag = getFaaTaxonomyTag(c);
         const matchQ = c.question.toLowerCase().includes(q);
         const matchA = c.answer.toLowerCase().includes(q);
         const matchE = c.explanation.toLowerCase().includes(q);
-        if (!matchQ && !matchA && !matchE) return false;
+        const matchSub = tag.sub_topic.toLowerCase().includes(q) || tag.slug.includes(q);
+        if (!matchQ && !matchA && !matchE && !matchSub) return false;
       }
       return true;
     });
-  }, [cards, selectedCategory, difficultyFilter, search]);
+    return deduplicateFlashcards(matched);
+  }, [cards, selectedCategory, selectedSubTopic, difficultyFilter, search]);
 
   // Reset pagination when filter or search changes
   React.useEffect(() => {
     setVisibleLimit(30);
-  }, [search, selectedCategory, difficultyFilter]);
+  }, [search, selectedCategory, selectedSubTopic, difficultyFilter]);
 
   const visibleCards = useMemo(() => {
     return filteredCards.slice(0, visibleLimit);
   }, [filteredCards, visibleLimit]);
+
+  const handleCopyTaxonomyJson = () => {
+    const exportSlice = filteredCards.slice(0, 100);
+    const taggedArray = classifyMcqListWithFaaTaxonomy(exportSlice);
+    const jsonString = JSON.stringify(taggedArray, null, 2);
+    if (typeof navigator !== 'undefined' && navigator.clipboard) {
+      navigator.clipboard.writeText(jsonString).catch(() => {});
+      setCopiedTaxonomyJson(true);
+      setTimeout(() => setCopiedTaxonomyJson(false), 3000);
+    }
+  };
+
+  const handleDownloadTaxonomyJson = () => {
+    const taggedArray = classifyMcqListWithFaaTaxonomy(filteredCards);
+    const jsonString = JSON.stringify(taggedArray, null, 2);
+    const blob = new Blob([jsonString], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `jkssb-faa-taxonomy-mcqs-${selectedCategory}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
 
   const handleCreateCard = (e: React.FormEvent) => {
     e.preventDefault();
@@ -131,11 +176,40 @@ export const DeckManager: React.FC<DeckManagerProps> = ({
             <span>Deck Explorer &amp; Card Creator</span>
           </h1>
           <p className="text-xs text-slate-400 mt-1">
-            Browse {cards.length} preloaded and custom flashcards across all syllabus sections.
+            Browse {uniqueAllCardsCount} unique flashcards across all syllabus sections (0 repeated questions).
           </p>
         </div>
 
         <div className="flex items-center gap-2 flex-wrap w-full sm:w-auto">
+          <button
+            type="button"
+            onClick={handleCopyTaxonomyJson}
+            className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold text-xs shadow-sm transition cursor-pointer"
+            title="Copy tagged JKSSB FAA Taxonomy JSON array (subject, sub_topic, slug)"
+          >
+            {copiedTaxonomyJson ? (
+              <>
+                <Check className="w-4 h-4 text-emerald-400" />
+                <span className="text-emerald-300">Copied Tagged JSON!</span>
+              </>
+            ) : (
+              <>
+                <Copy className="w-4 h-4" />
+                <span>Copy Taxonomy JSON</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={handleDownloadTaxonomyJson}
+            className="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-sky-500/10 hover:bg-sky-500/20 text-sky-300 border border-sky-500/30 font-bold text-xs shadow-sm transition cursor-pointer"
+            title="Download all filtered MCQs tagged with subject, sub_topic, and slug as JSON"
+          >
+            <Download className="w-4 h-4" />
+            <span>Export JSON ({filteredCards.length})</span>
+          </button>
+
           {onNavigateToDrive && (
             <button
               onClick={onNavigateToDrive}
@@ -156,6 +230,15 @@ export const DeckManager: React.FC<DeckManagerProps> = ({
         </div>
       </div>
 
+      {/* 2-Tier Linked Dropdown (Subject -> Sub-Topic) */}
+      <FaaSyllabusSelector
+        selectedCategory={selectedCategory}
+        onSelectCategory={setSelectedCategory}
+        selectedSubTopic={selectedSubTopic}
+        onSelectSubTopic={setSelectedSubTopic}
+        cards={cards}
+      />
+
       {/* Filters & Search */}
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
         {/* Search Input */}
@@ -163,64 +246,85 @@ export const DeckManager: React.FC<DeckManagerProps> = ({
           <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
           <input
             type="text"
-            placeholder="Search questions, answers, or keywords..."
+            placeholder="Search questions, answers, or official syllabus sub-topic slugs..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full pl-10 pr-4 py-2 bg-slate-800/80 rounded-xl text-xs text-white placeholder-slate-500 border border-slate-700/80 focus:outline-none focus:border-indigo-500"
           />
         </div>
 
-        {/* Categories Bar */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-          <button
-            onClick={() => setSelectedCategory('all')}
-            className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition ${
-              selectedCategory === 'all'
-                ? 'bg-indigo-600 text-white'
-                : 'bg-slate-800/80 text-slate-400 hover:text-white'
-            }`}
-          >
-            All Categories ({cards.length})
-          </button>
-          {CATEGORIES.map((cat) => {
-            const count = cards.filter((c) => c.categoryId === cat.id).length;
-            const isSelected = selectedCategory === cat.id;
-            return (
-              <button
-                key={cat.id}
-                onClick={() => setSelectedCategory(cat.id)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition ${
-                  isSelected
-                    ? 'bg-indigo-600 text-white'
-                    : 'bg-slate-800/80 text-slate-400 hover:text-white'
-                }`}
-              >
-                {cat.name} ({count})
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Level filter */}
-        <div className="flex items-center gap-2 text-xs">
-          <span className="text-slate-400 flex items-center gap-1">
-            <Filter className="w-3.5 h-3.5" /> Level:
-          </span>
-          {(['all', 'beginner', 'intermediate', 'advanced'] as const).map((diff) => (
+        {/* Categories Bar & Difficulty Level Filter */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
             <button
-              key={diff}
-              onClick={() => setDifficultyFilter(diff)}
-              className={`px-2.5 py-1 rounded-lg capitalize transition cursor-pointer ${
-                difficultyFilter === diff
-                  ? 'bg-slate-700 text-white font-bold'
-                  : 'text-slate-400 hover:text-white'
+              onClick={() => {
+                setSelectedCategory('all');
+                setSelectedSubTopic('All Topics');
+              }}
+              className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition ${
+                selectedCategory === 'all'
+                  ? 'bg-indigo-600 text-white'
+                  : 'bg-slate-800/80 text-slate-400 hover:text-white'
               }`}
             >
-              {diff}
+              All Categories ({uniqueAllCardsCount})
             </button>
-          ))}
+            {CATEGORIES.map((cat) => {
+              const count = cards.filter((c) => c.categoryId === cat.id).length;
+              const isSelected = selectedCategory === cat.id;
+              return (
+                <button
+                  key={cat.id}
+                  onClick={() => {
+                    setSelectedCategory(cat.id);
+                    setSelectedSubTopic('All Topics');
+                  }}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap cursor-pointer transition ${
+                    isSelected
+                      ? 'bg-indigo-600 text-white'
+                      : 'bg-slate-800/80 text-slate-400 hover:text-white'
+                  }`}
+                >
+                  {cat.name} ({count})
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center gap-2 text-xs shrink-0">
+            <span className="text-slate-400 flex items-center gap-1">
+              <Filter className="w-3.5 h-3.5" /> Level:
+            </span>
+            {(['all', 'beginner', 'intermediate', 'advanced'] as const).map((diff) => (
+              <button
+                key={diff}
+                onClick={() => setDifficultyFilter(diff)}
+                className={`px-2.5 py-1 rounded-lg capitalize transition cursor-pointer ${
+                  difficultyFilter === diff
+                    ? 'bg-slate-700 text-white font-bold'
+                    : 'text-slate-400 hover:text-white'
+                }`}
+              >
+                {diff}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
+
+      {/* Bulk Push 20+ Filtered Questions at Once to @flshmnd */}
+      {filteredCards.length > 0 && (
+        <BulkTelegramBroadcaster
+          defaultCount={20}
+          batchTitle="FlashMind JKSSB Curated MCQ Set"
+          mcqs={filteredCards.slice(0, 50).map((c) => ({
+            question: c.question,
+            options: c.options,
+            correctIndex: Math.max(0, c.options.indexOf(c.answer)),
+            explanation: c.explanation,
+          }))}
+        />
+      )}
 
       {/* Cards List */}
       <div className="space-y-3">
@@ -232,6 +336,7 @@ export const DeckManager: React.FC<DeckManagerProps> = ({
           visibleCards.map((card) => {
             const isBookmarked = bookmarks.includes(card.id);
             const category = CATEGORIES.find((c) => c.id === card.categoryId);
+            const taxonomyTag = getFaaTaxonomyTag(card);
 
             return (
               <div
@@ -241,7 +346,13 @@ export const DeckManager: React.FC<DeckManagerProps> = ({
                 <div className="space-y-1.5 flex-1 pr-2">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className={`px-2 py-0.5 rounded-md text-[11px] font-bold ${category?.bgLight || 'bg-slate-800 text-slate-300'}`}>
-                      {category?.name || card.categoryId}
+                      {taxonomyTag.subject}
+                    </span>
+                    <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">
+                      {taxonomyTag.sub_topic}
+                    </span>
+                    <span className="text-[10px] font-mono text-slate-400 bg-slate-950 px-2 py-0.5 rounded border border-slate-800">
+                      #{taxonomyTag.slug}
                     </span>
                     <span className="text-[10px] uppercase font-semibold text-slate-400 bg-slate-800 px-2 py-0.5 rounded">
                       {card.difficulty}
@@ -266,7 +377,17 @@ export const DeckManager: React.FC<DeckManagerProps> = ({
                   </p>
                 </div>
 
-                <div className="flex items-center gap-2 self-end sm:self-center shrink-0">
+                <div className="flex items-center gap-2 self-end sm:self-center shrink-0 flex-wrap">
+                  <PushToTelegramButton
+                    compact
+                    mcq={{
+                      question: card.question,
+                      options: card.options,
+                      correctIndex: Math.max(0, card.options.indexOf(card.answer)),
+                      explanation: card.explanation,
+                    }}
+                  />
+
                   <button
                     onClick={() => handleToggleBookmark(card.id)}
                     className={`p-2 rounded-xl transition cursor-pointer ${

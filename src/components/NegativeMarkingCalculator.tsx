@@ -44,12 +44,12 @@ const EXAM_PRESETS: ExamPreset[] = [
   },
   {
     id: 'jkpsi',
-    name: 'JKPSI (Police Sub-Inspector)',
-    badge: '150 Marks (-0.3125)',
-    totalQuestions: 120,
-    marksPerCorrect: 1.25,
-    negativePerWrong: 0.3125,
-    description: '120 Questions for 150 Marks (+1.25 for correct, 25% negative penalty = -0.3125).',
+    name: 'JKPSI (Sub-Inspector - Home Dept)',
+    badge: '200 Marks (-0.50)',
+    totalQuestions: 100,
+    marksPerCorrect: 2,
+    negativePerWrong: 0.5,
+    description: 'Official Notification 02 of 2024 pattern: 100 Questions for 200 Marks (+2.00 for correct, -0.50 for each wrong answer).',
   },
   {
     id: 'jr-assistant',
@@ -332,9 +332,9 @@ export const NegativeMarkingCalculator: React.FC<NegativeMarkingCalculatorProps>
                     : 'bg-white border-slate-300 text-emerald-700'
                 }`}
               >
-                <option value={1}>+1.00 Mark</option>
-                <option value={1.25}>+1.25 Marks (JKPSI)</option>
-                <option value={2}>+2.00 Marks (JKPSC)</option>
+                <option value={1}>+1.00 Mark (FAA / Patwari)</option>
+                <option value={2}>+2.00 Marks (JKPSI 200M / JKPSC)</option>
+                <option value={1.25}>+1.25 Marks</option>
               </select>
             </div>
 
@@ -355,10 +355,10 @@ export const NegativeMarkingCalculator: React.FC<NegativeMarkingCalculatorProps>
                     : 'bg-white border-slate-300 text-rose-700'
                 }`}
               >
-                <option value={0.25}>-0.25 (1/4 Official JKSSB)</option>
-                <option value={0.3125}>-0.3125 (1/4 of 1.25 JKPSI)</option>
+                <option value={0.25}>-0.25 (1/4 Official JKSSB 1M)</option>
+                <option value={0.5}>-0.50 (1/4 Official JKPSI 2M)</option>
+                <option value={0.3125}>-0.3125 (1/4 of 1.25M)</option>
                 <option value={0.33}>-0.33 (1/3 Penalty)</option>
-                <option value={0.5}>-0.50 (1/2 Penalty)</option>
                 <option value={0}>0.00 (No Negative Marking)</option>
               </select>
             </div>

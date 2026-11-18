@@ -1,30 +1,34 @@
-# FlashMind JKSSB MCQ Practice Quiz & Mock Tests
+# FlashMind JKSSB Prep, JK Current Affairs 2026 & Mock Test Portal
 
-> Free interactive JKSSB exam preparation platform featuring 6,296+ topic-wise multiple-choice questions (MCQs), full-length 120-question CBT mock exams with negative marking, and spaced-repetition flashcards for Jammu and Kashmir Services Selection Board (JKSSB) aspirants.
+> Free interactive JK Current Affairs 2026, JKSSB Current Affairs MCQ bank, and JKSSB exam preparation platform featuring 6,800+ topic-wise multiple-choice questions (MCQs), full-length 120-question CBT mock exams with negative marking, and spaced-repetition flashcards for Jammu and Kashmir Services Selection Board (JKSSB) and JKPSC aspirants.
 
-FlashMind provides syllabus-aligned JKSSB account assistant practice questions, JKSSB FAA mock test online free modules, and instant detailed explanations for JKSSB General Line, Finance Account Assistant (FAA), Panchayat Secretary (VLW), Sub-Inspector, Junior Assistant, and Patwari examinations.
+FlashMind provides daily and monthly JK Current Affairs 2026, JKSSB Current Affairs MCQs, JKSSB FAA mock test online free modules, JKPSI Sub-Inspector (Home Department) 200-mark practice tests, and instant detailed explanations for JKSSB General Line, Finance Account Assistant (FAA), Panchayat Secretary (VLW), Sub-Inspector (JKPSI), Junior Assistant, and Patwari examinations.
 
-## High-Intent JKSSB Landing Pages & Subject Quizzes
+## High-Priority Current Affairs & JKSSB Landing Pages
 
+- [JK Current Affairs 2026 & JKSSB Current Affairs MCQ Bank (J&K, India & World)](https://jkssb-mcq-quiz.ai.studio/current-affairs): 2-tier filtered daily and monthly Current Affairs MCQs covering Jammu & Kashmir UT schemes, GI tags, Chenab & Anji Khad bridges, Z-Morh & Zojila tunnels, hydropower projects, National policies, ISRO missions, and global summits.
+- [JKSSB Current Affairs & JK Current Affairs 2026 Quiz](https://jkssb-mcq-quiz.ai.studio/jkssb-current-affairs-quiz): Interactive J&K UT & National Current Affairs practice quiz with instant answer explanations and Leitner spaced repetition tracking.
 - [JKSSB FAA Mock Test Online Free (120 Questions CBT)](https://jkssb-mcq-quiz.ai.studio/jkssb-faa-mock-test): Timed 120-minute CBT mock exams with 0.25 negative marking, section-wise score analytics, and detailed solutions.
-- [JKSSB General Knowledge Quiz (J&K Special GK)](https://jkssb-mcq-quiz.ai.studio/jkssb-general-knowledge-quiz): 1,284 practice MCQs covering Jammu & Kashmir history, physiography, rivers, lakes, climate, art, culture, and the J&K Reorganization Act 2019.
-- [JKSSB Accountancy Mock Test & Account Assistant Practice Questions](https://jkssb-mcq-quiz.ai.studio/jkssb-accountancy-mock-test): 815 practice MCQs covering double-entry bookkeeping, journal entries, ledger, trial balance, BRS, partnership accounts, GST, and auditing.
-- [JKSSB Computer Applications MCQ Quiz](https://jkssb-mcq-quiz.ai.studio/jkssb-computer-applications-mcq): 1,210 practice MCQs covering computer hardware, operating systems, MS Word, MS Excel, MS PowerPoint, DBMS, networking, and cybersecurity.
-- [JKSSB General Science & Environment Quiz](https://jkssb-mcq-quiz.ai.studio/jkssb-general-science-quiz): 1,004 practice MCQs covering physics, chemistry, biology, human nutrition, ecosystems, biodiversity, and environmental ecology.
-- [JKSSB General Economics & Fiscal Policy Quiz](https://jkssb-mcq-quiz.ai.studio/jkssb-economics-quiz): 467 practice MCQs covering national income, RBI monetary policy, fiscal policy, inflation, five-year plans, and economic reforms.
-- [JKSSB General English & Comprehension Quiz](https://jkssb-mcq-quiz.ai.studio/jkssb-general-english-quiz): 433 practice MCQs covering tenses, articles, prepositions, active/passive voice, direct/indirect speech, synonyms, antonyms, and idioms.
-- [JKSSB Statistics & Probability Quiz](https://jkssb-mcq-quiz.ai.studio/jkssb-statistics-quiz): 372 practice MCQs covering primary and secondary data collection, central tendency, dispersion, correlation, index numbers, and vital statistics.
-- [JKSSB Quantitative Aptitude & Mathematics Quiz](https://jkssb-mcq-quiz.ai.studio/jkssb-mathematics-quiz): 305 practice MCQs covering percentage, ratio, profit and loss, simple and compound interest, linear equations, and mensuration.
-- [JKSSB Modern History & Freedom Struggle Quiz](https://jkssb-mcq-quiz.ai.studio/jkssb-modern-history-quiz): 216 practice MCQs covering Indian National Movement, social reforms, Revolt of 1857, and constitutional developments.
-- [JKSSB Current Affairs & General Knowledge Quiz](https://jkssb-mcq-quiz.ai.studio/jkssb-current-affairs-quiz): 190 practice MCQs covering J&K UT developments, national schemes, international organizations, sports, and awards.
+- [JKPSI Sub-Inspector Mock Test & Syllabus MCQs (200 Marks)](https://jkssb-mcq-quiz.ai.studio/jkpsi-sub-inspector-mock-test): 1,450+ curated MCQs mapped to Notification 02 of 2024 across Reasoning, General Awareness, Quantitative Aptitude, English, Mathematical Abilities, and Computers.
+- [JKSSB General Knowledge Quiz (J&K Special GK)](https://jkssb-mcq-quiz.ai.studio/jkssb-general-knowledge-quiz): 1,284+ practice MCQs covering Jammu & Kashmir history, physiography, rivers, lakes, climate, art, culture, and the J&K Reorganization Act 2019.
+- [JKSSB Accountancy Mock Test & Account Assistant Practice Questions](https://jkssb-mcq-quiz.ai.studio/jkssb-accountancy-mock-test): 815+ practice MCQs covering double-entry bookkeeping, journal entries, ledger, trial balance, BRS, partnership accounts, GST, and auditing.
+- [JKSSB Computer Applications MCQ Quiz](https://jkssb-mcq-quiz.ai.studio/jkssb-computer-applications-mcq): 1,210+ practice MCQs covering computer hardware, operating systems, MS Word, MS Excel, MS PowerPoint, DBMS, networking, and cybersecurity.
+- [JKSSB General Science & Environment Quiz](https://jkssb-mcq-quiz.ai.studio/jkssb-general-science-quiz): 1,004+ practice MCQs covering physics, chemistry, biology, human nutrition, ecosystems, biodiversity, and environmental ecology.
+- [JKSSB General Economics & Fiscal Policy Quiz](https://jkssb-mcq-quiz.ai.studio/jkssb-economics-quiz): 467+ practice MCQs covering national income, RBI monetary policy, fiscal policy, inflation, five-year plans, and economic reforms.
+- [JKSSB General English & Comprehension Quiz](https://jkssb-mcq-quiz.ai.studio/jkssb-general-english-quiz): 433+ practice MCQs covering tenses, articles, prepositions, active/passive voice, direct/indirect speech, synonyms, antonyms, and idioms.
+- [JKSSB Statistics & Probability Quiz](https://jkssb-mcq-quiz.ai.studio/jkssb-statistics-quiz): 372+ practice MCQs covering primary and secondary data collection, central tendency, dispersion, correlation, index numbers, and vital statistics.
+- [JKSSB Quantitative Aptitude & Mathematics Quiz](https://jkssb-mcq-quiz.ai.studio/jkssb-mathematics-quiz): 305+ practice MCQs covering percentage, ratio, profit and loss, simple and compound interest, linear equations, and mensuration.
+- [JKSSB Modern History & Freedom Struggle Quiz](https://jkssb-mcq-quiz.ai.studio/jkssb-modern-history-quiz): 216+ practice MCQs covering Indian National Movement, social reforms, Revolt of 1857, and constitutional developments.
 
 ## Exam Modes & Study Tools
 
 - [JKSSB MCQ Practice Hub (All Subjects)](https://jkssb-mcq-quiz.ai.studio/): Main interactive quiz dashboard with instant answer explanations, progress tracking, and custom topic filtering.
-- [JKSSB Active Recall Flashcards](https://jkssb-mcq-quiz.ai.studio/flashcards): Interactive flip-card study decks for rapid revision of J&K GK, Computer shortcuts, Accountancy formulas, and Science facts.
+- [JKSSB Negative Marking & Cutoff Calculator (-0.25 / -0.50)](https://jkssb-mcq-quiz.ai.studio/jkssb-negative-marking-calculator): Instant net score and category cutoff calculator for JKSSB FAA, Patwari, Junior Assistant, and JKPSI exams.
+- [JKSSB Junior Assistant Typing Speed Test (35 WPM)](https://jkssb-mcq-quiz.ai.studio/jkssb-typing-test): In-browser 35 WPM (90% accuracy) typing qualifier simulator.
+- [JKSSB Active Recall Flashcards](https://jkssb-mcq-quiz.ai.studio/flashcards): Interactive flip-card study decks for rapid revision of J&K GK, Current Affairs, Computer shortcuts, Accountancy formulas, and Science facts.
 
 ## Discovery & Machine-Readable Resources
 
-- [XML Sitemap](https://jkssb-mcq-quiz.ai.studio/sitemap.xml): Complete list of indexable JKSSB subject quiz URLs and study modes.
+- [XML Sitemap](https://jkssb-mcq-quiz.ai.studio/sitemap.xml): Complete list of indexable JK Current Affairs, JKSSB subject quiz URLs, and study modes.
 - [Agentic Resource Discovery (ARD) Manifest](https://jkssb-mcq-quiz.ai.studio/.well-known/ard.json): Machine-readable ARD specification manifest for AI agents and registries.
 - [Robots Exclusion Policy](https://jkssb-mcq-quiz.ai.studio/robots.txt): Crawler directives allowing full indexing of all public educational content.

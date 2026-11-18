@@ -15,7 +15,12 @@ import {
   Layers,
 } from 'lucide-react';
 import { CategoryId, ConfidenceRating, Difficulty, Flashcard, UserStats } from '../types';
-import { CATEGORIES, CATEGORY_QUESTION_COUNTS } from '../data/initialDecks';
+import {
+  CATEGORIES,
+  CATEGORY_QUESTION_COUNTS,
+  deduplicateFlashcards,
+  fisherYatesShuffle,
+} from '../data/initialDecks';
 import { FlipCard } from './FlipCard';
 import {
   recordStudyActivity,
@@ -74,42 +79,54 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
 
   // Filter cards
   const filteredCards = useMemo(() => {
-    return cards.filter((c) => {
+    const matched = cards.filter((c) => {
       if (selectedCategory !== 'all' && c.categoryId !== selectedCategory) return false;
       if (difficultyFilter !== 'all' && c.difficulty !== difficultyFilter) return false;
       if (onlyBookmarks && !bookmarks.includes(c.id)) return false;
       return true;
     });
+    return deduplicateFlashcards(matched);
   }, [cards, selectedCategory, difficultyFilter, onlyBookmarks, bookmarks]);
 
-  // Deck of active cards
-  const [deck, setDeck] = useState<Flashcard[]>(filteredCards);
+  // Deck of active cards randomized with unbiased Fisher-Yates shuffle on mount
+  const [deck, setDeck] = useState<Flashcard[]>(() => fisherYatesShuffle(filteredCards));
   const filterKeyRef = useRef<string>(`${selectedCategory}:${difficultyFilter}:${onlyBookmarks}`);
+  const hasShuffledFullPoolRef = useRef<boolean>(cards.length > 30);
 
   useEffect(() => {
     const nextKey = `${selectedCategory}:${difficultyFilter}:${onlyBookmarks}`;
     if (filterKeyRef.current !== nextKey) {
       filterKeyRef.current = nextKey;
-      setDeck(filteredCards);
+      setDeck(fisherYatesShuffle(filteredCards));
       setCurrentIndex(0);
       setIsFlipped(false);
       setSessionCompleted(false);
       return;
     }
 
-    // Background question chunks loaded: preserve the currently displayed card and append new ones
+    if (!hasShuffledFullPoolRef.current && filteredCards.length > 25) {
+      hasShuffledFullPoolRef.current = true;
+      if (currentIndex === 0 && !isFlipped) {
+        setDeck(fisherYatesShuffle(filteredCards));
+        setCurrentIndex(0);
+        setIsFlipped(false);
+        return;
+      }
+    }
+
+    // Background question chunks loaded: preserve the currently displayed card and append newly shuffled ones
     setDeck((prev) => {
-      if (prev.length === 0) return filteredCards;
+      if (prev.length === 0) return fisherYatesShuffle(filteredCards);
       const existingIds = new Set(prev.map((c) => c.id));
-      const additional = filteredCards.filter((c) => !existingIds.has(c.id));
+      const additional = fisherYatesShuffle(filteredCards.filter((c) => !existingIds.has(c.id)));
       return additional.length > 0 ? [...prev, ...additional] : prev;
     });
-  }, [filteredCards, selectedCategory, difficultyFilter, onlyBookmarks]);
+  }, [filteredCards, selectedCategory, difficultyFilter, onlyBookmarks, currentIndex, isFlipped]);
 
   const currentCard = deck[currentIndex];
 
   const handleShuffle = () => {
-    const shuffled = [...deck].sort(() => Math.random() - 0.5);
+    const shuffled = fisherYatesShuffle(deck);
     setDeck(shuffled);
     setCurrentIndex(0);
     setIsFlipped(false);
@@ -391,11 +408,12 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
             >
               All ({cards.length})
             </button>
-            {['cs', 'general', 'grammar', 'accounting', 'math'].map((catId) => {
+            {(['jkpsi', 'general', 'cs', 'grammar', 'accounting', 'math'] as CategoryId[]).map((catId) => {
               const cat = CATEGORIES.find((c) => c.id === catId);
               if (!cat) return null;
               const isSelected = selectedCategory === cat.id;
-              const count = cards.filter((c) => c.categoryId === cat.id).length;
+              const count = getCategoryDisplayCount(cat.id);
+              const label = cat.id === 'jkpsi' ? 'JKPSI (SI)' : cat.name.split(' ')[0];
               return (
                 <button
                   key={cat.id}
@@ -407,7 +425,7 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
                       : 'bg-slate-900/80 text-slate-400 hover:text-white border border-slate-800'
                   }`}
                 >
-                  <span>{cat.name.split(' ')[0]}</span>
+                  <span>{label}</span>
                   <span className="text-[10px] opacity-70 font-mono">({count})</span>
                 </button>
               );

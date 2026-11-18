@@ -1,5 +1,11 @@
 import { CategoryId, Flashcard } from '../types';
-import { isValidFlashcard, loadAllCategoryQuestions, loadCategoryQuestions } from './initialDecks';
+import {
+  isValidFlashcard,
+  deduplicateFlashcards,
+  fisherYatesShuffle,
+  loadAllCategoryQuestions,
+  loadCategoryQuestions,
+} from './initialDecks';
 
 export interface FullMockMeta {
   testNumber: number;
@@ -27,9 +33,24 @@ export const FAA_FULL_BLUEPRINT: { categoryId: CategoryId; name: string; count: 
   { categoryId: 'cs', name: 'Knowledge of Computers', count: 10 },
 ];
 
-export const TOTAL_MOCKS_COUNT = 8;
+export const TOTAL_MOCKS_COUNT = 10;
 
 export const FULL_MOCKS_META: FullMockMeta[] = [
+  {
+    testNumber: 10,
+    title: 'JKSSB Accounts Assistant (Finance) — 120-Q Exam Paper (Series A)',
+    shortTitle: 'FAA Series A Paper',
+    subtitle: 'Booklet Series A • 120 Questions (Sections A–H) + Master OMR Key',
+    description:
+      'Complete 120-question JKSSB Accounts Assistant (Finance) Examination Paper (Series A) covering all 8 sections: Q1–30 GK (J&K UT), Q31–60 Accountancy, Q61–70 English, Q71–80 Statistics, Q81–90 Mathematics, Q91–100 Economics, Q101–110 General Science, and Q111–120 Computers.',
+    difficulty: 'Exam Simulation',
+    highlight: 'New Series A 120Q',
+    badgeColor: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+    pdfPath: '/assets/aistudio/JKSSB_Accounts_Assistant_Finance_120Q_Exam_Paper_de195f91.pdf',
+    timeMinutes: 120,
+    totalMarks: 120,
+    questionCount: 120,
+  },
   {
     testNumber: 1,
     title: 'JKSSB Accounts Assistant (Finance) — 120-MCQ Official Mock Exam',
@@ -143,23 +164,44 @@ export const FULL_MOCKS_META: FullMockMeta[] = [
     totalMarks: 120,
     questionCount: 120,
   },
+  {
+    testNumber: 9,
+    title: 'JKPSI Sub-Inspector (Home Dept) — 100-MCQ Official Syllabus Mock (200 Marks)',
+    shortTitle: 'JKPSI 200M Mock',
+    subtitle: 'Notification 02 of 2024 • Parts A–F (100 Qs • 200 Marks • -0.50)',
+    description:
+      'Complete 100-question (200 Marks) examination strictly following JKSSB Sub-Inspector (J&K Police) Notification 02 of 2024: Part A Reasoning (20Q/40M), Part B General Awareness (20Q/40M), Part C Quant Aptitude (15Q/30M), Part D English (15Q/30M), Part E Mathematical Abilities (15Q/30M), and Part F Computer Proficiency (15Q/30M).',
+    difficulty: 'Exam Simulation',
+    highlight: 'JKPSI Official 200M',
+    badgeColor: 'bg-indigo-500/20 text-indigo-300 border-indigo-500/40',
+    pdfPath: '/assets/aistudio/Syllabus_SI_Home_Department_26122024_0a0b733b.pdf',
+    timeMinutes: 120,
+    totalMarks: 200,
+    questionCount: 100,
+  },
 ];
 
 // Cached PDF mock question sets loaded via dynamic import()
+let cachedFaaSeriesAQuestions: Flashcard[] | null = null;
 let cachedFaaPdfQuestions: Flashcard[] | null = null;
 let cachedDeoPdfQuestions: Flashcard[] | null = null;
 let cachedJaPdfQuestions: Flashcard[] | null = null;
+let cachedJkpsiMockQuestions: Flashcard[] | null = null;
 
 export async function preloadMockPdfQuestions(): Promise<void> {
-  const [faaMod, deoMod, jaMod] = await Promise.all([
+  const [faaSeriesAMod, faaMod, deoMod, jaMod, jkpsiMod] = await Promise.all([
+    import('./questions/jkssbFaaSeriesA120ExamPaperQuestions'),
     import('./questions/jkssbFaaFullMockPdfQuestions'),
     import('./questions/jkssbDeo2025PdfQuestions'),
     import('./questions/jkssbJuniorAssistant2024PdfQuestions'),
+    import('./questions/jkpsi'),
     loadAllCategoryQuestions(),
   ]);
+  cachedFaaSeriesAQuestions = faaSeriesAMod.JKSSB_FAA_SERIES_A_120_EXAM_QUESTIONS.filter(isValidFlashcard);
   cachedFaaPdfQuestions = faaMod.JKSSB_FAA_PDF_MOCK_QUESTIONS.filter(isValidFlashcard);
   cachedDeoPdfQuestions = deoMod.JKSSB_DEO_2025_PDF_QUESTIONS.filter(isValidFlashcard);
   cachedJaPdfQuestions = jaMod.JKSSB_JA_2024_PDF_QUESTIONS.filter(isValidFlashcard);
+  cachedJkpsiMockQuestions = jkpsiMod.getJkpsiOfficial100MockQuestions().filter(isValidFlashcard);
 }
 
 /**
@@ -169,23 +211,33 @@ export async function loadQuestionsForFullMockAsync(
   allCards: Flashcard[],
   testNumber: number
 ): Promise<Flashcard[]> {
+  if (testNumber === 10) {
+    if (!cachedFaaSeriesAQuestions) {
+      const mod = await import('./questions/jkssbFaaSeriesA120ExamPaperQuestions');
+      cachedFaaSeriesAQuestions = mod.JKSSB_FAA_SERIES_A_120_EXAM_QUESTIONS.filter(isValidFlashcard);
+    }
+    if (cachedFaaSeriesAQuestions.length >= 120) {
+      return fisherYatesShuffle(cachedFaaSeriesAQuestions.slice(0, 120));
+    }
+  }
+
   if (testNumber === 1) {
     if (!cachedFaaPdfQuestions) {
       const mod = await import('./questions/jkssbFaaFullMockPdfQuestions');
       cachedFaaPdfQuestions = mod.JKSSB_FAA_PDF_MOCK_QUESTIONS.filter(isValidFlashcard);
     }
     if (cachedFaaPdfQuestions.length >= 120) {
-      return cachedFaaPdfQuestions.slice(0, 120);
+      return fisherYatesShuffle(cachedFaaPdfQuestions.slice(0, 120));
     }
   }
 
   if (testNumber === 2) {
     if (!cachedDeoPdfQuestions) {
       const mod = await import('./questions/jkssbDeo2025PdfQuestions');
-      cachedDeoPdfQuestions = mod.JKSSB_DEO_2025_PDF_QUESTIONS.filter(isValidFlashcard);
+      cachedDeoPdfQuestions = deduplicateFlashcards(mod.JKSSB_DEO_2025_PDF_QUESTIONS);
     }
-    if (cachedDeoPdfQuestions.length >= 120) {
-      return cachedDeoPdfQuestions.slice(0, 120);
+    if (cachedDeoPdfQuestions.length >= 100) {
+      return fisherYatesShuffle(cachedDeoPdfQuestions.slice(0, 120));
     }
   }
 
@@ -195,7 +247,17 @@ export async function loadQuestionsForFullMockAsync(
       cachedJaPdfQuestions = mod.JKSSB_JA_2024_PDF_QUESTIONS.filter(isValidFlashcard);
     }
     if (cachedJaPdfQuestions.length >= 80) {
-      return cachedJaPdfQuestions.slice(0, 80);
+      return fisherYatesShuffle(cachedJaPdfQuestions.slice(0, 80));
+    }
+  }
+
+  if (testNumber === 9) {
+    if (!cachedJkpsiMockQuestions) {
+      const mod = await import('./questions/jkpsi');
+      cachedJkpsiMockQuestions = mod.getJkpsiOfficial100MockQuestions().filter(isValidFlashcard);
+    }
+    if (cachedJkpsiMockQuestions.length >= 100) {
+      return fisherYatesShuffle(cachedJkpsiMockQuestions.slice(0, 100));
     }
   }
 
@@ -216,19 +278,27 @@ export async function loadQuestionsForSectionMockAsync(
  * Synchronous getter for Full Syllabus Mock Test (uses cached PDF sets or full pool).
  */
 export function getQuestionsForFullMock(allCards: Flashcard[], testNumber: number): Flashcard[] {
-  if (testNumber === 1 && cachedFaaPdfQuestions && cachedFaaPdfQuestions.length >= 120) {
-    return cachedFaaPdfQuestions.slice(0, 120);
+  if (testNumber === 10 && cachedFaaSeriesAQuestions && cachedFaaSeriesAQuestions.length >= 120) {
+    return fisherYatesShuffle(cachedFaaSeriesAQuestions.slice(0, 120));
   }
 
-  if (testNumber === 2 && cachedDeoPdfQuestions && cachedDeoPdfQuestions.length >= 120) {
-    return cachedDeoPdfQuestions.slice(0, 120);
+  if (testNumber === 1 && cachedFaaPdfQuestions && cachedFaaPdfQuestions.length >= 120) {
+    return fisherYatesShuffle(cachedFaaPdfQuestions.slice(0, 120));
+  }
+
+  if (testNumber === 2 && cachedDeoPdfQuestions && cachedDeoPdfQuestions.length >= 100) {
+    return fisherYatesShuffle(cachedDeoPdfQuestions.slice(0, 120));
   }
 
   if (testNumber === 3 && cachedJaPdfQuestions && cachedJaPdfQuestions.length >= 80) {
-    return cachedJaPdfQuestions.slice(0, 80);
+    return fisherYatesShuffle(cachedJaPdfQuestions.slice(0, 80));
   }
 
-  const sanitizedCards = allCards.filter(isValidFlashcard);
+  if (testNumber === 9 && cachedJkpsiMockQuestions && cachedJkpsiMockQuestions.length >= 100) {
+    return fisherYatesShuffle(cachedJkpsiMockQuestions.slice(0, 100));
+  }
+
+  const sanitizedCards = fisherYatesShuffle(deduplicateFlashcards(allCards));
   const safeNumber = Math.max(1, Math.min(TOTAL_MOCKS_COUNT, testNumber));
   const testIdx = Math.max(0, safeNumber - 4);
 
@@ -255,28 +325,34 @@ export function getQuestionsForFullMock(allCards: Flashcard[], testNumber: numbe
     testQuestions = [...testQuestions, ...spare.slice(0, 120 - testQuestions.length)];
   }
 
-  return testQuestions.filter(isValidFlashcard).slice(0, 120);
+  return fisherYatesShuffle(deduplicateFlashcards(testQuestions).slice(0, 120));
 }
 
 export function getQuestionsForSectionMock(allCards: Flashcard[], sectionId: CategoryId): Flashcard[] {
-  const sectionCards = allCards.filter(isValidFlashcard).filter((c) => c.categoryId === sectionId);
-  const examCards = sectionCards.filter(
-    (c) =>
-      c.id.startsWith('msoffice-') ||
-      c.id.startsWith('jkssb-ja-') ||
-      c.id.startsWith('jkssb-deo-') ||
-      c.id.startsWith('jkssb-pdf-mock-')
+  const sectionCards = deduplicateFlashcards(allCards.filter((c) => c.categoryId === sectionId));
+  const examCards = fisherYatesShuffle(
+    sectionCards.filter(
+      (c) =>
+        c.id.startsWith('faa-series-a-') ||
+        c.id.startsWith('msoffice-') ||
+        c.id.startsWith('jkssb-ja-') ||
+        c.id.startsWith('jkssb-deo-') ||
+        c.id.startsWith('jkssb-pdf-mock-')
+    )
   );
-  const otherCards = sectionCards.filter(
-    (c) =>
-      !c.id.startsWith('msoffice-') &&
-      !c.id.startsWith('jkssb-ja-') &&
-      !c.id.startsWith('jkssb-deo-') &&
-      !c.id.startsWith('jkssb-pdf-mock-')
+  const otherCards = fisherYatesShuffle(
+    sectionCards.filter(
+      (c) =>
+        !c.id.startsWith('faa-series-a-') &&
+        !c.id.startsWith('msoffice-') &&
+        !c.id.startsWith('jkssb-ja-') &&
+        !c.id.startsWith('jkssb-deo-') &&
+        !c.id.startsWith('jkssb-pdf-mock-')
+    )
   );
   const combined = [...examCards, ...otherCards];
   if (combined.length <= 120) {
-    return combined;
+    return fisherYatesShuffle(combined);
   }
-  return combined.slice(0, 120);
+  return fisherYatesShuffle(combined.slice(0, 120));
 }

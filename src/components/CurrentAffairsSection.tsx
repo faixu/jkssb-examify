@@ -6,6 +6,7 @@ import {
   CA_TOPICS_BY_CATEGORY,
 } from '../types/currentAffairs';
 import { SAMPLE_CURRENT_AFFAIRS_MCQS } from '../data/currentAffairsData';
+import { fisherYatesShuffle } from '../data/initialDecks';
 import {
   Globe,
   MapPin,
@@ -27,6 +28,8 @@ import {
   ArrowRight,
   SlidersHorizontal,
 } from 'lucide-react';
+import { PushToTelegramButton } from './PushToTelegramButton';
+import { BulkTelegramBroadcaster } from './BulkTelegramBroadcaster';
 
 export const CurrentAffairsSection: React.FC = () => {
   // 1. Tier 1 State (Main Category)
@@ -62,6 +65,11 @@ export const CurrentAffairsSection: React.FC = () => {
   // Show only bookmarked
   const [showOnlyBookmarked, setShowOnlyBookmarked] = useState<boolean>(false);
 
+  // Shuffled question pool initialized on mount/refresh via unbiased Fisher-Yates shuffle
+  const [shuffledPool, setShuffledPool] = useState<CurrentAffairsMCQ[]>(() =>
+    fisherYatesShuffle(SAMPLE_CURRENT_AFFAIRS_MCQS)
+  );
+
   // Available topics for currently selected Tier 1 category
   const availableTopics = useMemo(() => {
     return CA_TOPICS_BY_CATEGORY[selectedCategory] || [];
@@ -87,9 +95,13 @@ export const CurrentAffairsSection: React.FC = () => {
     }, 180);
   };
 
-  // Reset all filters
+  // Reset all filters and re-shuffle pool
   const handleResetFilters = () => {
     setIsLoading(true);
+    setShuffledPool(fisherYatesShuffle(SAMPLE_CURRENT_AFFAIRS_MCQS));
+    setUserAnswers({});
+    setRevealedAnswers({});
+    setExpandedExplanations({});
     setSelectedCategory('jammu_kashmir');
     setSelectedTopic('all');
     setSelectedEdition('all');
@@ -103,7 +115,7 @@ export const CurrentAffairsSection: React.FC = () => {
 
   // Filtered MCQs
   const filteredMCQs = useMemo(() => {
-    return SAMPLE_CURRENT_AFFAIRS_MCQS.filter((mcq) => {
+    return shuffledPool.filter((mcq) => {
       // 1. Category filter
       if (mcq.category !== selectedCategory) return false;
 
@@ -142,7 +154,7 @@ export const CurrentAffairsSection: React.FC = () => {
 
       return true;
     });
-  }, [selectedCategory, selectedTopic, selectedEdition, searchQuery, selectedExamTag, showOnlyBookmarked, bookmarkedIds]);
+  }, [shuffledPool, selectedCategory, selectedTopic, selectedEdition, searchQuery, selectedExamTag, showOnlyBookmarked, bookmarkedIds]);
 
   // Handle Option Click
   const handleSelectOption = (mcqId: string, optionIndex: number) => {
@@ -219,13 +231,16 @@ export const CurrentAffairsSection: React.FC = () => {
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              <span>Chinar Current Affairs Portal 2026</span>
+              <span>JK Current Affairs &amp; JKSSB Current Affairs 2026 • Chinar Portal</span>
             </div>
             <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight">
-              2-Tier Current Affairs <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-400 to-pink-400">MCQ Bank</span>
+              JK Current Affairs &amp; JKSSB Current Affairs 2026{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-400 to-pink-400">
+                MCQ Bank
+              </span>
             </h1>
             <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-              Targeted monthly MCQs covering J&amp;K UT governance, National flagship policies, ISRO/DRDO science &amp; technology, and International treaties for JKSSB, JKPSC, and UPSC exams.
+              Daily &amp; monthly <strong>Jammu and Kashmir Current Affairs</strong>, <strong>JKSSB Current Affairs</strong>, National flagship policies, ISRO/DRDO science &amp; technology, and World events curated for JKSSB FAA, Patwari, JKPSI Sub-Inspector, Junior Assistant, JKPSC, and UPSC exams.
             </p>
           </div>
 
@@ -453,6 +468,20 @@ export const CurrentAffairsSection: React.FC = () => {
         )}
       </div>
 
+      {/* Bulk Push 20+ Current Affairs Questions at Once to @flshmnd */}
+      {filteredMCQs.length > 0 && (
+        <BulkTelegramBroadcaster
+          defaultCount={20}
+          batchTitle={`JK & JKSSB Current Affairs 2026 (${currentCategoryMeta.shortName})`}
+          mcqs={filteredMCQs.slice(0, 50).map((mcq) => ({
+            question: mcq.question,
+            options: mcq.options,
+            correctIndex: mcq.correctOptionIndex,
+            explanation: mcq.explanation,
+          }))}
+        />
+      )}
+
       {/* Loading Skeleton Transition */}
       {isLoading ? (
         <div className="space-y-4 min-h-[420px] animate-pulse">
@@ -530,7 +559,7 @@ export const CurrentAffairsSection: React.FC = () => {
                     ))}
                   </div>
 
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-[11px] text-slate-400 flex items-center gap-1 font-mono">
                       <Calendar className="w-3 h-3" />
                       {new Date(mcq.date).toLocaleDateString('en-US', {
@@ -538,6 +567,16 @@ export const CurrentAffairsSection: React.FC = () => {
                         year: 'numeric',
                       })}
                     </span>
+
+                    <PushToTelegramButton
+                      compact
+                      mcq={{
+                        question: mcq.question,
+                        options: mcq.options,
+                        correctIndex: mcq.correctOptionIndex,
+                        explanation: mcq.explanation,
+                      }}
+                    />
 
                     <button
                       onClick={() => toggleBookmark(mcq.id)}
@@ -681,6 +720,74 @@ export const CurrentAffairsSection: React.FC = () => {
           })}
         </div>
       )}
+
+      {/* Authoritative SEO Content Hub: JK Current Affairs & JKSSB Current Affairs 2026 Digest & FAQs */}
+      <section
+        aria-label="JK Current Affairs and JKSSB Current Affairs 2026 Study Guide"
+        className="mt-8 rounded-3xl bg-slate-900/90 border border-slate-800 p-5 sm:p-7 space-y-6 text-slate-200 shadow-xl"
+      >
+        <div className="space-y-2 border-b border-slate-800 pb-4">
+          <h2 className="text-base sm:text-xl font-extrabold text-white">
+            JK Current Affairs 2026 &amp; JKSSB Current Affairs: Complete Jammu &amp; Kashmir Exam Guide
+          </h2>
+          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Whether you are preparing for <strong>JKSSB Finance Account Assistant (FAA)</strong>, <strong>Patwari</strong>, <strong>JKPSI Sub-Inspector (Home Department)</strong>, <strong>Junior Assistant</strong>, <strong>Naib Tehsildar</strong>, or <strong>JKPSC KAS</strong>, mastering <strong>JK Current Affairs</strong> and <strong>National &amp; International Current Affairs</strong> accounts for 20% to 30% of the General Knowledge section.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+            <h3 className="text-xs sm:text-sm font-bold text-indigo-400">
+              1. J&amp;K GI Tags &amp; Heritage (JK Current Affairs)
+            </h3>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Covers all Geographical Indication (GI) tags of Jammu and Kashmir UT including <strong>Basohli Painting</strong> (Kathua), <strong>Basohli Pashmina</strong>, <strong>Bhaderwah Rajmash</strong> (Doda), <strong>Ramban Sulai Honey</strong>, <strong>Ramban Anardana</strong>, <strong>Mushqbudji Rice</strong> (Anantnag), <strong>Udhampur Kaladi</strong>, and <strong>Kashmir Saffron</strong>.
+            </p>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+            <h3 className="text-xs sm:text-sm font-bold text-sky-400">
+              2. J&amp;K Bridges, Tunnels &amp; Hydropower (JKSSB Current Affairs)
+            </h3>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Detailed MCQs on the <strong>World’s Highest Chenab Railway Arch Bridge (359m)</strong>, <strong>Anji Khad Cable-Stayed Rail Bridge</strong>, <strong>Z-Morh (Sonamarg) Tunnel</strong>, <strong>Zojila Tunnel</strong>, USBRL project, and Chenab basin hydroelectric projects (<strong>Ratle 850 MW</strong>, <strong>Pakal Dul 1000 MW</strong>, <strong>Kiru 624 MW</strong>, <strong>Kwar 540 MW</strong>).
+            </p>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
+            <h3 className="text-xs sm:text-sm font-bold text-emerald-400">
+              3. J&amp;K UT Schemes, Budget &amp; National Current Affairs
+            </h3>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              Covers <strong>Holistic Agriculture Development Programme (HADP)</strong>, <strong>Mission Youth J&amp;K</strong> (Mumkin, Tejaswini, Parvaaz), <strong>J&amp;K UT Budget 2026</strong>, 5 Ramsar Wetlands of J&amp;K, alongside Union Budget, RBI policy rates, ISRO space missions, Padma Awards, and global summits.
+            </p>
+          </div>
+        </div>
+
+        <div className="space-y-3 pt-2 border-t border-slate-800">
+          <h3 className="text-sm sm:text-base font-extrabold text-white">
+            Frequently Asked Questions (FAQs) — JK Current Affairs &amp; JKSSB Current Affairs
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-1">
+              <h4 className="font-bold text-indigo-300">
+                How many months of JK Current Affairs are required for JKSSB exams in 2026?
+              </h4>
+              <p className="text-slate-300 leading-relaxed">
+                Aspirants should revise the last 8 to 12 months of Jammu and Kashmir Current Affairs and National Current Affairs, with special focus on our January–September 2026 Special Edition (167+ curated MCQs) and J&amp;K UT high-yield schemes.
+              </p>
+            </div>
+            <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-1">
+              <h4 className="font-bold text-indigo-300">
+                Are these JKSSB Current Affairs MCQs updated with official exam explanations?
+              </h4>
+              <p className="text-slate-300 leading-relaxed">
+                Yes, every JK Current Affairs and JKSSB Current Affairs question includes 4 CBT options, instant answer verification, and a detailed exam takeaway covering district locations, project capacities, and constitutional/statutory facts.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

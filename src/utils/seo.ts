@@ -1,4 +1,10 @@
 import { CategoryId, StudyMode } from '../types';
+import {
+  KEYWORD_MAP,
+  PROGRAMMATIC_QUESTION_ROUTES,
+  ProgrammaticQuestionRoute,
+  TODAY_ISO_DATE,
+} from '../data/keywordMap';
 
 export interface SampleQuestionSEO {
   question: string;
@@ -28,183 +34,187 @@ export const TOPIC_SEO_MAP: Record<CategoryId | 'all', TopicSEOConfig> = {
     slug: '',
     categoryId: 'all',
     path: '/',
-    title: 'JKSSB Exams Free Mock Test & MCQ Quiz 2026 | FlashMind',
-    h1: 'JKSSB FAA Mock Test Online Free & Account Assistant Practice Questions',
-    description:
-      'Revise Smarter. Retain Longer. Score Higher. Practice free JKSSB FAA mock tests, 6,290+ solved MCQs & 120-Q CBT exams. Start free test now!',
+    title: KEYWORD_MAP['/'].title,
+    h1: KEYWORD_MAP['/'].h1,
+    description: KEYWORD_MAP['/'].description,
     shortName: 'All JKSSB Subjects',
-    navAnchorText: 'Explore All JKSSB MCQ Practice Quizzes',
+    navAnchorText: 'JKSSB Mock Test Free (All Subjects)',
     marksWeightage: '120 Marks Full Syllabus',
     intro:
-      'Revise Smarter. Retain Longer. Score Higher. Attempt a JKSSB FAA mock test online free and master 6,290+ solved JKSSB account assistant practice questions in our interactive JKSSB mock test 120 questions CBT simulator covering J&K Special GK, Accountancy, Computer Applications, Science, English, Statistics, Mathematics, and Economics.',
+      'Revise Smarter. Retain Longer. Score Higher. Attempt a JKSSB mock test free and master 6,290+ solved practice questions in our interactive 120-question CBT simulator covering J&K Special GK, Accountancy, Computer Applications, Science, English, Statistics, Mathematics, and Economics.',
   },
   general: {
     slug: 'jkssb-general-knowledge-quiz',
     legacySlug: 'jk-special-gk',
     categoryId: 'general',
     path: '/jkssb-general-knowledge-quiz',
-    title: 'JKSSB General Knowledge Quiz | Free J&K GK Practice MCQs',
-    h1: 'JKSSB General Knowledge Quiz: J&K GK Practice Questions & Answers',
-    description:
-      'Practice J&K History, Geography & Reorganization Act 2019 in our JKSSB General Knowledge Quiz with instant answers. Start free GK practice now!',
+    title: KEYWORD_MAP['/jkssb-general-knowledge-quiz'].title,
+    h1: KEYWORD_MAP['/jkssb-general-knowledge-quiz'].h1,
+    description: KEYWORD_MAP['/jkssb-general-knowledge-quiz'].description,
     shortName: 'J&K Special GK',
-    navAnchorText: 'Start J&K General Knowledge Quiz',
+    navAnchorText: 'JKSSB General Knowledge Quiz',
     marksWeightage: '30 Marks Weightage',
     intro:
-      'Master the highest-scoring 30-mark section with our JKSSB General Knowledge Quiz and JKSSB account assistant practice questions. Practice 1,284+ solved MCQs on Jammu & Kashmir History, Physiography, Rivers, Lakes, Ramsar Wetlands, Hydropower Projects, and the J&K Reorganization Act 2019, or switch to a JKSSB FAA mock test online free.',
+      'Master the highest-scoring 30-mark section with our JKSSB general knowledge quiz. Practice 1,284+ solved MCQs on Jammu & Kashmir History, Physiography, Rivers, Lakes, Ramsar Wetlands, Hydropower Projects, and the J&K Reorganisation Act 2019.',
   },
   cs: {
     slug: 'jkssb-computer-applications-mcq',
     legacySlug: 'computer-fundamentals',
     categoryId: 'cs',
     path: '/jkssb-computer-applications-mcq',
-    title: 'JKSSB Computer Applications MCQ | Free Online Practice',
-    h1: 'JKSSB Computer Applications MCQ: Fundamentals & MS Office Quiz',
-    description:
-      'Solve 1,210+ JKSSB Computer Applications MCQ questions on MS Office, OS, DBMS, Networking & shortcuts with answers. Start free computer quiz now!',
+    title: KEYWORD_MAP['/jkssb-computer-applications-mcq'].title,
+    h1: KEYWORD_MAP['/jkssb-computer-applications-mcq'].h1,
+    description: KEYWORD_MAP['/jkssb-computer-applications-mcq'].description,
     shortName: 'Computer Applications',
-    navAnchorText: 'Start JKSSB Computer Applications MCQ Quiz',
+    navAnchorText: 'JKSSB Computer Applications MCQ',
     marksWeightage: '30 Marks Weightage',
     intro:
-      'Prepare for the 30-mark IT section with 1,210+ solved JKSSB Computer Applications MCQ questions and JKSSB account assistant practice questions. Master Computer Generations, CPU Architecture, Input/Output Devices, MS Word, Excel, PowerPoint, Operating Systems, DBMS, and Cyber Security, or take a JKSSB FAA mock test online free.',
+      'Prepare for the 30-mark IT section with 1,210+ solved JKSSB computer applications MCQ questions. Master Computer Generations, CPU Architecture, Input/Output Devices, MS Word, Excel, PowerPoint, Operating Systems, DBMS, and Cyber Security.',
   },
   science: {
     slug: 'jkssb-general-science-quiz',
     legacySlug: 'general-science',
     categoryId: 'science',
     path: '/jkssb-general-science-quiz',
-    title: 'JKSSB General Science Quiz | Free Physics & Bio MCQs',
-    h1: 'JKSSB General Science Quiz: Physics, Chemistry & Biology MCQs',
-    description:
-      'Practice 1,004+ JKSSB General Science Quiz MCQs on Physics, Chemistry, Vitamins, Diseases & Ecology with answers. Start free science quiz now!',
+    title: KEYWORD_MAP['/jkssb-general-science-quiz'].title,
+    h1: KEYWORD_MAP['/jkssb-general-science-quiz'].h1,
+    description: KEYWORD_MAP['/jkssb-general-science-quiz'].description,
     shortName: 'General Science',
-    navAnchorText: 'Start JKSSB General Science Quiz',
+    navAnchorText: 'JKSSB General Science Quiz',
     marksWeightage: '10–15 Marks Weightage',
     intro:
-      'Test your scientific concepts with 1,004+ solved JKSSB General Science Quiz questions and JKSSB account assistant practice questions. Covers Newton’s Laws, Optics, Electricity, Chemical Reactions, Metals & Non-Metals, Human Nutrition, Vitamins, Communicable Diseases, and Environmental Ecology alongside our JKSSB FAA mock test online free.',
+      'Test your scientific concepts with 1,004+ solved JKSSB general science quiz questions. Covers Newton’s Laws, Optics, Electricity, Chemical Reactions, Metals & Non-Metals, Human Nutrition, Vitamins, Communicable Diseases, and Environmental Ecology.',
   },
   accounting: {
     slug: 'jkssb-accountancy-mock-test',
     legacySlug: 'accountancy',
     categoryId: 'accounting',
     path: '/jkssb-accountancy-mock-test',
-    title: 'JKSSB Account Assistant Practice Questions | Accountancy',
-    h1: 'JKSSB Account Assistant Practice Questions & Accountancy Mock Test',
-    description:
-      'Master JKSSB account assistant practice questions on Bookkeeping, Journal, Ledger, BRS, GST & Auditing with explanations. Start free mock test now!',
+    title: KEYWORD_MAP['/jkssb-accountancy-mock-test'].title,
+    h1: KEYWORD_MAP['/jkssb-accountancy-mock-test'].h1,
+    description: KEYWORD_MAP['/jkssb-accountancy-mock-test'].description,
     shortName: 'Accountancy',
-    navAnchorText: 'Start JKSSB Accountancy Mock Test',
+    navAnchorText: 'JKSSB Accountancy Mock Test',
     marksWeightage: '30 Marks Weightage',
     intro:
-      'Ace the core 30-mark Finance section with 815+ high-yield JKSSB account assistant practice questions and our JKSSB FAA mock test online free. Practice Double Entry Bookkeeping, Accounting Equations, Journal, Ledger, Trial Balance, Bank Reconciliation Statement (BRS), Partnership Accounts, GST, and Public Financial Management System (PFMS) in our JKSSB mock test 120 questions CBT.',
+      'Ace the core 30-mark Finance section with 815+ high-yield questions in our JKSSB accountancy mock test. Practice Double Entry Bookkeeping, Accounting Equations, Journal, Ledger, Trial Balance, Bank Reconciliation Statement (BRS), Partnership Accounts, GST, and PFMS.',
   },
   grammar: {
     slug: 'jkssb-general-english-quiz',
     legacySlug: 'general-english',
     categoryId: 'grammar',
     path: '/jkssb-general-english-quiz',
-    title: 'JKSSB General English Quiz | Free Grammar Practice MCQs',
-    h1: 'JKSSB General English Quiz: Grammar, Voice & Vocabulary MCQs',
-    description:
-      'Practice 433+ JKSSB General English Quiz MCQs on Tenses, Articles, Prepositions, Active/Passive Voice & Idioms. Start free English quiz now!',
+    title: KEYWORD_MAP['/jkssb-general-english-quiz'].title,
+    h1: KEYWORD_MAP['/jkssb-general-english-quiz'].h1,
+    description: KEYWORD_MAP['/jkssb-general-english-quiz'].description,
     shortName: 'General English',
-    navAnchorText: 'Start JKSSB General English Quiz',
+    navAnchorText: 'JKSSB General English Quiz',
     marksWeightage: '10 Marks Weightage',
     intro:
-      'Boost your accuracy in the 10-mark English section with 433+ JKSSB General English Quiz MCQs and JKSSB account assistant practice questions. Practice Tenses, Articles, Prepositions, Active & Passive Voice, Direct & Indirect Narration, Clauses, Synonyms, Antonyms, Idioms & Phrases, and Error Spotting alongside our JKSSB FAA mock test online free.',
+      'Boost your accuracy in the 10-mark English section with 433+ JKSSB general english quiz MCQs. Practice Tenses, Articles, Prepositions, Active & Passive Voice, Direct & Indirect Narration, Clauses, Synonyms, Antonyms, Idioms & Phrases, and Error Spotting.',
   },
   statistics: {
     slug: 'jkssb-statistics-quiz',
     legacySlug: 'statistics',
     categoryId: 'statistics',
     path: '/jkssb-statistics-quiz',
-    title: 'JKSSB Statistics Quiz | Data & Probability Practice MCQs',
-    h1: 'JKSSB Statistics Quiz: Data Analysis, Index Numbers & Vital Stats',
-    description:
-      'Practice 372+ JKSSB Statistics Quiz MCQs on Central Tendency, Correlation, Index Numbers & Vital Statistics. Start free statistics quiz now!',
+    title: KEYWORD_MAP['/jkssb-statistics-quiz'].title,
+    h1: KEYWORD_MAP['/jkssb-statistics-quiz'].h1,
+    description: KEYWORD_MAP['/jkssb-statistics-quiz'].description,
     shortName: 'Statistics',
-    navAnchorText: 'Start JKSSB Statistics Quiz',
+    navAnchorText: 'JKSSB Statistics Quiz',
     marksWeightage: '10 Marks Weightage',
     intro:
-      'Master all statistical concepts and numerical formulas with 372+ solved JKSSB Statistics Quiz questions and JKSSB account assistant practice questions. Covers Primary & Secondary Data, Measures of Central Tendency, Dispersion, Skewness, Correlation, Price Index Numbers, and Demography/Vital Statistics for your JKSSB FAA mock test online free.',
+      'Master all statistical concepts and numerical formulas with 372+ solved JKSSB statistics quiz questions. Covers Primary & Secondary Data, Measures of Central Tendency, Dispersion, Skewness, Correlation, Price Index Numbers, and Demography/Vital Statistics.',
   },
   math: {
     slug: 'jkssb-mathematics-quiz',
     legacySlug: 'mathematics',
     categoryId: 'math',
     path: '/jkssb-mathematics-quiz',
-    title: 'JKSSB Mathematics Quiz | Quantitative Aptitude Free MCQs',
-    h1: 'JKSSB Mathematics Quiz: Quantitative Aptitude & Reasoning MCQs',
-    description:
-      'Practice 305+ JKSSB Mathematics Quiz MCQs on Simple/Compound Interest, Linear Equations, Sets & Probability. Start free math practice now!',
+    title: KEYWORD_MAP['/jkssb-mathematics-quiz'].title,
+    h1: KEYWORD_MAP['/jkssb-mathematics-quiz'].h1,
+    description: KEYWORD_MAP['/jkssb-mathematics-quiz'].description,
     shortName: 'Mathematics',
-    navAnchorText: 'Start JKSSB Mathematics Quiz',
+    navAnchorText: 'JKSSB Mathematics Quiz',
     marksWeightage: '10 Marks Weightage',
     intro:
-      'Sharpen your calculation speed with 305+ step-by-step solved JKSSB Mathematics Quiz questions and JKSSB account assistant practice questions. Practice Simple & Compound Interest, Linear Equations, Permutations & Combinations, Binomial Theorem, Set Theory, Relations & Functions, Coordinate Geometry, Vectors, and Probability for your JKSSB mock test 120 questions CBT.',
+      'Sharpen your calculation speed with 305+ step-by-step solved JKSSB mathematics quiz questions. Practice Simple & Compound Interest, Linear Equations, Permutations & Combinations, Binomial Theorem, Set Theory, Relations & Functions, Matrices, Limits, and Probability.',
   },
   economics: {
     slug: 'jkssb-economics-quiz',
     legacySlug: 'economics',
     categoryId: 'economics',
     path: '/jkssb-economics-quiz',
-    title: 'JKSSB General Economics Quiz | Fiscal & RBI Practice MCQs',
-    h1: 'JKSSB General Economics Quiz: National Income & RBI Policy MCQs',
-    description:
-      'Practice 467+ JKSSB General Economics Quiz MCQs on GDP, RBI Monetary Policy, Fiscal Deficit & Planning. Start free economics quiz now!',
+    title: KEYWORD_MAP['/jkssb-economics-quiz'].title,
+    h1: KEYWORD_MAP['/jkssb-economics-quiz'].h1,
+    description: KEYWORD_MAP['/jkssb-economics-quiz'].description,
     shortName: 'Economics',
-    navAnchorText: 'Start JKSSB Economics Quiz',
+    navAnchorText: 'JKSSB Economics Quiz',
     marksWeightage: '10 Marks Weightage',
     intro:
-      'Master microeconomics and Indian macroeconomics with 467+ solved JKSSB General Economics Quiz questions and JKSSB account assistant practice questions. Covers Theory of Consumer Demand, Laws of Production, Market Structures, National Income Accounting (GDP, GNP, NNP), RBI Monetary Policy, Fiscal Policy, and Economic Reforms (1991) for your JKSSB FAA mock test online free.',
+      'Master microeconomics and Indian macroeconomics with 467+ solved JKSSB economics quiz questions. Covers Theory of Consumer Demand, Laws of Production, Market Structures, National Income Accounting (GDP, GNP, NNP), RBI Monetary Policy, Fiscal Policy, and Economic Reforms (1991).',
   },
   history: {
     slug: 'jkssb-modern-history-quiz',
     legacySlug: 'history',
     categoryId: 'history',
     path: '/jkssb-modern-history-quiz',
-    title: 'JKSSB Modern History Quiz | Indian Freedom Struggle MCQs',
-    h1: 'JKSSB Modern History Quiz: Indian Freedom Struggle MCQs & Answers',
-    description:
-      'Practice 216+ JKSSB Modern History Quiz MCQs on Revolt of 1857, INC Sessions, Gandhian Movements & Viceroys. Start free history quiz now!',
+    title: KEYWORD_MAP['/jkssb-modern-history-quiz'].title,
+    h1: KEYWORD_MAP['/jkssb-modern-history-quiz'].h1,
+    description: KEYWORD_MAP['/jkssb-modern-history-quiz'].description,
     shortName: 'Modern History',
-    navAnchorText: 'Start JKSSB Modern History Quiz',
+    navAnchorText: 'JKSSB Modern History Quiz',
     marksWeightage: 'High-Yield GK Section',
     intro:
-      'Revise India’s struggle for independence with 216+ curated JKSSB Modern History Quiz questions and JKSSB account assistant practice questions. Covers the Revolt of 1857, Socio-Religious Reform Movements, Indian National Congress Sessions, Swadeshi Movement, Non-Cooperation, Civil Disobedience, Quit India Movement, and Cabinet Mission.',
+      'Revise India’s struggle for independence with 216+ curated JKSSB modern history quiz questions. Covers the Revolt of 1857, Socio-Religious Reform Movements, Indian National Congress Sessions, Swadeshi Movement, Non-Cooperation, Civil Disobedience, Quit India Movement, and Cabinet Mission.',
   },
   current_affairs: {
     slug: 'jkssb-current-affairs-quiz',
-    legacySlug: 'current-affairs',
+    legacySlug: 'jk-current-affairs',
     categoryId: 'current_affairs',
     path: '/jkssb-current-affairs-quiz',
-    title: 'JKSSB Current Affairs Quiz | J&K & National Practice MCQs',
-    h1: 'JKSSB Current Affairs Quiz: J&K UT Schemes, GI Tags & National Events',
-    description:
-      'Practice 190+ JKSSB Current Affairs Quiz MCQs on J&K GI Tags, Chenab Rail Bridge, Schemes & Sports. Start free current affairs quiz now!',
-    shortName: 'Current Affairs',
-    navAnchorText: 'Start JKSSB Current Affairs Quiz',
-    marksWeightage: 'High-Yield GK Section',
+    title: KEYWORD_MAP['/jkssb-current-affairs-quiz'].title,
+    h1: KEYWORD_MAP['/jkssb-current-affairs-quiz'].h1,
+    description: KEYWORD_MAP['/jkssb-current-affairs-quiz'].description,
+    shortName: 'JK & JKSSB Current Affairs',
+    navAnchorText: 'JKSSB Current Affairs MCQ Quiz',
+    marksWeightage: 'Daily & Monthly 2026 MCQs',
     intro:
-      'Stay updated with 190+ JKSSB Current Affairs Quiz MCQs covering Jammu & Kashmir UT infrastructure projects (Chenab Rail Bridge, Zojila Tunnel, USBRL), GI-tagged products of J&K (Basohli Pashmina, Bhaderwah Rajmash, Ramban Sulai Honey, Kashmir Saffron), National Schemes, ISRO Missions, and Sports Awards.',
+      'Rank higher with our daily and monthly JKSSB current affairs MCQ quiz covering Jammu & Kashmir UT infrastructure (Chenab Rail Bridge, Anji Khad Bridge, Z-Morh & Zojila Tunnels), J&K GI-tagged products (Basohli Pashmina, Bhaderwah Rajmash, Ramban Sulai Honey, Mushqbudji Rice), J&K Budget, ISRO Missions, and Sports.',
+  },
+  jkpsi: {
+    slug: 'jkpsi-sub-inspector-mock-test',
+    legacySlug: 'jkpsi-syllabus-quiz',
+    categoryId: 'jkpsi',
+    path: '/jkpsi-sub-inspector-mock-test',
+    title: KEYWORD_MAP['/jkpsi-sub-inspector-mock-test'].title,
+    h1: KEYWORD_MAP['/jkpsi-sub-inspector-mock-test'].h1,
+    description: KEYWORD_MAP['/jkpsi-sub-inspector-mock-test'].description,
+    shortName: 'JKPSI Sub-Inspector',
+    navAnchorText: 'JKPSI Sub-Inspector Mock Test (200 Marks)',
+    marksWeightage: '100 Qs • 200 Marks (-0.50)',
+    intro:
+      'Prepare for the J&K Police Sub-Inspector (Home Department) written examination (Notification 02 of 2024) with our JKPSI mock test and 1,450+ curated MCQs across all 6 official sections: Reasoning (40M), General Awareness (40M), Quant (30M), English (30M), Mathematical Abilities (30M), and Computer Proficiency (30M).',
   },
 };
 
-export const MODE_SEO_MAP: Record<Exclude<StudyMode, 'quiz'>, { path: string; legacyPaths?: string[]; title: string; h1: string; description: string }> = {
+export const MODE_SEO_MAP: Record<
+  Exclude<StudyMode, 'quiz'>,
+  { path: string; legacyPaths?: string[]; title: string; h1: string; description: string }
+> = {
   mock: {
     path: '/jkssb-faa-mock-test',
     legacyPaths: ['/mock-tests'],
-    title: 'JKSSB FAA Mock Test Online Free | 120 Questions CBT',
-    h1: 'JKSSB FAA Mock Test Online Free: 120 Questions CBT Exam Simulator',
-    description:
-      'Attempt a JKSSB FAA mock test online free with our JKSSB mock test 120 questions CBT simulator and -0.25 marking. Start your free exam now!',
+    title: KEYWORD_MAP['/jkssb-faa-mock-test'].title,
+    h1: KEYWORD_MAP['/jkssb-faa-mock-test'].h1,
+    description: KEYWORD_MAP['/jkssb-faa-mock-test'].description,
   },
   flip: {
     path: '/flashcards',
-    title: 'JKSSB Flashcards Online Free | Spaced Repetition Decks',
-    h1: 'JKSSB Spaced Repetition Flashcards & Active Recall Study Decks',
-    description:
-      'Revise 6,290+ JKSSB account assistant practice questions using 5-box Leitner spaced repetition flashcards. Start free flashcard review now!',
+    title: KEYWORD_MAP['/flashcards'].title,
+    h1: KEYWORD_MAP['/flashcards'].h1,
+    description: KEYWORD_MAP['/flashcards'].description,
   },
   speed: {
     path: '/speed-rush',
@@ -243,31 +253,51 @@ export const MODE_SEO_MAP: Record<Exclude<StudyMode, 'quiz'>, { path: string; le
   },
   current_affairs: {
     path: '/current-affairs',
-    title: 'Chinar Current Affairs MCQ Bank | J&K, National & Global MCQs',
-    h1: 'Chinar Current Affairs 2-Tier MCQ Bank (J&K, India & World)',
-    description:
-      'Practice 2-tier filtered Current Affairs MCQs for JKSSB, JKPSC & UPSC covering J&K UT Schemes, Infrastructure, National Policies, ISRO, and Global Summits.',
+    legacyPaths: ['/jk-current-affairs', '/jkssb-current-affairs', '/jammu-kashmir-current-affairs'],
+    title: KEYWORD_MAP['/current-affairs'].title,
+    h1: KEYWORD_MAP['/current-affairs'].h1,
+    description: KEYWORD_MAP['/current-affairs'].description,
   },
   calculator: {
     path: '/jkssb-negative-marking-calculator',
-    title: 'JKSSB Negative Marking & Cutoff Calculator (-0.25 Marks) | FlashMind',
-    h1: 'JKSSB Negative Marking (-0.25) & Category Cutoff Calculator',
-    description:
-      'Calculate your exact JKSSB net score, -0.25 negative marking deduction, accuracy percentage, and category-wise safe cutoff for FAA, Patwari, JKPSI & Naib Tehsildar.',
+    title: KEYWORD_MAP['/jkssb-negative-marking-calculator'].title,
+    h1: KEYWORD_MAP['/jkssb-negative-marking-calculator'].h1,
+    description: KEYWORD_MAP['/jkssb-negative-marking-calculator'].description,
   },
   typing: {
     path: '/jkssb-typing-test',
-    title: 'JKSSB Junior Assistant Typing Speed Test (35 WPM • 90% Accuracy)',
-    h1: 'JKSSB Junior Assistant Official Typing Speed Test (35 WPM Qualifier)',
-    description:
-      'Practice official JKSSB Junior Assistant typing test passages with live WPM, 90% accuracy check, backspace counter, and 35 WPM qualification scorecard.',
+    title: KEYWORD_MAP['/jkssb-typing-test'].title,
+    h1: KEYWORD_MAP['/jkssb-typing-test'].h1,
+    description: KEYWORD_MAP['/jkssb-typing-test'].description,
   },
 };
 
-export function resolveRouteFromLocation(pathname: string, search: string): { mode: StudyMode; category: CategoryId | 'all' } {
+export function resolveRouteFromLocation(
+  pathname: string,
+  search: string
+): {
+  mode: StudyMode;
+  category: CategoryId | 'all';
+  subTopic?: string;
+  programmaticSlug?: string;
+} {
   const cleanPath = pathname.replace(/\/+$/, '') || '/';
   const params = new URLSearchParams(search);
   const queryTopic = params.get('topic') as CategoryId | null;
+
+  // 1. Check programmatic /questions/:slug routes
+  if (cleanPath.startsWith('/questions/')) {
+    const slug = cleanPath.replace('/questions/', '').trim();
+    const prog = PROGRAMMATIC_QUESTION_ROUTES[slug];
+    if (prog) {
+      return {
+        mode: 'quiz',
+        category: prog.categoryId,
+        subTopic: prog.subTopic,
+        programmaticSlug: prog.slug,
+      };
+    }
+  }
 
   if (cleanPath === '/jkssb-faa-mock-test' || cleanPath === '/mock-tests') {
     return { mode: 'mock', category: 'all' };
@@ -290,7 +320,12 @@ export function resolveRouteFromLocation(pathname: string, search: string): { mo
   if (cleanPath === '/ai-mentor') {
     return { mode: 'chat', category: 'all' };
   }
-  if (cleanPath === '/current-affairs') {
+  if (
+    cleanPath === '/current-affairs' ||
+    cleanPath === '/jk-current-affairs' ||
+    cleanPath === '/jkssb-current-affairs' ||
+    cleanPath === '/jammu-kashmir-current-affairs'
+  ) {
     return { mode: 'current_affairs', category: 'current_affairs' };
   }
   if (cleanPath === '/jkssb-negative-marking-calculator' || cleanPath === '/calculator') {
@@ -325,27 +360,76 @@ export function resolveRouteFromLocation(pathname: string, search: string): { mo
   return { mode: 'quiz', category: 'all' };
 }
 
-export function getCanonicalSEO(mode: StudyMode, category: CategoryId | 'all') {
+export interface CanonicalSEOResult {
+  path: string;
+  canonicalUrl: string;
+  title: string;
+  h1: string;
+  description: string;
+  keywords: string;
+  ogImage: string;
+  lastmod: string;
+  topic: TopicSEOConfig;
+  programmaticRoute?: ProgrammaticQuestionRoute;
+}
+
+export function getCanonicalSEO(
+  mode: StudyMode,
+  category: CategoryId | 'all',
+  programmaticSlug?: string | null
+): CanonicalSEOResult {
+  if (programmaticSlug && PROGRAMMATIC_QUESTION_ROUTES[programmaticSlug]) {
+    const prog = PROGRAMMATIC_QUESTION_ROUTES[programmaticSlug];
+    const baseTopic = TOPIC_SEO_MAP[prog.categoryId] || TOPIC_SEO_MAP.all;
+    return {
+      path: prog.path,
+      canonicalUrl: `${SITE_ORIGIN}${prog.path}`,
+      title: prog.title,
+      h1: prog.h1,
+      description: prog.description,
+      keywords: [prog.primary, ...prog.secondary].join(', '),
+      ogImage: `${SITE_ORIGIN}${prog.ogImage}`,
+      lastmod: prog.lastmod,
+      topic: {
+        ...baseTopic,
+        path: prog.path,
+        title: prog.title,
+        h1: prog.h1,
+        description: prog.description,
+        shortName: prog.subTopic,
+      },
+      programmaticRoute: prog,
+    };
+  }
+
   if (mode !== 'quiz') {
     const modeConfig = MODE_SEO_MAP[mode];
     const baseTopic = TOPIC_SEO_MAP[category] || TOPIC_SEO_MAP.all;
+    const kwEntry = KEYWORD_MAP[modeConfig.path] || KEYWORD_MAP['/'];
     return {
       path: modeConfig.path,
       canonicalUrl: `${SITE_ORIGIN}${modeConfig.path}`,
       title: modeConfig.title,
       h1: modeConfig.h1,
       description: modeConfig.description,
+      keywords: [kwEntry.primary, ...kwEntry.secondary].join(', '),
+      ogImage: `${SITE_ORIGIN}${kwEntry.ogImage}`,
+      lastmod: kwEntry.lastmod || TODAY_ISO_DATE,
       topic: baseTopic,
     };
   }
 
   const topic = TOPIC_SEO_MAP[category] || TOPIC_SEO_MAP.all;
+  const kwEntry = KEYWORD_MAP[topic.path] || KEYWORD_MAP['/'];
   return {
     path: topic.path,
     canonicalUrl: `${SITE_ORIGIN}${topic.path}`,
     title: topic.title,
     h1: topic.h1,
     description: topic.description,
+    keywords: [kwEntry.primary, ...kwEntry.secondary].join(', '),
+    ogImage: `${SITE_ORIGIN}${kwEntry.ogImage}`,
+    lastmod: kwEntry.lastmod || TODAY_ISO_DATE,
     topic,
   };
 }

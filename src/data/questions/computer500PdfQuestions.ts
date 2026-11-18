@@ -2466,16 +2466,6 @@ export const COMPUTER_500_PDF_QUESTIONS: Flashcard[] = [
     difficulty: 'beginner',
   },
   {
-    id: 'comp500-l5-q8',
-    categoryId: 'cs',
-    question: 'Which of the following is not a system software?',
-    answer: 'Google Chrome',
-    options: ['Operating System', 'Compiler', 'Google Chrome', 'Assembler'],
-    explanation: 'Google Chrome is a web browser (application software), whereas Operating Systems, Compilers, and Assemblers are system software.',
-    tip: 'Lecture 5: Computer Software',
-    difficulty: 'beginner',
-  },
-  {
     id: 'comp500-l5-q9',
     categoryId: 'cs',
     question: 'MS Excel is a?',

@@ -578,7 +578,7 @@ export const JKSSB_DEO_2025_PDF_QUESTIONS: Flashcard[] = [
   {
     id: "jkssb-deo-2025-44",
     categoryId: "grammar",
-    question: "Out of the given words, choose the mis-spelt one.",
+    question: "Out of the given four words (Impressive, Immaculate, Imminent, Immitate), choose the mis-spelt one:",
     answer: "Immitate",
     options: ["Impressive", "Immaculate", "Imminent", "Immitate"],
     explanation: "The correct spelling is 'Imitate' (with a single 'm').",
@@ -913,16 +913,6 @@ export const JKSSB_DEO_2025_PDF_QUESTIONS: Flashcard[] = [
     difficulty: "intermediate"
   },
   {
-    id: "jkssb-deo-2025-72",
-    categoryId: "math",
-    question: "Among the five figures labelled (I), (II), (III), (IV), and (V), four share a common characteristic, while one stands out as different. Identify the figure that does not belong to the group.",
-    answer: "III",
-    options: ["V", "IV", "III", "II"],
-    explanation: "In figures I, II, IV, and V, the symbols preserve an exact cyclic corner rotation, whereas in figure III the placement of the cross and circle violates the rotational rule.",
-    tip: "JKSSB Data Entry Operator 2025 (Series A - Q72)",
-    difficulty: "advanced"
-  },
-  {
     id: "jkssb-deo-2025-73",
     categoryId: "math",
     question: "Establishing a Power of Attorney occurs when a legal document is created that grants one person the authority to act on behalf of another. Which of the following situations best illustrates the concept of Establishing a Power of Attorney?",
@@ -996,16 +986,6 @@ export const JKSSB_DEO_2025_PDF_QUESTIONS: Flashcard[] = [
     explanation: "Column-wise pattern: (Row 2)^2 - (Row 1)^2 = Row 3. Col 1: 13^2 - 1^2 = 169 - 1 = 168. Col 2: 11^2 - 2^2 = 121 - 4 = 117. Col 3: 7^2 - 3^2 = 49 - 9 = 40.",
     tip: "JKSSB Data Entry Operator 2025 (Series A - Q78)",
     difficulty: "intermediate"
-  },
-  {
-    id: "jkssb-deo-2025-79",
-    categoryId: "math",
-    question: "Among the five figures labelled (I), (II), (III), (IV), and (V), four share a common characteristic, while one stands out as different. Identify the figure that does not belong to the group.",
-    answer: "II",
-    options: ["IV", "III", "II", "I"],
-    explanation: "Examining the clockwise numerical sequence across the 4 quadrant sectors, figure (II) has inverted polarity compared to the standard pattern shared by the other four.",
-    tip: "JKSSB Data Entry Operator 2025 (Series A - Q79)",
-    difficulty: "advanced"
   },
   {
     id: "jkssb-deo-2025-80",
