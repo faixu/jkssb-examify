@@ -50,9 +50,9 @@ export const KEYWORD_MAP: Record<string, RouteKeywordEntry> = {
     primary: 'JKSSB mock test free',
     secondary: ['JKSSB online test series 2026', 'JKSSB practice quiz', 'JKSSB CBT exam simulator'],
     h1: 'Free JKSSB Mock Tests & 6,290+ Solved Practice Questions (2026)',
-    title: 'JKSSB Mock Test Free 2026 — 6,290+ Solved MCQs & CBT Simulator | FlashMind',
+    title: 'FlashMind ExamPrep — Free JKSSB Mock Tests & 6,290+ Solved MCQs (2026)',
     description:
-      'Attempt a JKSSB mock test free with 6,290+ solved MCQs, full-length 120-question CBT exams, -0.25 negative marking analytics, and daily J&K Current Affairs.',
+      'Practice free JKSSB CBT mock tests with 6,290+ solved MCQs, -0.25 negative marking analytics, J&K Current Affairs, cutoff calculator, and photo resizer.',
     ogImage: '/assets/og/home.svg',
     lastmod: TODAY_ISO_DATE,
     questionCount: 6290,

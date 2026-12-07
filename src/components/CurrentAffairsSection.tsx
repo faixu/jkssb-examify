@@ -222,37 +222,35 @@ export const CurrentAffairsSection: React.FC = () => {
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto px-3 sm:px-6 py-6 space-y-6">
-      {/* Hero Banner with Chinar Branding */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950/60 to-slate-900 border border-indigo-500/30 p-5 sm:p-7 shadow-2xl">
-        <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-gradient-to-br from-amber-500/10 via-indigo-500/10 to-transparent blur-3xl pointer-events-none" />
-
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div className="container-layout py-6 space-y-6">
+      {/* Header Banner */}
+      <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 sm:p-6">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">
-              <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              <span>JK Current Affairs &amp; JKSSB Current Affairs 2026 • Chinar Portal</span>
+            <div className="text-xs font-semibold uppercase tracking-wider text-[#1D4ED8] flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>JK Current Affairs &amp; JKSSB Current Affairs 2026</span>
             </div>
-            <h1 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white tracking-tight">
-              JK Current Affairs &amp; JKSSB Current Affairs 2026{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 via-sky-400 to-pink-400">
-                MCQ Bank
-              </span>
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-              Daily &amp; monthly <strong>Jammu and Kashmir Current Affairs</strong>, <strong>JKSSB Current Affairs</strong>, National flagship policies, ISRO/DRDO science &amp; technology, and World events curated for JKSSB FAA, Patwari, JKPSI Sub-Inspector, Junior Assistant, JKPSC, and UPSC exams.
+            <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
+              JK Current Affairs &amp; JKSSB Current Affairs 2026 MCQ Bank
+            </h2>
+            <p className="text-xs sm:text-sm text-[#475569] max-w-2xl leading-relaxed">
+              Daily &amp; monthly <strong className="text-[#0F172A]">Jammu and Kashmir Current Affairs</strong>,{' '}
+              <strong className="text-[#0F172A]">JKSSB Current Affairs</strong>, National flagship policies, ISRO/DRDO science &amp; technology, and World events curated for JKSSB FAA, Patwari, JKPSI Sub-Inspector, Junior Assistant, JKPSC, and UPSC exams.
             </p>
           </div>
 
           {/* Quick Metrics Bar */}
-          <div className="flex items-center gap-2 sm:gap-3 bg-slate-950/80 p-3 rounded-2xl border border-slate-800 shrink-0 self-start md:self-auto">
-            <div className="text-center px-3 border-r border-slate-800">
-              <div className="text-xs text-slate-400 font-medium">Available</div>
-              <div className="text-base sm:text-lg font-black text-indigo-400">{filteredMCQs.length} MCQs</div>
+          <div className="flex items-center gap-3 bg-[#FFFFFF] p-3 rounded-lg border border-[#E2E8F0] shrink-0 self-start md:self-auto">
+            <div className="text-center px-3 border-r border-[#E2E8F0]">
+              <div className="text-[11px] text-[#475569] font-medium">Available</div>
+              <div className="text-base sm:text-lg font-bold text-[#1D4ED8] tabular-nums">
+                {filteredMCQs.length} MCQs
+              </div>
             </div>
             <div className="text-center px-3">
-              <div className="text-xs text-slate-400 font-medium">Attempted</div>
-              <div className="text-base sm:text-lg font-black text-emerald-400">
+              <div className="text-[11px] text-[#475569] font-medium">Attempted</div>
+              <div className="text-base sm:text-lg font-bold text-[#15803D] tabular-nums">
                 {Object.keys(userAnswers).filter((id) => filteredMCQs.some((m) => m.id === id)).length}
               </div>
             </div>
@@ -261,17 +259,17 @@ export const CurrentAffairsSection: React.FC = () => {
       </div>
 
       {/* 2-Tier Dynamic Filtering Control Card */}
-      <div className="bg-slate-900/90 rounded-2xl border border-slate-800 p-4 sm:p-5 space-y-4 shadow-xl backdrop-blur-md">
-        <div className="flex items-center justify-between pb-3 border-b border-slate-800">
-          <div className="flex items-center gap-2 text-white font-bold text-sm sm:text-base">
-            <SlidersHorizontal className="w-4 h-4 text-indigo-400" />
+      <div className="bg-[#FFFFFF] rounded-xl border border-[#E2E8F0] p-4 sm:p-5 space-y-4">
+        <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
+          <div className="flex items-center gap-2 text-[#0F172A] font-semibold text-sm sm:text-base">
+            <SlidersHorizontal className="w-4 h-4 text-[#1D4ED8]" />
             <span>Multi-Tier Category &amp; Topic Filter</span>
           </div>
 
           {(selectedTopic !== 'all' || selectedEdition !== 'all' || searchQuery || selectedExamTag !== 'all' || showOnlyBookmarked) && (
             <button
               onClick={handleResetFilters}
-              className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-indigo-400 transition cursor-pointer font-medium"
+              className="inline-flex items-center gap-1.5 text-xs text-[#475569] hover:text-[#1D4ED8] transition cursor-pointer font-medium"
               title="Reset all filters to default"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -282,13 +280,13 @@ export const CurrentAffairsSection: React.FC = () => {
 
         {/* Question Edition Filter Bar */}
         <div className="flex items-center gap-2 overflow-x-auto pb-1 text-xs">
-          <span className="text-slate-400 font-medium shrink-0">Collection:</span>
+          <span className="text-[#475569] font-medium shrink-0">Collection:</span>
           <button
             onClick={() => setSelectedEdition('all')}
             className={`px-3 py-1.5 rounded-lg font-semibold whitespace-nowrap transition cursor-pointer border ${
               selectedEdition === 'all'
-                ? 'bg-indigo-600/30 text-indigo-300 border-indigo-500/50'
-                : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-white'
+                ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
+                : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:text-[#0F172A] hover:border-[#CBD5E1]'
             }`}
           >
             All Questions (Master Bank)
@@ -297,19 +295,19 @@ export const CurrentAffairsSection: React.FC = () => {
             onClick={() => setSelectedEdition('jan_to_sept_2026')}
             className={`px-3 py-1.5 rounded-lg font-semibold whitespace-nowrap transition cursor-pointer border flex items-center gap-1.5 ${
               selectedEdition === 'jan_to_sept_2026'
-                ? 'bg-gradient-to-r from-amber-500/25 to-indigo-500/25 text-amber-300 border-amber-500/60 shadow-sm'
-                : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-amber-300'
+                ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
+                : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:text-[#0F172A] hover:border-[#CBD5E1]'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+            <Sparkles className="w-3.5 h-3.5 shrink-0" />
             <span>Jan – Sept 2026 Special (167 MCQs)</span>
           </button>
           <button
             onClick={() => setSelectedEdition('high_yield')}
             className={`px-3 py-1.5 rounded-lg font-semibold whitespace-nowrap transition cursor-pointer border ${
               selectedEdition === 'high_yield'
-                ? 'bg-sky-600/30 text-sky-300 border-sky-500/50'
-                : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-white'
+                ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
+                : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:text-[#0F172A] hover:border-[#CBD5E1]'
             }`}
           >
             High-Yield Focus
@@ -320,12 +318,12 @@ export const CurrentAffairsSection: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Dropdown 1: Main Category (Tier 1) */}
           <div className="space-y-1.5">
-            <label className="flex items-center justify-between text-xs font-bold text-slate-300">
+            <label className="flex items-center justify-between text-xs font-semibold text-[#0F172A]">
               <span className="flex items-center gap-1.5">
-                <span className="flex items-center justify-center w-4 h-4 rounded-full bg-indigo-600 text-white text-[10px]">1</span>
+                <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#1D4ED8] text-white text-[10px] tabular-nums">1</span>
                 Primary Category (Tier 1)
               </span>
-              <span className="text-[10px] text-slate-400">3 Major Spheres</span>
+              <span className="text-[11px] text-[#475569]">3 Major Spheres</span>
             </label>
 
             <div className="relative">
@@ -333,32 +331,32 @@ export const CurrentAffairsSection: React.FC = () => {
                 aria-label="Select Primary Current Affairs Category"
                 value={selectedCategory}
                 onChange={(e) => handleCategoryChange(e.target.value as CACategoryId)}
-                className="w-full appearance-none rounded-xl bg-slate-950 border border-slate-700/80 hover:border-indigo-500/60 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-white px-3.5 py-3 pr-10 text-xs sm:text-sm font-semibold transition cursor-pointer shadow-inner"
+                className="w-full appearance-none rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#CBD5E1] focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 text-[#0F172A] px-3.5 py-2.5 pr-10 text-xs sm:text-sm font-medium transition cursor-pointer"
               >
                 {CA_CATEGORIES.map((cat) => (
-                  <option key={cat.id} value={cat.id} className="bg-slate-950 text-white py-2">
+                  <option key={cat.id} value={cat.id}>
                     {cat.name}
                   </option>
                 ))}
               </select>
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-400">
+              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-[#475569]">
                 <ChevronDown className="w-4 h-4" />
               </div>
             </div>
-            <p className="text-[11px] text-slate-400 flex items-center gap-1">
-              {renderCategoryIcon(selectedCategory, 'w-3 h-3 text-indigo-400 shrink-0')}
+            <p className="text-[11px] text-[#475569] flex items-center gap-1">
+              {renderCategoryIcon(selectedCategory, 'w-3 h-3 text-[#1D4ED8] shrink-0')}
               <span className="truncate">{currentCategoryMeta.description}</span>
             </p>
           </div>
 
           {/* Dropdown 2: Dynamic Subcategory / Topic Menu (Tier 2) */}
           <div className="space-y-1.5">
-            <label className="flex items-center justify-between text-xs font-bold text-slate-300">
+            <label className="flex items-center justify-between text-xs font-semibold text-[#0F172A]">
               <span className="flex items-center gap-1.5">
-                <span className="flex items-center justify-center w-4 h-4 rounded-full bg-sky-600 text-white text-[10px]">2</span>
+                <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#0F172A] text-white text-[10px] tabular-nums">2</span>
                 Subcategory / Specific Topic (Tier 2)
               </span>
-              <span className="text-[10px] text-sky-400 font-mono font-medium">Dynamic Menu</span>
+              <span className="text-[11px] text-[#475569] font-mono">Dynamic Menu</span>
             </label>
 
             <div className="relative">
@@ -366,22 +364,22 @@ export const CurrentAffairsSection: React.FC = () => {
                 aria-label="Select Current Affairs Topic or Subcategory"
                 value={selectedTopic}
                 onChange={(e) => handleTopicChange(e.target.value)}
-                className="w-full appearance-none rounded-xl bg-slate-950 border border-slate-700/80 hover:border-sky-500/60 focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20 text-white px-3.5 py-3 pr-10 text-xs sm:text-sm font-semibold transition cursor-pointer shadow-inner"
+                className="w-full appearance-none rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#CBD5E1] focus:border-[#1D4ED8] focus:ring-2 focus:ring-[#1D4ED8]/15 text-[#0F172A] px-3.5 py-2.5 pr-10 text-xs sm:text-sm font-medium transition cursor-pointer"
               >
-                <option value="all" className="bg-slate-950 text-indigo-300 font-bold py-2">
+                <option value="all">
                   All Topics / Subcategories ({availableTopics.length} available)
                 </option>
                 {availableTopics.map((topic) => (
-                  <option key={topic} value={topic} className="bg-slate-950 text-white py-2">
+                  <option key={topic} value={topic}>
                     {topic}
                   </option>
                 ))}
               </select>
-              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-slate-400">
+              <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-[#475569]">
                 <ChevronDown className="w-4 h-4" />
               </div>
             </div>
-            <p className="text-[11px] text-slate-400">
+            <p className="text-[11px] text-[#475569]">
               {selectedTopic === 'all'
                 ? `Browsing all ${availableTopics.length} subcategories in ${currentCategoryMeta.shortName}`
                 : `Focused on: ${selectedTopic}`}
@@ -389,29 +387,29 @@ export const CurrentAffairsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Secondary Filter Row: Search & Exam Tag pills */}
+        {/* Secondary Filter Row: Search & Exam Tag filters */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
           {/* Keyword Search Input */}
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#475569] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by scheme, bridge, summit, or key terms..."
-              className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition"
+              className="w-full bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg pl-10 pr-4 py-2 text-xs sm:text-sm text-[#0F172A] placeholder-[#64748B] focus:outline-none focus:border-[#1D4ED8] transition"
             />
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#475569] hover:text-[#0F172A] text-xs cursor-pointer"
               >
                 ✕
               </button>
             )}
           </div>
 
-          {/* Exam Tag Quick Filter Pills */}
+          {/* Exam Tag Quick Filter Buttons */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 shrink-0">
             {['all', 'JKSSB', 'UPSC', 'SSC CGL', 'JKPSC'].map((tag) => (
               <button
@@ -419,8 +417,8 @@ export const CurrentAffairsSection: React.FC = () => {
                 onClick={() => setSelectedExamTag(tag)}
                 className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer border ${
                   selectedExamTag === tag
-                    ? 'bg-indigo-600 text-white border-indigo-400 shadow-sm'
-                    : 'bg-slate-950/80 text-slate-400 border-slate-800 hover:text-white hover:bg-slate-800'
+                    ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
+                    : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:text-[#0F172A] hover:border-[#CBD5E1]'
                 }`}
               >
                 {tag === 'all' ? 'All Exams' : tag}
@@ -432,38 +430,37 @@ export const CurrentAffairsSection: React.FC = () => {
               onClick={() => setShowOnlyBookmarked((prev) => !prev)}
               className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 whitespace-nowrap transition cursor-pointer border ${
                 showOnlyBookmarked
-                  ? 'bg-amber-500/20 text-amber-300 border-amber-400 shadow-sm'
-                  : 'bg-slate-950/80 text-slate-400 border-slate-800 hover:text-amber-300 hover:bg-slate-800'
+                  ? 'bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]'
+                  : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:text-[#0F172A] hover:border-[#CBD5E1]'
               }`}
               title="Show only bookmarked questions"
             >
-              <Bookmark className={`w-3.5 h-3.5 ${showOnlyBookmarked ? 'fill-amber-400 text-amber-400' : ''}`} />
-              <span>Saved ({bookmarkedIds.size})</span>
+              <Bookmark className={`w-3.5 h-3.5 ${showOnlyBookmarked ? 'fill-[#D97706] text-[#D97706]' : ''}`} />
+              <span className="tabular-nums">Saved ({bookmarkedIds.size})</span>
             </button>
           </div>
         </div>
       </div>
 
       {/* Active Results Status Bar */}
-      <div className="flex items-center justify-between text-xs text-slate-400 px-1">
-        <div className="flex items-center gap-2">
-          <span className="font-semibold text-white">
+      <div className="flex items-center justify-between text-xs text-[#475569] px-1">
+        <div className="flex items-center gap-2 flex-wrap">
+          <span className="font-semibold text-[#0F172A] tabular-nums">
             {filteredMCQs.length} Question{filteredMCQs.length === 1 ? '' : 's'} Found
           </span>
-          <span>•</span>
-          <span className="capitalize">{currentCategoryMeta.name}</span>
+          <span>·</span>
+          <span>{currentCategoryMeta.name}</span>
           {selectedTopic !== 'all' && (
             <>
               <span>/</span>
-              <span className="text-sky-300 font-medium truncate max-w-xs">{selectedTopic}</span>
+              <span className="text-[#1D4ED8] font-medium truncate max-w-xs">{selectedTopic}</span>
             </>
           )}
         </div>
 
         {filteredMCQs.length > 0 && (
-          <div className="hidden sm:flex items-center gap-2">
-            <span className="text-slate-500">Instant Recall Mode</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+          <div className="hidden sm:flex items-center gap-1.5 text-[#475569]">
+            <span>Instant Recall Mode</span>
           </div>
         )}
       </div>
@@ -484,14 +481,14 @@ export const CurrentAffairsSection: React.FC = () => {
 
       {/* Loading Skeleton Transition */}
       {isLoading ? (
-        <div className="space-y-4 min-h-[420px] animate-pulse">
+        <div className="space-y-4 min-h-[420px]">
           {[1, 2, 3].map((n) => (
-            <div key={n} className="rounded-2xl bg-slate-900/60 border border-slate-800 p-5 space-y-3">
-              <div className="h-4 bg-slate-800 rounded w-1/4" />
-              <div className="h-6 bg-slate-800 rounded w-3/4" />
+            <div key={n} className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 space-y-3">
+              <div className="h-4 bg-[#E2E8F0] rounded w-1/4" />
+              <div className="h-6 bg-[#E2E8F0] rounded w-3/4" />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                 {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="h-12 bg-slate-800/80 rounded-xl" />
+                  <div key={i} className="h-12 bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg" />
                 ))}
               </div>
             </div>
@@ -499,19 +496,19 @@ export const CurrentAffairsSection: React.FC = () => {
         </div>
       ) : filteredMCQs.length === 0 ? (
         /* Empty State */
-        <div className="rounded-2xl bg-slate-900 border border-slate-800 p-8 text-center space-y-4">
-          <div className="w-12 h-12 mx-auto rounded-2xl bg-slate-800 flex items-center justify-center text-slate-400">
+        <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-8 text-center space-y-4">
+          <div className="w-12 h-12 mx-auto rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] flex items-center justify-center text-[#475569]">
             <HelpCircle className="w-6 h-6" />
           </div>
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-white">No MCQs Match Your Current Filters</h3>
-            <p className="text-xs text-slate-400 max-w-md mx-auto">
+            <h3 className="text-base font-bold text-[#0F172A]">No MCQs Match Your Current Filters</h3>
+            <p className="text-xs text-[#475569] max-w-md mx-auto">
               We couldn&apos;t find any questions under &quot;{selectedTopic}&quot; matching your search criteria.
             </p>
           </div>
           <button
             onClick={handleResetFilters}
-            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition cursor-pointer"
+            className="btn-primary text-xs"
           >
             Reset Filters &amp; View All
           </button>
@@ -530,29 +527,29 @@ export const CurrentAffairsSection: React.FC = () => {
             return (
               <div
                 key={mcq.id}
-                className={`rounded-2xl border transition-all duration-200 bg-slate-900/95 overflow-hidden shadow-lg ${
+                className={`rounded-xl border transition bg-[#FFFFFF] overflow-hidden ${
                   hasAnswered
                     ? isCorrect
-                      ? 'border-emerald-500/40 shadow-emerald-500/5'
-                      : 'border-rose-500/40 shadow-rose-500/5'
-                    : 'border-slate-800 hover:border-slate-700'
+                      ? 'border-[#15803D]'
+                      : 'border-[#B91C1C]'
+                    : 'border-[#E2E8F0]'
                 }`}
               >
-                {/* Question Header: Badges & Bookmark */}
-                <div className="p-4 sm:p-5 border-b border-slate-800/70 flex flex-wrap items-center justify-between gap-2 bg-slate-950/40">
+                {/* Question Header: Meta & Bookmark */}
+                <div className="px-4 sm:px-5 py-3 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 bg-[#F8FAFC]">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="flex items-center justify-center w-6 h-6 rounded-lg bg-indigo-600/30 text-indigo-300 font-mono text-xs font-bold border border-indigo-500/30">
+                    <span className="inline-flex items-center justify-center px-2 py-0.5 rounded bg-[#EFF6FF] text-[#1D4ED8] font-mono text-xs font-semibold border border-[#BFDBFE] tabular-nums">
                       Q{idx + 1}
                     </span>
 
-                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700/70">
+                    <span className="text-xs font-medium text-[#475569]">
                       {mcq.topic}
                     </span>
 
                     {mcq.examTags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800/50"
+                        className="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[#FFFFFF] text-[#475569] border border-[#E2E8F0]"
                       >
                         {tag}
                       </span>
@@ -560,7 +557,7 @@ export const CurrentAffairsSection: React.FC = () => {
                   </div>
 
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-[11px] text-slate-400 flex items-center gap-1 font-mono">
+                    <span className="text-[11px] text-[#475569] flex items-center gap-1 font-mono tabular-nums">
                       <Calendar className="w-3 h-3" />
                       {new Date(mcq.date).toLocaleDateString('en-US', {
                         month: 'short',
@@ -582,46 +579,43 @@ export const CurrentAffairsSection: React.FC = () => {
                       onClick={() => toggleBookmark(mcq.id)}
                       className={`p-1.5 rounded-lg border transition cursor-pointer ${
                         isBookmarked
-                          ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-                          : 'text-slate-400 hover:text-white border-slate-800 hover:bg-slate-800'
+                          ? 'bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]'
+                          : 'bg-[#FFFFFF] text-[#475569] hover:text-[#0F172A] border-[#E2E8F0] hover:border-[#CBD5E1]'
                       }`}
                       title={isBookmarked ? 'Remove bookmark' : 'Bookmark this question'}
                     >
-                      <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-amber-400' : ''}`} />
+                      <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-[#D97706]' : ''}`} />
                     </button>
                   </div>
                 </div>
 
                 {/* Question Body */}
                 <div className="p-4 sm:p-5 space-y-4">
-                  <h3 className="text-sm sm:text-base font-bold text-white leading-relaxed">
+                  <h3 className="text-sm sm:text-base font-semibold text-[#0F172A] leading-relaxed">
                     {mcq.question}
                   </h3>
 
                   {/* 4 Interactive Options (A, B, C, D) */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {mcq.options.map((option, optIdx) => {
-                      const letter = String.fromCharCode(65 + optIdx); // 'A', 'B', 'C', 'D'
+                      const letter = String.fromCharCode(65 + optIdx);
                       const isSelected = userAnswerIndex === optIdx;
                       const isThisCorrect = optIdx === mcq.correctOptionIndex;
 
-                      // Style resolution
                       let optionClasses =
-                        'relative flex items-center gap-3 p-3 sm:p-3.5 rounded-xl border text-left text-xs sm:text-sm font-medium transition cursor-pointer select-none ';
+                        'relative flex items-center gap-3 p-3 sm:p-3.5 rounded-lg border text-left text-xs sm:text-sm font-medium transition cursor-pointer select-none ';
 
                       if (isRevealed || hasAnswered) {
                         if (isThisCorrect) {
-                          optionClasses +=
-                            'bg-emerald-950/60 border-emerald-500 text-emerald-100 shadow-sm shadow-emerald-500/20';
+                          optionClasses += 'bg-[#F0FDF4] border-[#15803D] text-[#14532D]';
                         } else if (isSelected) {
-                          optionClasses +=
-                            'bg-rose-950/60 border-rose-500 text-rose-100 shadow-sm shadow-rose-500/20';
+                          optionClasses += 'bg-[#FEF2F2] border-[#B91C1C] text-[#7F1D1D]';
                         } else {
-                          optionClasses += 'bg-slate-950/50 border-slate-800/80 text-slate-400 opacity-75';
+                          optionClasses += 'bg-[#F8FAFC] border-[#E2E8F0] text-[#64748B]';
                         }
                       } else {
                         optionClasses +=
-                          'bg-slate-950/80 hover:bg-slate-800 border-slate-800 hover:border-indigo-500/50 text-slate-200 active:scale-[0.99]';
+                          'bg-[#FFFFFF] hover:bg-[#F8FAFC] border-[#E2E8F0] hover:border-[#CBD5E1] text-[#0F172A]';
                       }
 
                       return (
@@ -632,28 +626,33 @@ export const CurrentAffairsSection: React.FC = () => {
                           className={optionClasses}
                         >
                           <span
-                            className={`flex items-center justify-center w-6 h-6 rounded-lg text-xs font-bold font-mono shrink-0 transition ${
+                            className={`flex items-center justify-center w-6 h-6 rounded text-xs font-bold font-mono shrink-0 ${
                               isRevealed || hasAnswered
                                 ? isThisCorrect
-                                ? 'bg-emerald-500 text-slate-950 font-black'
-                                : isSelected
-                                ? 'bg-rose-500 text-white font-black'
-                                : 'bg-slate-800 text-slate-400'
-                                : 'bg-slate-800 group-hover:bg-indigo-600 text-slate-300 group-hover:text-white'
+                                  ? 'bg-[#15803D] text-white'
+                                  : isSelected
+                                  ? 'bg-[#B91C1C] text-white'
+                                  : 'bg-[#E2E8F0] text-[#64748B]'
+                                : 'bg-[#F1F5F9] text-[#475569]'
                             }`}
                           >
                             {letter}
                           </span>
 
-                          <span className="flex-1 leading-snug">{option}</span>
+                          <span className="flex-1 leading-relaxed">{option}</span>
 
-                          {/* Status Icon */}
                           {(isRevealed || hasAnswered) && (
-                            <span className="shrink-0">
+                            <span className="shrink-0 flex items-center gap-1 text-[11px] font-semibold">
                               {isThisCorrect ? (
-                                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                                <>
+                                  <CheckCircle2 className="w-4 h-4 text-[#15803D]" />
+                                  <span className="text-[#15803D] hidden sm:inline">Correct</span>
+                                </>
                               ) : isSelected ? (
-                                <XCircle className="w-4 h-4 text-rose-400" />
+                                <>
+                                  <XCircle className="w-4 h-4 text-[#B91C1C]" />
+                                  <span className="text-[#B91C1C] hidden sm:inline">Incorrect</span>
+                                </>
                               ) : null}
                             </span>
                           )}
@@ -663,20 +662,20 @@ export const CurrentAffairsSection: React.FC = () => {
                   </div>
 
                   {/* Action Bar (Reveal Answer & Toggle Explanation) */}
-                  <div className="flex items-center justify-between pt-2 border-t border-slate-800/60 text-xs">
+                  <div className="flex items-center justify-between pt-3 border-t border-[#E2E8F0] text-xs">
                     <button
                       type="button"
                       onClick={() => toggleRevealAnswer(mcq.id)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-800 text-slate-300 hover:text-white transition cursor-pointer font-semibold"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#F8FAFC] hover:bg-[#F1F5F9] border border-[#E2E8F0] text-[#0F172A] transition cursor-pointer font-semibold"
                     >
                       {isRevealed ? (
                         <>
-                          <EyeOff className="w-3.5 h-3.5 text-indigo-400" />
+                          <EyeOff className="w-3.5 h-3.5 text-[#1D4ED8]" />
                           <span>Hide Answer</span>
                         </>
                       ) : (
                         <>
-                          <Eye className="w-3.5 h-3.5 text-indigo-400" />
+                          <Eye className="w-3.5 h-3.5 text-[#1D4ED8]" />
                           <span>Reveal Answer</span>
                         </>
                       )}
@@ -686,11 +685,11 @@ export const CurrentAffairsSection: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => toggleExplanation(mcq.id)}
-                        className="inline-flex items-center gap-1 text-indigo-400 hover:text-indigo-300 font-semibold transition cursor-pointer"
+                        className="inline-flex items-center gap-1 text-[#1D4ED8] hover:underline font-semibold transition cursor-pointer"
                       >
                         <span>{isExplanationExpanded ? 'Collapse Analysis' : 'Read Detailed Notes'}</span>
                         <ChevronDown
-                          className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                          className={`w-3.5 h-3.5 transition-transform duration-150 ${
                             isExplanationExpanded ? 'rotate-180' : ''
                           }`}
                         />
@@ -700,15 +699,15 @@ export const CurrentAffairsSection: React.FC = () => {
 
                   {/* Collapsible Detailed Explanation Accordion */}
                   {isRevealed && isExplanationExpanded && (
-                    <div className="mt-3 p-4 rounded-xl bg-indigo-950/30 border border-indigo-500/30 space-y-2 animate-in fade-in duration-200">
-                      <div className="flex items-center gap-2 text-indigo-300 font-bold text-xs uppercase tracking-wider">
+                    <div className="mt-2 p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">
+                      <div className="flex items-center gap-2 text-[#1D4ED8] font-semibold text-xs uppercase tracking-wider">
                         <BookOpen className="w-3.5 h-3.5" />
                         <span>Exam Explanation &amp; Key Takeaway</span>
                       </div>
-                      <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#0F172A] leading-relaxed">
                         {mcq.explanation}
                       </p>
-                      <div className="flex items-center justify-between pt-1 text-[11px] text-slate-400 font-mono">
+                      <div className="flex items-center justify-between pt-1 text-[11px] text-[#475569] font-mono">
                         <span>Correct Choice: Option {String.fromCharCode(65 + mcq.correctOptionIndex)}</span>
                         <span>Official Syllabus Aligned</span>
                       </div>
@@ -724,67 +723,63 @@ export const CurrentAffairsSection: React.FC = () => {
       {/* Authoritative SEO Content Hub: JK Current Affairs & JKSSB Current Affairs 2026 Digest & FAQs */}
       <section
         aria-label="JK Current Affairs and JKSSB Current Affairs 2026 Study Guide"
-        className="mt-8 rounded-3xl bg-slate-900/90 border border-slate-800 p-5 sm:p-7 space-y-6 text-slate-200 shadow-xl"
+        className="mt-8 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 sm:p-7 space-y-6"
       >
-        <div className="space-y-2 border-b border-slate-800 pb-4">
-          <h2 className="text-base sm:text-xl font-extrabold text-white">
+        <div className="space-y-2 border-b border-[#E2E8F0] pb-4">
+          <h2 className="text-base sm:text-xl font-bold text-[#0F172A]">
             JK Current Affairs 2026 &amp; JKSSB Current Affairs: Complete Jammu &amp; Kashmir Exam Guide
           </h2>
-          <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            Whether you are preparing for <strong>JKSSB Finance Account Assistant (FAA)</strong>, <strong>Patwari</strong>, <strong>JKPSI Sub-Inspector (Home Department)</strong>, <strong>Junior Assistant</strong>, <strong>Naib Tehsildar</strong>, or <strong>JKPSC KAS</strong>, mastering <strong>JK Current Affairs</strong> and <strong>National &amp; International Current Affairs</strong> accounts for 20% to 30% of the General Knowledge section.
+          <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+            Whether you are preparing for <strong className="text-[#0F172A]">JKSSB Finance Account Assistant (FAA)</strong>, <strong className="text-[#0F172A]">Patwari</strong>, <strong className="text-[#0F172A]">JKPSI Sub-Inspector (Home Department)</strong>, <strong className="text-[#0F172A]">Junior Assistant</strong>, <strong className="text-[#0F172A]">Naib Tehsildar</strong>, or <strong className="text-[#0F172A]">JKPSC KAS</strong>, mastering <strong className="text-[#0F172A]">JK Current Affairs</strong> and <strong className="text-[#0F172A]">National &amp; International Current Affairs</strong> accounts for 20% to 30% of the General Knowledge section.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
-            <h3 className="text-xs sm:text-sm font-bold text-indigo-400">
+          <div className="p-4 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] space-y-2">
+            <h3 className="text-xs sm:text-sm font-bold text-[#0F172A]">
               1. J&amp;K GI Tags &amp; Heritage (JK Current Affairs)
             </h3>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              Covers all Geographical Indication (GI) tags of Jammu and Kashmir UT including <strong>Basohli Painting</strong> (Kathua), <strong>Basohli Pashmina</strong>, <strong>Bhaderwah Rajmash</strong> (Doda), <strong>Ramban Sulai Honey</strong>, <strong>Ramban Anardana</strong>, <strong>Mushqbudji Rice</strong> (Anantnag), <strong>Udhampur Kaladi</strong>, and <strong>Kashmir Saffron</strong>.
+            <p className="text-xs text-[#475569] leading-relaxed">
+              Covers all Geographical Indication (GI) tags of Jammu and Kashmir UT including <strong className="text-[#0F172A]">Basohli Painting</strong> (Kathua), <strong className="text-[#0F172A]">Basohli Pashmina</strong>, <strong className="text-[#0F172A]">Bhaderwah Rajmash</strong> (Doda), <strong className="text-[#0F172A]">Ramban Sulai Honey</strong>, <strong className="text-[#0F172A]">Ramban Anardana</strong>, <strong className="text-[#0F172A]">Mushqbudji Rice</strong> (Anantnag), <strong className="text-[#0F172A]">Udhampur Kaladi</strong>, and <strong className="text-[#0F172A]">Kashmir Saffron</strong>.
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
-            <h3 className="text-xs sm:text-sm font-bold text-sky-400">
+          <div className="p-4 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] space-y-2">
+            <h3 className="text-xs sm:text-sm font-bold text-[#0F172A]">
               2. J&amp;K Bridges, Tunnels &amp; Hydropower (JKSSB Current Affairs)
             </h3>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              Detailed MCQs on the <strong>World’s Highest Chenab Railway Arch Bridge (359m)</strong>, <strong>Anji Khad Cable-Stayed Rail Bridge</strong>, <strong>Z-Morh (Sonamarg) Tunnel</strong>, <strong>Zojila Tunnel</strong>, USBRL project, and Chenab basin hydroelectric projects (<strong>Ratle 850 MW</strong>, <strong>Pakal Dul 1000 MW</strong>, <strong>Kiru 624 MW</strong>, <strong>Kwar 540 MW</strong>).
+            <p className="text-xs text-[#475569] leading-relaxed">
+              Detailed MCQs on the <strong className="text-[#0F172A]">World’s Highest Chenab Railway Arch Bridge (359m)</strong>, <strong className="text-[#0F172A]">Anji Khad Cable-Stayed Rail Bridge</strong>, <strong className="text-[#0F172A]">Z-Morh (Sonamarg) Tunnel</strong>, <strong className="text-[#0F172A]">Zojila Tunnel</strong>, USBRL project, and Chenab basin hydroelectric projects (<strong className="text-[#0F172A]">Ratle 850 MW</strong>, <strong className="text-[#0F172A]">Pakal Dul 1000 MW</strong>, <strong className="text-[#0F172A]">Kiru 624 MW</strong>, <strong className="text-[#0F172A]">Kwar 540 MW</strong>).
             </p>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-950/80 border border-slate-800 space-y-2">
-            <h3 className="text-xs sm:text-sm font-bold text-emerald-400">
+          <div className="p-4 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] space-y-2">
+            <h3 className="text-xs sm:text-sm font-bold text-[#0F172A]">
               3. J&amp;K UT Schemes, Budget &amp; National Current Affairs
             </h3>
-            <p className="text-xs text-slate-300 leading-relaxed">
-              Covers <strong>Holistic Agriculture Development Programme (HADP)</strong>, <strong>Mission Youth J&amp;K</strong> (Mumkin, Tejaswini, Parvaaz), <strong>J&amp;K UT Budget 2026</strong>, 5 Ramsar Wetlands of J&amp;K, alongside Union Budget, RBI policy rates, ISRO space missions, Padma Awards, and global summits.
+            <p className="text-xs text-[#475569] leading-relaxed">
+              Covers <strong className="text-[#0F172A]">Holistic Agriculture Development Programme (HADP)</strong>, <strong className="text-[#0F172A]">Mission Youth J&amp;K</strong> (Mumkin, Tejaswini, Parvaaz), <strong className="text-[#0F172A]">J&amp;K UT Budget 2026</strong>, 5 Ramsar Wetlands of J&amp;K, alongside Union Budget, RBI policy rates, ISRO space missions, Padma Awards, and global summits.
             </p>
           </div>
         </div>
 
-        <div className="space-y-3 pt-2 border-t border-slate-800">
-          <h3 className="text-sm sm:text-base font-extrabold text-white">
-            Frequently Asked Questions (FAQs) — JK Current Affairs &amp; JKSSB Current Affairs
+        <div className="space-y-3 pt-2 border-t border-[#E2E8F0]">
+          <h3 className="text-sm sm:text-base font-bold text-[#0F172A]">
+            Frequently Asked Questions — JK Current Affairs &amp; JKSSB Current Affairs
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-            <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-1">
-              <h4 className="font-bold text-indigo-300">
-                How many months of JK Current Affairs are required for JKSSB exams in 2026?
-              </h4>
-              <p className="text-slate-300 leading-relaxed">
+            <details className="faq-item" open>
+              <summary>How many months of JK Current Affairs are required for JKSSB exams in 2026?</summary>
+              <p className="mt-2 text-[#475569] leading-relaxed">
                 Aspirants should revise the last 8 to 12 months of Jammu and Kashmir Current Affairs and National Current Affairs, with special focus on our January–September 2026 Special Edition (167+ curated MCQs) and J&amp;K UT high-yield schemes.
               </p>
-            </div>
-            <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-1">
-              <h4 className="font-bold text-indigo-300">
-                Are these JKSSB Current Affairs MCQs updated with official exam explanations?
-              </h4>
-              <p className="text-slate-300 leading-relaxed">
+            </details>
+            <details className="faq-item" open>
+              <summary>Are these JKSSB Current Affairs MCQs updated with official exam explanations?</summary>
+              <p className="mt-2 text-[#475569] leading-relaxed">
                 Yes, every JK Current Affairs and JKSSB Current Affairs question includes 4 CBT options, instant answer verification, and a detailed exam takeaway covering district locations, project capacities, and constitutional/statutory facts.
               </p>
-            </div>
+            </details>
           </div>
         </div>
       </section>

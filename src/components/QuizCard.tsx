@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { ChevronDown, ChevronUp, Bookmark } from 'lucide-react';
 import { CategoryId, Flashcard, UserStats } from '../types';
 import { CATEGORIES, deduplicateFlashcards, fisherYatesShuffle } from '../data/initialDecks';
 import {
@@ -43,6 +44,7 @@ export const QuizCard: React.FC<QuizCardProps> = ({
   const [bookmarkedIds, setBookmarkedIds] = useState<Record<string, boolean>>({});
   const [isQuizComplete, setIsQuizComplete] = useState<boolean>(false);
   const [sessionSize, setSessionSize] = useState<number>(10);
+  const [isMobilePaletteOpen, setIsMobilePaletteOpen] = useState<boolean>(false);
 
   // Sync sub-topic when category or route initialSubTopic changes
   useEffect(() => {
@@ -59,37 +61,50 @@ export const QuizCard: React.FC<QuizCardProps> = ({
     return SYLLABUS_TAXONOMY[activeFaaSubject] || [];
   }, [activeFaaSubject]);
 
-  // Filter pool by category and sub-topic
+  // Dynamically deduplicated full question bank & exact per-subject counts (zero mismatch across dropdowns)
+  const allUniqueCards = useMemo(() => deduplicateFlashcards(cards), [cards]);
+
+  const perCategoryCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const card of allUniqueCards) {
+      counts[card.categoryId] = (counts[card.categoryId] || 0) + 1;
+    }
+    return counts;
+  }, [allUniqueCards]);
+
+  // Category-level pool (before sub-topic refinement)
+  const categoryBasePool = useMemo(() => {
+    if (selectedCategory === 'all') return allUniqueCards;
+    return allUniqueCards.filter((c) => c.categoryId === selectedCategory);
+  }, [allUniqueCards, selectedCategory]);
+
+  // Sub-topic filtered pool
   const filteredPool = useMemo(() => {
-    const base = deduplicateFlashcards(
-      cards.filter((c) => selectedCategory === 'all' || c.categoryId === selectedCategory)
-    );
     if (selectedCategory !== 'all' && selectedCategory !== 'jkpsi' && selectedSubTopic !== 'All Topics') {
-      const subFiltered = base.filter((c) => getFaaTaxonomyTag(c).sub_topic === selectedSubTopic);
+      const subFiltered = categoryBasePool.filter(
+        (c) => getFaaTaxonomyTag(c).sub_topic === selectedSubTopic
+      );
       if (subFiltered.length > 0) return subFiltered;
     }
-    return base;
-  }, [cards, selectedCategory, selectedSubTopic]);
+    return categoryBasePool;
+  }, [categoryBasePool, selectedCategory, selectedSubTopic]);
 
   // Unbiased Fisher-Yates shuffle on load and whenever pool/sessionSize changes
   const [questions, setQuestions] = useState<Flashcard[]>(() =>
     fisherYatesShuffle(filteredPool).slice(0, 10)
   );
 
-  const startFreshSession = useCallback(
-    (poolToUse: Flashcard[], count: number) => {
-      const shuffled = fisherYatesShuffle(poolToUse).slice(0, Math.min(count, poolToUse.length));
-      setQuestions(shuffled);
-      setCurrentIndex(0);
-      setSelectedOption(null);
-      setIsChecked(false);
-      setCorrectCount(0);
-      setWrongCount(0);
-      setAnsweredMap({});
-      setIsQuizComplete(false);
-    },
-    []
-  );
+  const startFreshSession = useCallback((poolToUse: Flashcard[], count: number) => {
+    const shuffled = fisherYatesShuffle(poolToUse).slice(0, Math.min(count, poolToUse.length));
+    setQuestions(shuffled);
+    setCurrentIndex(0);
+    setSelectedOption(null);
+    setIsChecked(false);
+    setCorrectCount(0);
+    setWrongCount(0);
+    setAnsweredMap({});
+    setIsQuizComplete(false);
+  }, []);
 
   useEffect(() => {
     if (filteredPool.length > 0) {
@@ -152,25 +167,61 @@ export const QuizCard: React.FC<QuizCardProps> = ({
   if (!currentCard) {
     return (
       <div className="ui-card text-center py-8">
-        <p className="text-[#94a3b8] text-sm">Loading practice questions...</p>
+        <p className="text-[#475569] text-sm m-0">Loading practice questions…</p>
       </div>
     );
   }
 
   const currentTag = getFaaTaxonomyTag(currentCard);
   const netScore = (correctCount * 1 - wrongCount * 0.25).toFixed(2);
+  const answeredTotal = Object.keys(answeredMap).length;
+
+  const renderPaletteGrid = (closeOnPick = false) => (
+    <div className="grid grid-cols-5 gap-2">
+      {questions.map((q, idx) => {
+        const status = answeredMap[idx];
+        const isCurrent = idx === currentIndex && !isQuizComplete;
+        let btnStyle =
+          'bg-[#FFFFFF] border-[#E2E8F0] text-[#475569] hover:border-[#94A3B8] hover:text-[#0F172A]';
+        if (status === 'correct') {
+          btnStyle = 'bg-[#F0FDF4] border-[#16A34A] text-[#15803D] font-semibold';
+        } else if (status === 'wrong') {
+          btnStyle = 'bg-[#FEF2F2] border-[#DC2626] text-[#B91C1C] font-semibold';
+        }
+        if (isCurrent) {
+          btnStyle += ' ring-2 ring-[#1D4ED8] ring-offset-1 text-[#0F172A] font-semibold';
+        }
+
+        return (
+          <button
+            key={q.id || idx}
+            type="button"
+            onClick={() => {
+              setIsQuizComplete(false);
+              handleJumpToQuestion(idx);
+              if (closeOnPick) setIsMobilePaletteOpen(false);
+            }}
+            aria-label={`Go to Question ${idx + 1}`}
+            className={`h-9 rounded-lg border text-xs font-mono tabular-nums cursor-pointer transition-colors ${btnStyle}`}
+          >
+            {idx + 1}
+          </button>
+        );
+      })}
+    </div>
+  );
 
   return (
-    <div className="space-y-6">
-      {/* 2-Tier Linked Dropdown Selector (Subject -> Sub-Topic) */}
-      <div className="ui-card space-y-3">
+    <div className="space-y-4">
+      {/* Compact 2-Tier Linked Filter Bar (Subject -> Sub-Topic -> Set Length) */}
+      <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-3.5 sm:p-4">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label
               htmlFor="subject-selector"
-              className="block text-xs font-medium text-[#94a3b8] mb-1"
+              className="block text-xs font-semibold text-[#475569] mb-1"
             >
-              1. Select Subject (JKSSB Syllabus)
+              Subject (JKSSB Syllabus)
             </label>
             <select
               id="subject-selector"
@@ -178,34 +229,52 @@ export const QuizCard: React.FC<QuizCardProps> = ({
               onChange={handleSubjectSelectChange}
               className="ui-select"
             >
-              <option value="all">All Subjects (Full Syllabus — 6,290+ MCQs)</option>
-              {SYLLABUS_SUBJECTS.map((subj) => (
-                <option key={subj} value={subj}>
-                  {subj}
-                </option>
-              ))}
-              <option value="jkpsi">JKPSI Sub-Inspector (200 Marks CBT)</option>
-              <option value="current_affairs">J&amp;K &amp; National Current Affairs 2026</option>
-              <option value="history">Indian Freedom Struggle &amp; Modern History</option>
+              <option value="all">
+                All Subjects (Full Syllabus — {allUniqueCards.length.toLocaleString()} MCQs)
+              </option>
+              {SYLLABUS_SUBJECTS.map((subj) => {
+                const catId = SUBJECT_TO_CATEGORY_ID[subj];
+                const cnt = perCategoryCounts[catId] || 0;
+                return (
+                  <option key={subj} value={subj}>
+                    {subj}
+                    {cnt > 0 ? ` (${cnt.toLocaleString()} MCQs)` : ''}
+                  </option>
+                );
+              })}
+              <option value="jkpsi">
+                JKPSI Sub-Inspector (200 Marks CBT)
+                {perCategoryCounts.jkpsi ? ` (${perCategoryCounts.jkpsi.toLocaleString()} MCQs)` : ''}
+              </option>
+              <option value="current_affairs">
+                J&amp;K &amp; National Current Affairs 2026
+                {perCategoryCounts.current_affairs
+                  ? ` (${perCategoryCounts.current_affairs.toLocaleString()} MCQs)`
+                  : ''}
+              </option>
+              <option value="history">
+                Indian Freedom Struggle &amp; Modern History
+                {perCategoryCounts.history ? ` (${perCategoryCounts.history.toLocaleString()} MCQs)` : ''}
+              </option>
             </select>
           </div>
 
           <div>
             <label
               htmlFor="subtopic-selector"
-              className="block text-xs font-medium text-[#94a3b8] mb-1"
+              className="block text-xs font-semibold text-[#475569] mb-1"
             >
-              2. Select Sub-Topic
+              Sub-Topic
             </label>
             <select
               id="subtopic-selector"
               value={selectedSubTopic}
               onChange={(e) => setSelectedSubTopic(e.target.value)}
               disabled={availableSubTopics.length === 0}
-              className="ui-select disabled:opacity-50"
+              className="ui-select disabled:opacity-60 disabled:bg-[#F1F5F9]"
             >
               <option value="All Topics">
-                All Topics ({filteredPool.length.toLocaleString()} MCQs)
+                All Topics ({categoryBasePool.length.toLocaleString()} MCQs)
               </option>
               {availableSubTopics.map((sub) => (
                 <option key={sub} value={sub}>
@@ -218,9 +287,9 @@ export const QuizCard: React.FC<QuizCardProps> = ({
           <div>
             <label
               htmlFor="question-count-selector"
-              className="block text-xs font-medium text-[#94a3b8] mb-1"
+              className="block text-xs font-semibold text-[#475569] mb-1"
             >
-              3. Questions Per Practice Set
+              Questions Per Set
             </label>
             <select
               id="question-count-selector"
@@ -237,38 +306,76 @@ export const QuizCard: React.FC<QuizCardProps> = ({
         </div>
       </div>
 
-      {/* Desktop Two-Column Grid (1fr 300px) for Quiz + Sidebar */}
+      {/* Collapsible Mobile Question Palette Toggle */}
+      <div className="md:hidden bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl overflow-hidden">
+        <button
+          type="button"
+          onClick={() => setIsMobilePaletteOpen((prev) => !prev)}
+          aria-expanded={isMobilePaletteOpen}
+          className="w-full flex items-center justify-between px-4 py-2.5 text-xs font-semibold text-[#0F172A] bg-transparent border-0 cursor-pointer"
+        >
+          <span>
+            Question Palette{' '}
+            <span className="font-mono font-normal text-[#475569] tabular-nums">
+              ({answeredTotal}/{questions.length} Answered)
+            </span>
+          </span>
+          {isMobilePaletteOpen ? (
+            <ChevronUp className="w-4 h-4 text-[#475569]" aria-hidden="true" />
+          ) : (
+            <ChevronDown className="w-4 h-4 text-[#475569]" aria-hidden="true" />
+          )}
+        </button>
+
+        {isMobilePaletteOpen && (
+          <div className="px-4 pb-4 pt-2 border-t border-[#E2E8F0] space-y-3">
+            {renderPaletteGrid(true)}
+            <div className="flex items-center justify-between text-[11px] font-mono text-[#475569] pt-2 border-t border-[#E2E8F0] tabular-nums">
+              <span>Pool: {filteredPool.length.toLocaleString()} MCQs</span>
+              <span>Marking: +1.00 / −0.25</span>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Desktop Two-Column Editorial Layout (1fr 300px) */}
       <div className="grid grid-cols-1 md:grid-cols-[1fr_300px] gap-6 items-start">
-        {/* Left Column: Active Question or End Screen */}
-        <div className="ui-card">
+        {/* Left Column: Active Question Card or Score Summary */}
+        <div className="ui-card p-5 sm:p-6">
           {isQuizComplete ? (
-            <div className="py-6 text-center space-y-6">
-              <div>
-                <span className="ui-badge ui-badge-success mb-2">Practice Set Complete</span>
-                <h3 className="text-xl font-bold text-[#f1f5f9]">
+            <div className="py-5 text-center space-y-6">
+              <div className="space-y-2">
+                <span className="ui-badge ui-badge-success">Practice Set Complete</span>
+                <h3 className="text-xl font-extrabold text-[#0F172A] m-0">
                   Your Score: {correctCount} / {questions.length}
                 </h3>
-                <p className="text-sm text-[#94a3b8] mt-1 font-mono">
-                  Net CBT Score (-0.25 Marking): <strong className="text-[#f1f5f9]">{netScore}</strong> ·
-                  Accuracy:{' '}
-                  <strong className="text-[#22c55e]">
+                <p className="text-sm text-[#475569] m-0 font-mono tabular-nums">
+                  Net CBT Score (−0.25 Marking):{' '}
+                  <strong className="text-[#0F172A]">{netScore}</strong> · Accuracy:{' '}
+                  <strong className="text-[#15803D]">
                     {Math.round((correctCount / Math.max(1, questions.length)) * 100)}%
                   </strong>
                 </p>
               </div>
 
               <div className="grid grid-cols-3 gap-3 max-w-md mx-auto text-center">
-                <div className="p-3 rounded-lg bg-[#030712] border border-[#1e293b]">
-                  <div className="text-lg font-bold font-mono text-[#22c55e]">{correctCount}</div>
-                  <div className="text-xs text-[#94a3b8]">Correct (+1.0)</div>
+                <div className="p-3 rounded-lg bg-[#F0FDF4] border border-[#BBF7D0]">
+                  <div className="text-lg font-bold font-mono text-[#15803D] tabular-nums">
+                    {correctCount}
+                  </div>
+                  <div className="text-xs text-[#475569]">Correct (+1.0)</div>
                 </div>
-                <div className="p-3 rounded-lg bg-[#030712] border border-[#1e293b]">
-                  <div className="text-lg font-bold font-mono text-[#ef4444]">{wrongCount}</div>
-                  <div className="text-xs text-[#94a3b8]">Wrong (-0.25)</div>
+                <div className="p-3 rounded-lg bg-[#FEF2F2] border border-[#FECACA]">
+                  <div className="text-lg font-bold font-mono text-[#B91C1C] tabular-nums">
+                    {wrongCount}
+                  </div>
+                  <div className="text-xs text-[#475569]">Wrong (−0.25)</div>
                 </div>
-                <div className="p-3 rounded-lg bg-[#030712] border border-[#1e293b]">
-                  <div className="text-lg font-bold font-mono text-[#f1f5f9]">{netScore}</div>
-                  <div className="text-xs text-[#94a3b8]">Net Marks</div>
+                <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+                  <div className="text-lg font-bold font-mono text-[#0F172A] tabular-nums">
+                    {netScore}
+                  </div>
+                  <div className="text-xs text-[#475569]">Net Marks</div>
                 </div>
               </div>
 
@@ -286,7 +393,7 @@ export const QuizCard: React.FC<QuizCardProps> = ({
                   rel="noopener noreferrer"
                   className="btn-ghost"
                 >
-                  Download PDF
+                  Download Syllabus PDF
                 </a>
                 <Button
                   variant="ghost"
@@ -297,7 +404,7 @@ export const QuizCard: React.FC<QuizCardProps> = ({
                     onSelectCategory(CATEGORIES[nextCatIdx].id);
                   }}
                 >
-                  Try Another Topic
+                  Try Another Subject
                 </Button>
               </div>
             </div>
@@ -310,8 +417,8 @@ export const QuizCard: React.FC<QuizCardProps> = ({
                 wrongCount={wrongCount}
               />
 
-              <div className="flex items-center justify-between gap-2 mb-3 text-xs text-[#94a3b8]">
-                <span>
+              <div className="flex items-center justify-between gap-2 mb-3 text-xs text-[#475569]">
+                <span className="font-medium truncate">
                   {currentTag.subject} · {currentTag.sub_topic}
                 </span>
                 <button
@@ -320,15 +427,24 @@ export const QuizCard: React.FC<QuizCardProps> = ({
                   aria-label={
                     bookmarkedIds[currentCard.id] ? 'Remove bookmark' : 'Bookmark question'
                   }
-                  className="text-xs font-medium text-[#94a3b8] hover:text-[#f1f5f9] cursor-pointer"
+                  className={`inline-flex items-center gap-1 text-xs font-medium bg-transparent border-0 p-0 cursor-pointer shrink-0 transition-colors ${
+                    bookmarkedIds[currentCard.id]
+                      ? 'text-[#1D4ED8]'
+                      : 'text-[#475569] hover:text-[#0F172A]'
+                  }`}
                 >
-                  {bookmarkedIds[currentCard.id] ? '★ Bookmarked' : '☆ Bookmark'}
+                  <Bookmark
+                    className={`w-3.5 h-3.5 ${bookmarkedIds[currentCard.id] ? 'fill-[#1D4ED8]' : ''}`}
+                    aria-hidden="true"
+                  />
+                  <span>{bookmarkedIds[currentCard.id] ? 'Bookmarked' : 'Bookmark'}</span>
                 </button>
               </div>
 
               <fieldset className="border-0 p-0 m-0 space-y-3">
-                <legend className="text-base font-semibold text-[#f1f5f9] leading-relaxed mb-4">
-                  Q{currentIndex + 1}. {currentCard.question}
+                <legend className="text-base sm:text-[17px] font-semibold text-[#0F172A] leading-[1.6] mb-4">
+                  <span className="font-mono text-[#1D4ED8] mr-1.5">Q{currentIndex + 1}.</span>
+                  {currentCard.question}
                 </legend>
 
                 <div className="space-y-2.5">
@@ -349,10 +465,7 @@ export const QuizCard: React.FC<QuizCardProps> = ({
                     }
 
                     return (
-                      <label
-                        key={optIdx}
-                        className={`quiz-option ${stateClass}`}
-                      >
+                      <label key={optIdx} className={`quiz-option ${stateClass}`}>
                         <input
                           type="radio"
                           name={`question-${currentCard.id}`}
@@ -364,19 +477,19 @@ export const QuizCard: React.FC<QuizCardProps> = ({
                               setSelectedOption(optionText);
                             }
                           }}
-                          className="mt-1 accent-[#6366f1] shrink-0"
+                          className="mt-1 accent-[#1D4ED8] shrink-0"
                         />
-                        <span className="text-sm leading-relaxed flex-1">
-                          <strong className="font-mono mr-2 text-[#94a3b8]">{optionLetter}.</strong>
+                        <span className="text-sm sm:text-[15px] leading-[1.6] text-[#0F172A] flex-1">
+                          <strong className="font-mono mr-2 text-[#475569]">{optionLetter}.</strong>
                           {optionText}
                         </span>
                         {isChecked && isCorrectAnswer && (
-                          <span className="text-xs font-mono font-semibold text-[#22c55e] shrink-0">
+                          <span className="text-xs font-mono font-semibold text-[#15803D] shrink-0">
                             Correct
                           </span>
                         )}
                         {isChecked && isSelected && !isCorrectAnswer && (
-                          <span className="text-xs font-mono font-semibold text-[#ef4444] shrink-0">
+                          <span className="text-xs font-mono font-semibold text-[#B91C1C] shrink-0">
                             Incorrect
                           </span>
                         )}
@@ -391,26 +504,26 @@ export const QuizCard: React.FC<QuizCardProps> = ({
                 <div
                   role="region"
                   aria-label="Answer Explanation"
-                  className="mt-4 p-4 rounded-lg bg-[#030712] border border-[#1e293b] space-y-1.5 text-sm"
+                  className="mt-4 p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] space-y-1.5 text-sm"
                 >
                   <div className="font-semibold">
                     {selectedOption === currentCard.answer ? (
-                      <span className="text-[#22c55e]">✓ Correct (+1.00 Mark)</span>
+                      <span className="text-[#15803D]">Correct (+1.00 Mark)</span>
                     ) : (
-                      <span className="text-[#ef4444]">
-                        ✗ Incorrect (-0.25 Mark) — Correct Answer: {currentCard.answer}
+                      <span className="text-[#B91C1C]">
+                        Incorrect (−0.25 Mark) — Correct Answer: {currentCard.answer}
                       </span>
                     )}
                   </div>
-                  <p className="text-[#94a3b8] text-xs leading-relaxed">
+                  <p className="text-[#475569] text-sm leading-[1.6] m-0">
                     {currentCard.explanation}
                   </p>
                 </div>
               )}
 
               {/* Primary Action Controls */}
-              <div className="mt-6 pt-4 border-t border-[#1e293b] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
-                <div className="flex items-center gap-2">
+              <div className="mt-6 pt-4 border-t border-[#E2E8F0] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2.5">
                   {!isChecked ? (
                     <Button
                       variant="primary"
@@ -421,7 +534,9 @@ export const QuizCard: React.FC<QuizCardProps> = ({
                     </Button>
                   ) : (
                     <Button variant="primary" onClick={handleNextQuestion}>
-                      {currentIndex + 1 >= questions.length ? 'Finish & View Score' : 'Next Question →'}
+                      {currentIndex + 1 >= questions.length
+                        ? 'Finish & View Score'
+                        : 'Next Question →'}
                     </Button>
                   )}
 
@@ -433,13 +548,13 @@ export const QuizCard: React.FC<QuizCardProps> = ({
                   </Button>
                 </div>
 
-                <span className="text-xs font-mono text-[#94a3b8]">
-                  Net Score: {netScore}
+                <span className="text-xs font-mono font-semibold text-[#475569] tabular-nums">
+                  Net Score: <strong className="text-[#0F172A]">{netScore}</strong>
                 </span>
               </div>
 
               {/* Telegram Admin Broadcaster (Authorized ID: 5542228305) */}
-              <div className="mt-4 pt-3 border-t border-[#1e293b] flex items-center justify-between gap-2 text-xs text-[#94a3b8]">
+              <div className="mt-4 pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569]">
                 <span>Telegram Channel Broadcaster (@flshmnd)</span>
                 <PushToTelegramButton
                   mcq={{
@@ -455,60 +570,51 @@ export const QuizCard: React.FC<QuizCardProps> = ({
           )}
         </div>
 
-        {/* Right Column (Desktop Only, 300px): Progress, Question Palette & Bookmarks */}
-        <aside className="hidden md:block ui-card sticky top-20 space-y-4">
-          <div className="flex items-center justify-between border-b border-[#1e293b] pb-2">
-            <h3 className="text-xs font-semibold text-[#f1f5f9] uppercase tracking-wider">
+        {/* Right Column (Desktop Sticky Sidebar, 300px): Question Palette & Pool Stats */}
+        <aside className="hidden md:block bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 sticky top-20 space-y-4">
+          <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-2.5">
+            <h3 className="text-xs font-bold text-[#0F172A] uppercase tracking-wider m-0">
               Question Palette
             </h3>
-            <span className="text-xs font-mono text-[#94a3b8]">
-              {Object.keys(answeredMap).length}/{questions.length} Answered
+            <span className="text-xs font-mono text-[#475569] tabular-nums">
+              {answeredTotal}/{questions.length} Answered
             </span>
           </div>
 
-          <div className="grid grid-cols-5 gap-2">
-            {questions.map((q, idx) => {
-              const status = answeredMap[idx];
-              const isCurrent = idx === currentIndex && !isQuizComplete;
-              let btnStyle = 'bg-[#030712] border-[#1e293b] text-[#94a3b8] hover:border-[#334155]';
-              if (status === 'correct') {
-                btnStyle = 'bg-[#22c55e]/15 border-[#22c55e] text-[#22c55e] font-semibold';
-              } else if (status === 'wrong') {
-                btnStyle = 'bg-[#ef4444]/15 border-[#ef4444] text-[#ef4444] font-semibold';
-              }
-              if (isCurrent) {
-                btnStyle += ' ring-2 ring-[#6366f1] text-[#f1f5f9]';
-              }
+          {renderPaletteGrid(false)}
 
-              return (
-                <button
-                  key={q.id || idx}
-                  type="button"
-                  onClick={() => {
-                    setIsQuizComplete(false);
-                    handleJumpToQuestion(idx);
-                  }}
-                  aria-label={`Go to Question ${idx + 1}`}
-                  className={`h-9 rounded-lg border text-xs font-mono cursor-pointer transition-colors ${btnStyle}`}
-                >
-                  {idx + 1}
-                </button>
-              );
-            })}
+          {/* Legend */}
+          <div className="flex items-center gap-3 text-[11px] text-[#475569] pt-1">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-sm bg-[#F0FDF4] border border-[#16A34A]" />
+              Correct
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-sm bg-[#FEF2F2] border border-[#DC2626]" />
+              Wrong
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="w-2.5 h-2.5 rounded-sm bg-[#FFFFFF] border border-[#CBD5E1]" />
+              Pending
+            </span>
           </div>
 
-          <div className="pt-3 border-t border-[#1e293b] space-y-2 text-xs text-[#94a3b8]">
+          <div className="pt-3 border-t border-[#E2E8F0] space-y-2 text-xs text-[#475569]">
             <div className="flex items-center justify-between">
-              <span>Pool Size</span>
-              <span className="font-mono text-[#f1f5f9]">{filteredPool.length.toLocaleString()} MCQs</span>
+              <span>Active Pool</span>
+              <span className="font-mono font-semibold text-[#0F172A] tabular-nums">
+                {filteredPool.length.toLocaleString()} MCQs
+              </span>
             </div>
             <div className="flex items-center justify-between">
               <span>Marking Scheme</span>
-              <span className="font-mono text-[#f1f5f9]">+1.00 / -0.25</span>
+              <span className="font-mono font-semibold text-[#0F172A] tabular-nums">
+                +1.00 / −0.25
+              </span>
             </div>
             <div className="flex items-center justify-between">
               <span>Bookmarked</span>
-              <span className="font-mono text-[#f1f5f9]">
+              <span className="font-mono font-semibold text-[#0F172A] tabular-nums">
                 {Object.values(bookmarkedIds).filter(Boolean).length}
               </span>
             </div>

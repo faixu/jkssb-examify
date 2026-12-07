@@ -204,12 +204,12 @@ export const BulkTelegramBroadcaster: React.FC<BulkTelegramBroadcasterProps> = (
   if (!isAdmin) {
     return (
       <div
-        className={`rounded-2xl bg-slate-900/95 border border-sky-500/30 p-3 sm:p-3.5 text-white shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-3 ${className}`}
+        className={`rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3 sm:p-3.5 text-[#0F172A] flex flex-col lg:flex-row lg:items-center justify-between gap-3 ${className}`}
       >
-        <div className="flex items-center gap-2 text-xs text-slate-300">
-          <ShieldCheck className="w-4 h-4 text-sky-400 shrink-0" />
+        <div className="flex items-center gap-2 text-xs text-[#475569]">
+          <ShieldCheck className="w-4 h-4 text-[#1D4ED8] shrink-0" />
           <span>
-            <strong className="text-white">Telegram Channel Broadcaster ({channelHandle}):</strong> Sign in with authorized admin account to push MCQs.
+            <strong className="text-[#0F172A]">Telegram Channel Broadcaster ({channelHandle}):</strong> Sign in with authorized admin account to push MCQs.
           </span>
         </div>
 
@@ -217,22 +217,22 @@ export const BulkTelegramBroadcaster: React.FC<BulkTelegramBroadcasterProps> = (
           {/* Official Telegram Login Widget container */}
           <div ref={widgetContainerRef} className="flex items-center justify-end" />
 
-          {/* Direct Admin Telegram ID Login (works inside preview iframes before BotFather domain linking) */}
+          {/* Direct Admin Telegram ID Login */}
           <form onSubmit={handleManualIdSubmit} className="flex items-center gap-1.5">
             <div className="relative flex items-center">
-              <KeyRound className="w-3.5 h-3.5 text-sky-400 absolute left-2.5 pointer-events-none" />
+              <KeyRound className="w-3.5 h-3.5 text-[#475569] absolute left-2.5 pointer-events-none" />
               <input
                 type="password"
                 value={adminIdInput}
                 onChange={(e) => setAdminIdInput(e.target.value)}
                 placeholder="Enter Admin Telegram ID"
                 aria-label="Enter Admin Telegram ID"
-                className="pl-8 pr-2.5 py-1.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-sky-400 text-xs text-white placeholder:text-slate-500 outline-none w-44 font-mono"
+                className="pl-8 pr-2.5 py-1.5 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] focus:border-[#1D4ED8] text-xs text-[#0F172A] placeholder:text-[#64748B] outline-none w-44 font-mono"
               />
             </div>
             <button
               type="submit"
-              className="px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#229ED9] to-sky-600 hover:from-sky-500 hover:to-blue-600 text-white text-xs font-extrabold border border-sky-400/40 shadow-sm cursor-pointer whitespace-nowrap transition"
+              className="btn-primary py-1.5 px-3 text-xs whitespace-nowrap"
             >
               Admin Sign In
             </button>
@@ -241,14 +241,14 @@ export const BulkTelegramBroadcaster: React.FC<BulkTelegramBroadcasterProps> = (
           {accessDeniedMessage && (
             <div
               role="alert"
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-950/95 border border-rose-500/50 text-rose-200 text-[11px]"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] text-[11px]"
             >
-              <ShieldAlert className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+              <ShieldAlert className="w-3.5 h-3.5 text-[#B91C1C] shrink-0" />
               <span>{accessDeniedMessage}</span>
               <button
                 type="button"
                 onClick={() => setAccessDeniedMessage(null)}
-                className="text-rose-400 hover:text-white transition cursor-pointer ml-1"
+                className="text-[#B91C1C] hover:text-[#7F1D1D] transition cursor-pointer ml-1"
                 aria-label="Dismiss alert"
               >
                 <X className="w-3 h-3" />
@@ -262,13 +262,13 @@ export const BulkTelegramBroadcaster: React.FC<BulkTelegramBroadcasterProps> = (
 
   return (
     <div
-      className={`rounded-2xl bg-slate-900/95 border border-sky-500/30 p-3 sm:p-3.5 text-white shadow-lg space-y-2.5 ${className}`}
+      className={`rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3 sm:p-3.5 text-[#0F172A] space-y-2.5 ${className}`}
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-        {/* Left Label & Batch Size Selector Pills */}
+        {/* Left Label & Batch Size Selector */}
         <div className="flex items-center gap-2 flex-wrap">
-          <div className="inline-flex items-center gap-1.5 text-xs font-extrabold text-sky-300">
-            <Layers className="w-3.5 h-3.5 text-sky-400 shrink-0" />
+          <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F172A]">
+            <Layers className="w-3.5 h-3.5 text-[#1D4ED8] shrink-0" />
             <span>Bulk Telegram Push ({channelHandle}):</span>
           </div>
 
@@ -281,10 +281,10 @@ export const BulkTelegramBroadcaster: React.FC<BulkTelegramBroadcasterProps> = (
                   type="button"
                   disabled={isBroadcasting}
                   onClick={() => setSelectedCount(cnt)}
-                  className={`px-2 py-0.5 rounded-lg text-[11px] font-bold font-mono transition cursor-pointer border ${
+                  className={`px-2 py-0.5 rounded text-[11px] font-semibold font-mono tabular-nums transition cursor-pointer border ${
                     isSelected
-                      ? 'bg-sky-500 text-slate-950 border-sky-300 shadow-xs'
-                      : 'bg-slate-950 text-slate-400 border-slate-800 hover:text-white hover:border-slate-700'
+                      ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
+                      : 'bg-[#FFFFFF] text-[#475569] border-[#E2E8F0] hover:text-[#0F172A] hover:border-[#CBD5E1]'
                   } ${isBroadcasting ? 'opacity-50 cursor-not-allowed' : ''}`}
                 >
                   {cnt} Qs
@@ -300,27 +300,25 @@ export const BulkTelegramBroadcaster: React.FC<BulkTelegramBroadcasterProps> = (
             <button
               type="button"
               onClick={handleStopBulkPush}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-extrabold border border-rose-400/50 transition cursor-pointer shadow-sm"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] text-white text-xs font-semibold transition cursor-pointer"
             >
               <Square className="w-3 h-3 fill-white shrink-0" />
               <span>Stop Broadcast</span>
             </button>
           ) : completedCount !== null ? (
-            <div className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold border border-emerald-400 shadow-sm">
+            <div className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#F0FDF4] text-[#15803D] text-xs font-semibold border border-[#BBF7D0]">
               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-              <span>✅ Sent {completedCount} Polls to {channelHandle}!</span>
+              <span>Sent {completedCount} Polls to {channelHandle}</span>
             </div>
           ) : (
             <button
               type="button"
               onClick={handleStartBulkPush}
               disabled={effectiveCount === 0}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-[#229ED9] via-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 text-white text-xs font-extrabold border border-sky-300/40 shadow-md shadow-sky-500/20 active:scale-95 transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+              className="btn-primary w-full sm:w-auto py-1.5 px-3.5 text-xs disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <Send className="w-3.5 h-3.5 shrink-0" />
-              <span>
-                ✈️ Push {effectiveCount} Questions at Once
-              </span>
+              <span>Push {effectiveCount} Questions at Once</span>
             </button>
           )}
 
@@ -328,7 +326,7 @@ export const BulkTelegramBroadcaster: React.FC<BulkTelegramBroadcasterProps> = (
             type="button"
             onClick={handleAdminLogout}
             title="Clear Telegram Admin Session"
-            className="inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-950/80 text-slate-300 hover:text-rose-200 border border-slate-700 hover:border-rose-500/50 text-xs font-bold transition cursor-pointer"
+            className="btn-ghost py-1.5 px-2.5 text-xs"
           >
             <LogOut className="w-3.5 h-3.5 shrink-0" />
             <span>Admin Logout</span>
@@ -338,26 +336,26 @@ export const BulkTelegramBroadcaster: React.FC<BulkTelegramBroadcasterProps> = (
 
       {/* Live Progress Bar during Bulk Broadcast */}
       {isBroadcasting && progress && (
-        <div className="space-y-1.5 pt-1 border-t border-slate-800">
-          <div className="flex items-center justify-between text-[11px] text-sky-200 font-medium">
+        <div className="space-y-1.5 pt-2 border-t border-[#E2E8F0]">
+          <div className="flex items-center justify-between text-[11px] text-[#0F172A] font-medium">
             <span className="inline-flex items-center gap-1.5">
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-sky-400 shrink-0" />
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1D4ED8] shrink-0" />
               <span>{progress.statusText}</span>
             </span>
-            <span className="font-mono font-bold text-emerald-400">
+            <span className="font-mono font-semibold text-[#15803D] tabular-nums">
               {progress.succeeded} Sent / {progress.total} Total ({progressPercentage}%)
             </span>
           </div>
 
-          <div className="w-full h-2 rounded-full bg-slate-950 border border-slate-800 overflow-hidden">
+          <div className="w-full h-1.5 rounded-full bg-[#E2E8F0] overflow-hidden">
             <div
-              className="h-full bg-gradient-to-r from-sky-400 via-indigo-500 to-emerald-400 transition-all duration-300"
+              className="h-full bg-[#1D4ED8] transition-all duration-150"
               style={{ width: `${progressPercentage}%` }}
             />
           </div>
 
-          <p className="text-[10px] text-slate-400">
-            Smart Pacing Active (1 poll every 3s to respect Telegram&apos;s 20 messages/minute channel limit so 0 questions get blocked).
+          <p className="text-[11px] text-[#475569]">
+            Smart Pacing Active (1 poll every 3s to respect Telegram&apos;s 20 messages/minute channel limit).
           </p>
         </div>
       )}
@@ -366,16 +364,16 @@ export const BulkTelegramBroadcaster: React.FC<BulkTelegramBroadcasterProps> = (
       {errorMessage && (
         <div
           role="alert"
-          className="flex items-start justify-between gap-2 px-3 py-2 rounded-xl bg-rose-950/90 border border-rose-500/50 text-rose-200 text-xs"
+          className="flex items-start justify-between gap-2 px-3 py-2 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] text-xs"
         >
           <div className="flex items-start gap-2">
-            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
+            <AlertCircle className="w-4 h-4 text-[#B91C1C] shrink-0 mt-0.5" />
             <span>{errorMessage}</span>
           </div>
           <button
             type="button"
             onClick={() => setErrorMessage(null)}
-            className="text-rose-400 hover:text-white transition cursor-pointer shrink-0"
+            className="text-[#B91C1C] hover:text-[#7F1D1D] transition cursor-pointer shrink-0"
             aria-label="Dismiss error"
           >
             <X className="w-4 h-4" />

@@ -24,6 +24,7 @@ import {
   Calendar,
   Layers,
   ChevronDown,
+  ClipboardList,
 } from 'lucide-react';
 import { CategoryId, Flashcard, UserStats, MockTestResult, ActiveMockConfig } from '../types';
 import { CATEGORIES } from '../data/initialDecks';
@@ -38,6 +39,13 @@ import {
   loadQuestionsForSectionMockAsync,
   FullMockMeta,
 } from '../data/mockTests';
+import { NOTIF_13_EXAMS, Notif13AnnexureCode } from '../data/notif13Mocks/blueprints';
+import {
+  getNotif13Blueprint,
+  loadQuestionsForNotif13Exam,
+  Notif13MockMode,
+} from '../data/notif13Mocks/loader';
+import { Notif13MockHub } from './Notif13MockHub';
 
 interface MockTestModeProps {
   cards: Flashcard[];
@@ -70,13 +78,19 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
   // Test Setup Config
   const [selectedSection, setSelectedSection] = useState<CategoryId | 'all'>('all');
   const [currentTestNumber, setCurrentTestNumber] = useState<number | null>(1);
+  const [currentExamKey, setCurrentExamKey] = useState<string | null>(null);
+  const [activeNotif13, setActiveNotif13] = useState<{
+    annexure: Notif13AnnexureCode;
+    mode: Notif13MockMode;
+  } | null>(null);
+  const [loadingNotif13Key, setLoadingNotif13Key] = useState<string | null>(null);
   const [currentTestTitle, setCurrentTestTitle] = useState('FAA Mock Test 01 • Official Blueprint Baseline');
   const [testQuestions, setTestQuestions] = useState<Flashcard[]>([]);
   const [testStatus, setTestStatus] = useState<TestStatus>('idle');
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // Tab on the idle dashboard: 'full' | 'sections' | 'history'
-  const [hubTab, setHubTab] = useState<'full' | 'sections' | 'history'>('full');
+  // Tab on the idle dashboard: 'notif13' | 'full' | 'sections' | 'history'
+  const [hubTab, setHubTab] = useState<'notif13' | 'full' | 'sections' | 'history'>('notif13');
 
   // User state map: question index -> answer state
   const [userAnswers, setUserAnswers] = useState<Record<number, UserAnswerState>>({});
@@ -88,7 +102,7 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
   // Review & Scorecard state
   const [testResult, setTestResult] = useState<MockTestResult | null>(null);
   const [reviewFilter, setReviewFilter] = useState<'all' | 'incorrect' | 'correct' | 'unattempted' | 'review'>('all');
-  const [paletteFilterSection, setPaletteFilterSection] = useState<CategoryId | 'all'>('all');
+  const [paletteFilterSection, setPaletteFilterSection] = useState<string>('all');
   const [isMobilePaletteOpen, setIsMobilePaletteOpen] = useState(false);
   const [showSubmitModal, setShowSubmitModal] = useState(false);
   const [savedResults, setSavedResults] = useState<MockTestResult[]>([]);
@@ -109,6 +123,8 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
 
     const testDuration = (meta.timeMinutes || 120) * 60;
     setCurrentTestNumber(testNum);
+    setCurrentExamKey(null);
+    setActiveNotif13(null);
     setCurrentTestTitle(`${meta.title} • ${meta.subtitle}`);
     setSelectedSection('all');
     setTestQuestions(questions);
@@ -132,11 +148,14 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
     if (questions.length === 0) return;
 
     setCurrentTestNumber(null);
+    setCurrentExamKey(null);
+    setActiveNotif13(null);
     setCurrentTestTitle(`${catMeta?.name || catId} 120-Q Intensive Mock`);
     setSelectedSection(catId);
     setTestQuestions(questions);
     setCurrentIndex(0);
     setUserAnswers({});
+    setTotalDurationSeconds(TOTAL_TEST_TIME);
     setSecondsLeft(TOTAL_TEST_TIME);
     setTestStatus('running');
     setTestResult(null);
@@ -144,11 +163,58 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
     setPaletteFilterSection('all');
   }, [cards]);
 
+  // Handler to start JKSSB Notification No. 13 of 2025 Mock Test (Annexures A–H)
+  const handleStartNotif13Mock = useCallback(
+    async (annexure: Notif13AnnexureCode, mode: Notif13MockMode = 'full') => {
+      const blueprint = getNotif13Blueprint(annexure);
+      const loadKey = `${blueprint.examKey}-${mode}`;
+      setLoadingNotif13Key(loadKey);
+
+      try {
+        const questions = await loadQuestionsForNotif13Exam(annexure, mode);
+        if (questions.length === 0) return;
+
+        const durationMins = mode === 'sprint' ? 30 : blueprint.mockDurationMins;
+        const durationSecs = durationMins * 60;
+
+        setCurrentTestNumber(null);
+        setCurrentExamKey(mode === 'sprint' ? `${blueprint.examKey}-sprint` : blueprint.examKey);
+        setActiveNotif13({ annexure, mode });
+        setCurrentTestTitle(
+          `Annexure ${blueprint.annexure}: ${blueprint.shortTitle} • ${
+            mode === 'sprint' ? '30-Q Sprint' : `${questions.length}-Q CBT Mock`
+          }`
+        );
+        setSelectedSection('all');
+        setTestQuestions(questions);
+        setCurrentIndex(0);
+        setUserAnswers({});
+        setTotalDurationSeconds(durationSecs);
+        setSecondsLeft(durationSecs);
+        setTestStatus('running');
+        setTestResult(null);
+        setShowSubmitModal(false);
+        setPaletteFilterSection('all');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } finally {
+        setLoadingNotif13Key(null);
+      }
+    },
+    []
+  );
+
   // React to external activeMockConfig triggers from Header or navigation
   useEffect(() => {
     if (!activeMockConfig) return;
 
-    if (activeMockConfig.type === 'full') {
+    if (activeMockConfig.type === 'notif13') {
+      if (activeMockConfig.annexure && activeMockConfig.autoStart) {
+        handleStartNotif13Mock(activeMockConfig.annexure, 'full');
+      } else {
+        setHubTab('notif13');
+        setTestStatus('idle');
+      }
+    } else if (activeMockConfig.type === 'full') {
       if (activeMockConfig.testNumber && activeMockConfig.autoStart) {
         handleStartFullMock(activeMockConfig.testNumber);
       } else if (activeMockConfig.testNumber) {
@@ -170,7 +236,7 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
     if (onClearActiveMockConfig) {
       onClearActiveMockConfig();
     }
-  }, [activeMockConfig, handleStartFullMock, handleStartSectionMock, onClearActiveMockConfig]);
+  }, [activeMockConfig, handleStartFullMock, handleStartSectionMock, handleStartNotif13Mock, onClearActiveMockConfig]);
 
   // Timer ticker
   useEffect(() => {
@@ -287,33 +353,38 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
     let unattempted = 0;
 
     const breakdownMap: Record<
-      CategoryId,
-      { total: number; correct: number; incorrect: number; unattempted: number; score: number }
-    > = {} as any;
-
-    CATEGORIES.forEach((cat) => {
-      breakdownMap[cat.id] = { total: 0, correct: 0, incorrect: 0, unattempted: 0, score: 0 };
-    });
+      string,
+      { label: string; total: number; correct: number; incorrect: number; unattempted: number; score: number }
+    > = {};
 
     testQuestions.forEach((q, idx) => {
-      const cat = q.categoryId;
-      if (!breakdownMap[cat]) {
-        breakdownMap[cat] = { total: 0, correct: 0, incorrect: 0, unattempted: 0, score: 0 };
+      const catMeta = CATEGORIES.find((c) => c.id === q.categoryId);
+      const secKey = q.sectionLabel || q.categoryId;
+      const secLabel = q.sectionLabel || (catMeta ? catMeta.name : q.categoryId);
+      if (!breakdownMap[secKey]) {
+        breakdownMap[secKey] = {
+          label: secLabel,
+          total: 0,
+          correct: 0,
+          incorrect: 0,
+          unattempted: 0,
+          score: 0,
+        };
       }
-      breakdownMap[cat].total += 1;
+      breakdownMap[secKey].total += 1;
 
       const userAns = userAnswers[idx]?.selectedOption;
       if (!userAns) {
         unattempted++;
-        breakdownMap[cat].unattempted += 1;
+        breakdownMap[secKey].unattempted += 1;
       } else if (userAns === q.answer) {
         correct++;
-        breakdownMap[cat].correct += 1;
-        breakdownMap[cat].score += MARKS_PER_CORRECT;
+        breakdownMap[secKey].correct += 1;
+        breakdownMap[secKey].score += MARKS_PER_CORRECT;
       } else {
         incorrect++;
-        breakdownMap[cat].incorrect += 1;
-        breakdownMap[cat].score -= NEGATIVE_MARK;
+        breakdownMap[secKey].incorrect += 1;
+        breakdownMap[secKey].score -= NEGATIVE_MARK;
       }
     });
 
@@ -324,24 +395,22 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
 
     const sectionBreakdown = Object.entries(breakdownMap)
       .filter(([_, data]) => data.total > 0)
-      .map(([catId, data]) => {
-        const catMeta = CATEGORIES.find((c) => c.id === catId);
-        return {
-          sectionId: catId as CategoryId,
-          sectionName: catMeta ? catMeta.name : catId,
-          total: data.total,
-          correct: data.correct,
-          incorrect: data.incorrect,
-          unattempted: data.unattempted,
-          score: Math.round(data.score * 100) / 100,
-        };
-      });
+      .map(([secId, data]) => ({
+        sectionId: secId,
+        sectionName: data.label,
+        total: data.total,
+        correct: data.correct,
+        incorrect: data.incorrect,
+        unattempted: data.unattempted,
+        score: Math.round(data.score * 100) / 100,
+      }));
 
     const result: MockTestResult = {
       id: `mock-${Date.now()}`,
       title: currentTestTitle,
       sectionId: selectedSection,
       testNumber: currentTestNumber || undefined,
+      examKey: currentExamKey || undefined,
       date: new Date().toISOString(),
       totalQuestions: testQuestions.length,
       timeTakenSeconds: timeTaken,
@@ -399,6 +468,24 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
       .map((item) => item.idx);
   }, [testResult, testQuestions, userAnswers, reviewFilter]);
 
+  // Distinct section tabs for palette filtering (supports custom sectionLabel & CategoryId)
+  const paletteSections = useMemo(() => {
+    const seen = new Map<string, string>();
+    testQuestions.forEach((q) => {
+      const key = q.sectionLabel || q.categoryId;
+      if (!seen.has(key)) {
+        const catMeta = CATEGORIES.find((c) => c.id === q.categoryId);
+        const shortLabel = q.sectionLabel
+          ? q.sectionLabel.split(':')[0].split('(')[0].trim().slice(0, 22)
+          : catMeta
+          ? catMeta.name.split(' ')[0]
+          : q.categoryId;
+        seen.set(key, shortLabel);
+      }
+    });
+    return Array.from(seen.entries()).map(([key, label]) => ({ key, label }));
+  }, [testQuestions]);
+
   // Question indices visible in palette
   const visiblePaletteIndices = useMemo(() => {
     if (paletteFilterSection === 'all') {
@@ -406,7 +493,7 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
     }
     return testQuestions
       .map((q, idx) => ({ q, idx }))
-      .filter(({ q }) => q.categoryId === paletteFilterSection)
+      .filter(({ q }) => (q.sectionLabel || q.categoryId) === paletteFilterSection)
       .map(({ idx }) => idx);
   }, [testQuestions, paletteFilterSection]);
 
@@ -422,160 +509,181 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
   // -------------------------------------------------------------
   if (testStatus === 'idle') {
     return (
-      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8 animate-fade-in">
-        {/* Hero Banner */}
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900/70 border border-indigo-500/30 p-6 sm:p-8 shadow-2xl">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 relative z-10">
-            <div className="space-y-3 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold">
-                <Award className="w-3.5 h-3.5 text-emerald-400" />
-                <span>JKSSB Official FAA CBT Simulator • 5 Full Syllabus Mocks</span>
-              </div>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight">
-                120 Questions · 120 Minutes CBT Series
-              </h1>
-              <p className="text-sm text-slate-300 leading-relaxed">
-                Practice with <strong>5 Full Syllabus Mock Exams</strong> created strictly to the official JKSSB Finance Accounts Assistant (FAA) blueprint. Every mock contains <strong>120 all-different questions</strong> (600 unique questions in total) with strict 120-minute countdown, -0.25 negative marking, and real-time CBT palette.
+      <div className="w-full space-y-6">
+        {/* Clean Editorial Overview Banner */}
+        <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-5 sm:p-6">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+            <div className="space-y-2 max-w-2xl">
+              <p className="text-xs font-mono font-semibold text-[#1D4ED8] uppercase tracking-wider m-0">
+                JKSSB Official CBT Simulator · +1.00 / −0.25 Negative Marking
+              </p>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight m-0">
+                Full-Length 120-Question CBT Mock Series &amp; Notif. 13/2025 Exams
+              </h2>
+              <p className="text-sm text-[#475569] leading-relaxed m-0">
+                Attempt full-length JKSSB FAA, Notification 13/2025 (Annexures A–H), and sectional CBT
+                exams with a live countdown timer, question palette, −0.25 negative marking scorecard,
+                and step-by-step explanations.
               </p>
 
-              {/* Badges */}
-              <div className="flex flex-wrap items-center gap-2.5 pt-2">
-                <span className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-800/90 border border-slate-700 text-xs font-medium text-slate-200">
-                  <Clock className="w-3.5 h-3.5 text-amber-400" />
-                  120 Minutes (2.0 Hrs)
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-2 text-xs font-mono text-[#0F172A] tabular-nums">
+                <span className="inline-flex items-center gap-1.5">
+                  <Clock className="w-3.5 h-3.5 text-[#1D4ED8]" aria-hidden="true" />
+                  120 Minutes
                 </span>
-                <span className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-800/90 border border-slate-700 text-xs font-medium text-slate-200">
-                  <FileCheck className="w-3.5 h-3.5 text-emerald-400" />
+                <span className="text-[#CBD5E1]">·</span>
+                <span className="inline-flex items-center gap-1.5">
+                  <FileCheck className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" />
                   120 MCQs · 120 Marks
                 </span>
-                <span className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-800/90 border border-slate-700 text-xs font-medium text-slate-200">
-                  <AlertTriangle className="w-3.5 h-3.5 text-rose-400" />
-                  +1.00 / -0.25 Negative Marking
-                </span>
-                <span className="flex items-center gap-1.5 px-3 py-1 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-xs font-bold text-indigo-300">
-                  <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
-                  Zero Question Overlap
+                <span className="text-[#CBD5E1]">·</span>
+                <span className="inline-flex items-center gap-1.5 text-[#B45309] font-semibold">
+                  <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
+                  +1.00 / −0.25 Marking
                 </span>
               </div>
             </div>
 
-            {/* Quick launch Series A 120-Q Exam Paper CTA */}
-            <div className="w-full lg:w-auto shrink-0 flex flex-col gap-2.5">
+            <div className="w-full lg:w-auto shrink-0 flex flex-col gap-1.5">
               <button
+                type="button"
                 onClick={() => handleStartFullMock(10)}
-                className="w-full sm:w-auto px-6 py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-indigo-600 hover:from-emerald-400 hover:to-indigo-500 text-white font-extrabold text-sm sm:text-base shadow-xl shadow-indigo-600/40 transition-all hover:scale-102 active:scale-98 cursor-pointer flex items-center justify-center gap-2.5"
+                className="btn-primary w-full sm:w-auto px-5 py-3 text-sm"
               >
                 <span>Launch FAA Series A (120-Q)</span>
-                <ChevronRight className="w-5 h-5" />
+                <ChevronRight className="w-4 h-4" aria-hidden="true" />
               </button>
-              <p className="text-[11px] text-center text-slate-400 font-mono">
-                Full Blueprint (30 GK + 30 Acc + 60 Other)
+              <p className="text-[11px] text-center text-[#475569] font-mono m-0">
+                30 GK + 30 Acc + 60 Other Sections
               </p>
             </div>
           </div>
         </div>
 
-        {/* Tab Navigation: Full Syllabus Mocks vs Sectional Drills vs Past Results */}
-        <div className="flex border-b border-slate-800 gap-2 sm:gap-4 overflow-x-auto pb-px">
+        {/* Tab Navigation */}
+        <div className="flex border-b border-[#E2E8F0] gap-1 sm:gap-2 overflow-x-auto">
           <button
+            type="button"
+            onClick={() => setHubTab('notif13')}
+            className={`flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer border-b-2 whitespace-nowrap bg-transparent ${
+              hubTab === 'notif13'
+                ? 'border-[#1D4ED8] text-[#1D4ED8]'
+                : 'border-transparent text-[#475569] hover:text-[#0F172A]'
+            }`}
+          >
+            <ClipboardList className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Notification 13/2025 (Annexures A–H)</span>
+            <span className="font-mono text-[11px] text-[#64748B] tabular-nums">
+              ({NOTIF_13_EXAMS.length})
+            </span>
+          </button>
+
+          <button
+            type="button"
             onClick={() => setHubTab('full')}
-            className={`flex items-center gap-2 px-4 py-3 rounded-t-xl font-bold text-sm transition cursor-pointer border-b-2 ${
+            className={`flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer border-b-2 whitespace-nowrap bg-transparent ${
               hubTab === 'full'
-                ? 'border-indigo-500 text-white bg-slate-900/60'
-                : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-900/30'
+                ? 'border-[#1D4ED8] text-[#1D4ED8]'
+                : 'border-transparent text-[#475569] hover:text-[#0F172A]'
             }`}
           >
-            <Sparkles className="w-4 h-4 text-emerald-400" />
-            <span>{FULL_MOCKS_META.length} Full Syllabus FAA Mock Tests</span>
-            <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/20 text-emerald-300">
-              {FULL_MOCKS_META.length}
+            <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>FAA &amp; Past Papers</span>
+            <span className="font-mono text-[11px] text-[#64748B] tabular-nums">
+              ({FULL_MOCKS_META.length})
             </span>
           </button>
 
           <button
+            type="button"
             onClick={() => setHubTab('sections')}
-            className={`flex items-center gap-2 px-4 py-3 rounded-t-xl font-bold text-sm transition cursor-pointer border-b-2 ${
+            className={`flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer border-b-2 whitespace-nowrap bg-transparent ${
               hubTab === 'sections'
-                ? 'border-indigo-500 text-white bg-slate-900/60'
-                : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-900/30'
+                ? 'border-[#1D4ED8] text-[#1D4ED8]'
+                : 'border-transparent text-[#475569] hover:text-[#0F172A]'
             }`}
           >
-            <BookOpen className="w-4 h-4 text-blue-400" />
-            <span>Section-Wise 120-Q Intensive Mocks</span>
-            <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">
-              {CATEGORIES.length}
+            <BookOpen className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Section-Wise Mocks</span>
+            <span className="font-mono text-[11px] text-[#64748B] tabular-nums">
+              ({CATEGORIES.length})
             </span>
           </button>
 
           <button
+            type="button"
             onClick={() => setHubTab('history')}
-            className={`flex items-center gap-2 px-4 py-3 rounded-t-xl font-bold text-sm transition cursor-pointer border-b-2 ${
+            className={`flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold transition-colors cursor-pointer border-b-2 whitespace-nowrap bg-transparent ${
               hubTab === 'history'
-                ? 'border-indigo-500 text-white bg-slate-900/60'
-                : 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-900/30'
+                ? 'border-[#1D4ED8] text-[#1D4ED8]'
+                : 'border-transparent text-[#475569] hover:text-[#0F172A]'
             }`}
           >
-            <Trophy className="w-4 h-4 text-amber-400" />
-            <span>Past Test History & Scorecards</span>
-            <span className="px-1.5 py-0.5 rounded text-[10px] font-mono bg-slate-800 text-slate-300">
-              {savedResults.length}
+            <Trophy className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Past Scorecards</span>
+            <span className="font-mono text-[11px] text-[#64748B] tabular-nums">
+              ({savedResults.length})
             </span>
           </button>
         </div>
 
+        {/* TAB 0: JKSSB NOTIFICATION NO. 13 OF 2025 (ANNEXURES A–H) */}
+        {hubTab === 'notif13' && (
+          <Notif13MockHub
+            savedResults={savedResults}
+            loadingExamKey={loadingNotif13Key}
+            onStartExam={handleStartNotif13Mock}
+          />
+        )}
+
         {/* TAB 1: FULL SYLLABUS MOCK TESTS */}
         {hubTab === 'full' && (
-          <div className="space-y-6">
+          <div className="space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
-                <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                  <Award className="w-5 h-5 text-indigo-400" />
-                  <span>{FULL_MOCKS_META.length} Complete Full-Length Mock Tests (Fisher-Yates Shuffled)</span>
+                <h2 className="text-base sm:text-lg font-bold text-[#0F172A] flex items-center gap-2 m-0">
+                  <Award className="w-4 h-4 text-[#1D4ED8]" aria-hidden="true" />
+                  <span>{FULL_MOCKS_META.length} Full-Length JKSSB Mock Tests</span>
                 </h2>
-                <p className="text-xs text-slate-400">
-                  Every FAA test has 120 distinct questions matching the official FAA pattern: 30 GK (J&K Special) + 30 Accountancy + 10 English + 10 Statistics + 10 Math + 10 Economics + 10 Science + 10 Computers.
+                <p className="text-xs text-[#475569] mt-1 mb-0">
+                  Official FAA pattern: 30 GK (J&amp;K Special) + 30 Accountancy + 10 English + 10 Statistics + 10 Math + 10 Economics + 10 Science + 10 Computers.
                 </p>
               </div>
-              <span className="text-xs text-emerald-400 font-semibold px-2.5 py-1 rounded-xl bg-emerald-500/10 border border-emerald-500/20 self-start sm:self-center">
-                1,160+ Total Mock Questions
+              <span className="text-xs font-mono font-semibold text-[#15803D] bg-[#F0FDF4] border border-[#BBF7D0] px-2.5 py-1 rounded-md self-start sm:self-center">
+                1,160+ Mock Questions
               </span>
             </div>
 
-            {/* Featured Official PDF Mock Banner (Series A 120-Q Examination Paper) */}
-            <div className="p-6 rounded-3xl bg-gradient-to-r from-emerald-500/15 via-indigo-950/40 to-slate-900 border-2 border-emerald-500/40 shadow-xl relative overflow-hidden">
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5 relative z-10">
-                <div className="space-y-2 max-w-2xl">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 text-xs font-black tracking-wide uppercase shadow-sm">
-                      New Series A 120-Q Exam Paper
-                    </span>
-                    <span className="text-xs font-mono font-bold text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded-md border border-emerald-500/30">
-                      120 MCQs · 120 Minutes · -0.25 Negative Marking
-                    </span>
-                  </div>
-                  <h3 className="text-xl font-black text-white">
+            {/* Featured Official PDF Mock Banner */}
+            <div className="p-5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1]">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div className="space-y-1.5 max-w-2xl">
+                  <p className="text-xs font-mono font-semibold text-[#15803D] uppercase tracking-wider m-0">
+                    Series A 120-Q Exam Paper · 120 Minutes · −0.25 Negative Marking
+                  </p>
+                  <h3 className="text-base sm:text-lg font-bold text-[#0F172A] m-0">
                     JKSSB Accounts Assistant (Finance) — 120-Q Examination Paper (Series A)
                   </h3>
-                  <p className="text-xs text-slate-300 leading-relaxed">
-                    Complete 120-question Booklet Series A Examination Paper with Master OMR Answer Key across all 8 sections (Sections A–H). Automatically randomized with unbiased Fisher-Yates shuffle on every attempt.
+                  <p className="text-xs text-[#475569] leading-relaxed m-0">
+                    Complete 120-question Booklet Series A Examination Paper with Master OMR Answer Key across all 8 sections (Sections A–H), freshly shuffled on every attempt.
                   </p>
                 </div>
-                <div className="flex items-center gap-3 shrink-0 flex-wrap">
+                <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
                   <a
                     href="/assets/aistudio/JKSSB_Accounts_Assistant_Finance_120Q_Exam_Paper_de195f91.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition flex items-center gap-2 border border-slate-700"
+                    className="btn-ghost text-xs"
                   >
-                    <BookOpen className="w-4 h-4 text-emerald-400" />
+                    <BookOpen className="w-4 h-4 text-[#1D4ED8]" aria-hidden="true" />
                     <span>View Series A PDF</span>
                   </a>
                   <button
+                    type="button"
                     onClick={() => handleStartFullMock(10)}
-                    className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-slate-950 text-xs font-black shadow-lg shadow-emerald-500/20 transition cursor-pointer flex items-center gap-2"
+                    className="btn-primary text-xs"
                   >
-                    <Play className="w-4 h-4 fill-slate-950" />
+                    <Play className="w-3.5 h-3.5" aria-hidden="true" />
                     <span>Start Series A 120-Q Exam</span>
                   </button>
                 </div>
@@ -591,64 +699,36 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
                 return (
                   <div
                     key={mock.testNumber}
-                    className={`p-5 rounded-2xl bg-slate-900 border ${
-                      mock.testNumber === 10 || mock.testNumber === 1
-                        ? 'border-amber-500/40 hover:border-amber-400 shadow-amber-500/10'
-                        : 'border-slate-800 hover:border-indigo-500/60 shadow-indigo-500/10'
-                    } transition-all group flex flex-col justify-between shadow-lg`}
+                    className="p-5 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#CBD5E1] transition-colors flex flex-col justify-between gap-4"
                   >
-                    <div>
-                      {/* Top Badges */}
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex items-center gap-2">
-                          <span className={`text-xs font-black px-2 py-0.5 rounded-lg border ${mock.badgeColor}`}>
-                            {mock.shortTitle}
-                          </span>
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 border border-slate-700">
-                            {mock.difficulty}
-                          </span>
-                        </div>
-                        <span className="text-xs font-mono font-bold text-amber-400 flex items-center gap-1">
-                          <Clock className="w-3.5 h-3.5" /> 120m · 120 Qs
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between gap-2 text-xs font-mono">
+                        <span className="font-semibold text-[#1D4ED8]">
+                          {mock.shortTitle} · {mock.difficulty}
+                        </span>
+                        <span className="text-[#475569] inline-flex items-center gap-1 tabular-nums">
+                          <Clock className="w-3.5 h-3.5" aria-hidden="true" /> 120m · 120 Qs
                         </span>
                       </div>
 
-                      {/* Title & Subtitle */}
-                      <h3 className="text-base font-extrabold text-white group-hover:text-indigo-300 transition">
-                        {mock.title}
-                      </h3>
-                      <p className="text-xs font-medium text-indigo-400 mt-0.5">
-                        {mock.subtitle}
-                      </p>
-                      <p className="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                        {mock.description}
-                      </p>
+                      <h3 className="text-base font-bold text-[#0F172A] m-0">{mock.title}</h3>
+                      <p className="text-xs font-medium text-[#1D4ED8] m-0">{mock.subtitle}</p>
+                      <p className="text-xs text-[#475569] leading-relaxed m-0">{mock.description}</p>
 
-                      {/* Question Pattern Breakdown Pills */}
-                      <div className="flex flex-wrap items-center gap-1.5 mt-3 pt-3 border-t border-slate-800/80 text-[10px] font-mono text-slate-400">
-                        <span className="px-1.5 py-0.5 rounded bg-slate-800/90 text-amber-300">30 GK</span>
-                        <span className="px-1.5 py-0.5 rounded bg-slate-800/90 text-emerald-300">30 Acc</span>
-                        <span className="px-1.5 py-0.5 rounded bg-slate-800/90 text-blue-300">10 Eng</span>
-                        <span className="px-1.5 py-0.5 rounded bg-slate-800/90 text-purple-300">10 Stat</span>
-                        <span className="px-1.5 py-0.5 rounded bg-slate-800/90 text-rose-300">10 Math</span>
-                        <span className="px-1.5 py-0.5 rounded bg-slate-800/90 text-sky-300">10 Econ</span>
-                        <span className="px-1.5 py-0.5 rounded bg-slate-800/90 text-teal-300">10 Sci</span>
-                        <span className="px-1.5 py-0.5 rounded bg-slate-800/90 text-indigo-300">10 CS</span>
-                      </div>
+                      <p className="text-[11px] font-mono text-[#64748B] pt-2 border-t border-[#E2E8F0] m-0">
+                        30 GK · 30 Acc · 10 Eng · 10 Stat · 10 Math · 10 Econ · 10 Sci · 10 CS
+                      </p>
                     </div>
 
-                    {/* Bottom Action & Best Score */}
-                    <div className="pt-4 mt-4 border-t border-slate-800 flex items-center justify-between gap-2">
+                    <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between gap-2">
                       <div>
                         {hasAttempted ? (
-                          <span className="text-xs font-bold text-emerald-400 flex items-center gap-1">
-                            <Trophy className="w-3.5 h-3.5 text-amber-400" />
+                          <span className="text-xs font-semibold text-[#15803D] inline-flex items-center gap-1 tabular-nums">
+                            <Trophy className="w-3.5 h-3.5" aria-hidden="true" />
                             Best: {bestScore} / 120
                           </span>
                         ) : (
-                          <span className="text-[11px] font-medium text-slate-500">
-                            Not attempted yet
-                          </span>
+                          <span className="text-xs text-[#64748B]">Not attempted yet</span>
                         )}
                       </div>
 
@@ -658,21 +738,18 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
                             href={mock.pdfPath}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-slate-700 transition"
+                            className="btn-ghost py-1.5 px-3 text-xs"
                           >
                             PDF
                           </a>
                         )}
                         <button
+                          type="button"
                           onClick={() => handleStartFullMock(mock.testNumber)}
-                          className={`px-4 py-2 rounded-xl ${
-                            mock.testNumber === 1
-                              ? 'bg-amber-500 hover:bg-amber-400 text-slate-950 font-black'
-                              : 'bg-indigo-600 hover:bg-indigo-500 text-white font-bold'
-                          } text-xs shadow-md transition cursor-pointer flex items-center gap-1.5 group-hover:translate-x-0.5`}
+                          className="btn-primary py-1.5 px-3.5 text-xs"
                         >
                           <span>{hasAttempted ? 'Retake Exam' : 'Start 120m Exam'}</span>
-                          <ChevronRight className="w-3.5 h-3.5" />
+                          <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
                         </button>
                       </div>
                     </div>
@@ -685,14 +762,14 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
 
         {/* TAB 2: SECTION-WISE 120-Q MOCKS */}
         {hubTab === 'sections' && (
-          <div className="space-y-6">
+          <div className="space-y-5">
             <div>
-              <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <BookOpen className="w-5 h-5 text-indigo-400" />
-                <span>Section-Wise 120-Question Intensive Mocks</span>
+              <h2 className="text-base sm:text-lg font-bold text-[#0F172A] flex items-center gap-2 m-0">
+                <BookOpen className="w-4 h-4 text-[#1D4ED8]" aria-hidden="true" />
+                <span>Section-Wise Intensive CBT Mocks</span>
               </h2>
-              <p className="text-xs text-slate-400">
-                Drill deep into any individual syllabus section with a dedicated 120-question, 120-minute CBT mock.
+              <p className="text-xs text-[#475569] mt-1 mb-0">
+                Drill deep into any individual syllabus subject with a dedicated timed CBT session.
               </p>
             </div>
 
@@ -700,38 +777,33 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
               {CATEGORIES.map((cat) => {
                 const count = cards.filter((c) => c.categoryId === cat.id).length;
                 return (
-                  <div
+                  <button
                     key={cat.id}
+                    type="button"
                     onClick={() => handleStartSectionMock(cat.id)}
-                    className="p-5 rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 hover:bg-slate-850 transition-all cursor-pointer group flex flex-col justify-between"
+                    className="text-left p-5 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#1D4ED8] transition-colors cursor-pointer flex flex-col justify-between gap-4"
                   >
-                    <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <span className={`text-[11px] font-bold px-2 py-0.5 rounded-md ${cat.bgLight}`}>
-                          {cat.badge}
-                        </span>
-                        <span className="text-xs font-mono font-semibold text-slate-400">
-                          120 Qs · 120m
-                        </span>
+                    <div className="space-y-2">
+                      <div className="flex items-center justify-between text-xs font-mono">
+                        <span className="font-semibold text-[#1D4ED8]">{cat.badge}</span>
+                        <span className="text-[#64748B] tabular-nums">120 Qs · 120m</span>
                       </div>
 
-                      <h3 className="text-sm font-bold text-white group-hover:text-indigo-300 transition">
-                        {cat.name}
-                      </h3>
-                      <p className="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                      <h3 className="text-sm font-bold text-[#0F172A] m-0">{cat.name}</h3>
+                      <p className="text-xs text-[#475569] line-clamp-2 leading-relaxed m-0">
                         {cat.description}
                       </p>
                     </div>
 
-                    <div className="pt-4 mt-4 border-t border-slate-800/80 flex items-center justify-between">
-                      <span className="text-[11px] text-slate-500 font-medium">
-                        Pool: {count} questions
+                    <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between w-full">
+                      <span className="text-xs font-mono text-[#64748B] tabular-nums">
+                        Pool: {count.toLocaleString()} Qs
                       </span>
-                      <span className="flex items-center gap-1 text-xs font-bold text-indigo-400 group-hover:translate-x-1 transition-transform">
-                        Take Mock <ChevronRight className="w-3.5 h-3.5" />
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D4ED8]">
+                        Take Mock <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </span>
                     </div>
-                  </div>
+                  </button>
                 );
               })}
             </div>
@@ -742,31 +814,32 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
         {hubTab === 'history' && (
           <div className="space-y-4">
             <div>
-              <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <Trophy className="w-5 h-5 text-amber-400" />
+              <h2 className="text-base sm:text-lg font-bold text-[#0F172A] flex items-center gap-2 m-0">
+                <Trophy className="w-4 h-4 text-[#B45309]" aria-hidden="true" />
                 <span>Your Mock Test Attempt History</span>
               </h2>
-              <p className="text-xs text-slate-400">
-                Review your scores, net marks after negative deductions, time taken, and official question solutions.
+              <p className="text-xs text-[#475569] mt-1 mb-0">
+                Review net marks after −0.25 negative deductions, accuracy, and time taken.
               </p>
             </div>
 
             {savedResults.length === 0 ? (
-              <div className="p-8 text-center bg-slate-900 rounded-3xl border border-slate-800 space-y-3">
-                <FileCheck className="w-10 h-10 text-slate-600 mx-auto" />
-                <h3 className="text-sm font-bold text-white">No Mock Tests Attempted Yet</h3>
-                <p className="text-xs text-slate-400 max-w-md mx-auto">
-                  Take any of the 5 Full Syllabus Mocks above to benchmark your score under official CBT conditions!
+              <div className="p-8 text-center bg-[#F8FAFC] rounded-xl border border-[#E2E8F0] space-y-3">
+                <FileCheck className="w-9 h-9 text-[#94A3B8] mx-auto" aria-hidden="true" />
+                <h3 className="text-sm font-bold text-[#0F172A] m-0">No Mock Tests Attempted Yet</h3>
+                <p className="text-xs text-[#475569] max-w-md mx-auto m-0">
+                  Attempt any Notification 13/2025 or Full Syllabus FAA Mock above to benchmark your score under official CBT conditions.
                 </p>
                 <button
+                  type="button"
                   onClick={() => handleStartFullMock(1)}
-                  className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold hover:bg-indigo-500 transition cursor-pointer"
+                  className="btn-primary text-xs"
                 >
                   Start Mock Test 01
                 </button>
               </div>
             ) : (
-              <div className="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden divide-y divide-slate-800/80">
+              <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl overflow-hidden divide-y divide-[#E2E8F0]">
                 {savedResults.map((res) => {
                   const dateStr = new Date(res.date).toLocaleDateString(undefined, {
                     month: 'short',
@@ -779,43 +852,42 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
                   return (
                     <div
                       key={res.id}
-                      className="p-4 sm:px-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-850/50 transition"
+                      className="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#F8FAFC] transition-colors"
                     >
                       <div>
                         <div className="flex items-center gap-2 flex-wrap">
-                          <span className="font-bold text-sm text-white">{res.title}</span>
-                          <span className="text-[10px] px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-mono">
-                            {res.totalQuestions} Questions
+                          <span className="font-bold text-sm text-[#0F172A]">{res.title}</span>
+                          <span className="text-[11px] font-mono text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-2 py-0.5 rounded">
+                            {res.totalQuestions} Qs
                           </span>
                         </div>
-                        <span className="text-xs text-slate-400">
-                          {dateStr} · Time taken: {minutesTaken} mins out of 120m
+                        <span className="text-xs text-[#475569]">
+                          {dateStr} · Time taken: {minutesTaken} mins
                         </span>
                       </div>
 
-                      <div className="flex items-center gap-4 sm:gap-6 self-end sm:self-center">
-                        <div className="text-right">
-                          <span className="text-xs text-slate-400 block">Net Marks</span>
-                          <span className="text-base font-black text-indigo-400">
-                            {res.score} <span className="text-xs font-normal text-slate-500">/ {res.maxMarks}</span>
+                      <div className="flex items-center gap-5 self-end sm:self-center">
+                        <div className="text-right font-mono tabular-nums">
+                          <span className="text-[11px] text-[#64748B] block font-sans">Net Marks</span>
+                          <span className="text-sm font-bold text-[#0F172A]">
+                            {res.score} <span className="text-xs font-normal text-[#64748B]">/ {res.maxMarks}</span>
                           </span>
                         </div>
 
-                        <div className="text-right">
-                          <span className="text-xs text-slate-400 block">Accuracy</span>
-                          <span className="text-base font-bold text-emerald-400">
-                            {res.accuracy}%
-                          </span>
+                        <div className="text-right font-mono tabular-nums">
+                          <span className="text-[11px] text-[#64748B] block font-sans">Accuracy</span>
+                          <span className="text-sm font-bold text-[#15803D]">{res.accuracy}%</span>
                         </div>
 
                         <button
+                          type="button"
                           onClick={() => {
                             setTestResult(res);
                             setTestStatus('submitted');
                           }}
-                          className="px-3.5 py-1.5 rounded-xl bg-indigo-600/80 hover:bg-indigo-600 text-xs font-bold text-white transition cursor-pointer"
+                          className="btn-ghost py-1.5 px-3 text-xs"
                         >
-                          Review Solutions
+                          Review
                         </button>
                       </div>
                     </div>
@@ -830,145 +902,138 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
   }
 
   // -------------------------------------------------------------
-  // VIEW 2: ACTIVE 120-MINUTE CBT EXAM ENGINE
+  // VIEW 2: ACTIVE CBT EXAM ENGINE
   // -------------------------------------------------------------
   if (testStatus === 'running' || testStatus === 'paused') {
     const isPaused = testStatus === 'paused';
-    const isTimeUrgent = secondsLeft < 900; // < 15 mins
-    const isTimeCritical = secondsLeft < 300; // < 5 mins
-
-    // Current category metadata
+    const isTimeUrgent = secondsLeft < 900;
+    const isTimeCritical = secondsLeft < 300;
     const activeCat = CATEGORIES.find((c) => c.id === currentQuestion?.categoryId);
 
     return (
-      <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-4 space-y-3 sm:space-y-4">
+      <div className="w-full space-y-4">
         {/* Sticky CBT Control Header */}
-        <div className="sticky top-16 z-30 bg-slate-900/95 backdrop-blur-md border border-slate-800 rounded-2xl p-2.5 sm:p-4 shadow-xl space-y-2">
-          {/* Row 1: Title / Badge + Timer + Pause + Submit */}
+        <div className="sticky top-16 z-30 bg-[#FFFFFF]/95 backdrop-blur-sm border border-[#E2E8F0] rounded-xl p-3 sm:p-4 shadow-sm space-y-2">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-2 min-w-0">
-              <div className="p-1.5 sm:p-2 rounded-xl bg-indigo-500/10 text-indigo-400 shrink-0">
-                <FileCheck className="w-4 h-4 sm:w-5 sm:h-5" />
-              </div>
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="font-extrabold text-xs sm:text-sm text-white truncate max-w-[130px] sm:max-w-xs">
-                    {currentTestTitle.split('•')[0].trim()}
-                  </span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono shrink-0">
-                    120Q
-                  </span>
-                </div>
-              </div>
+              <FileCheck className="w-4 h-4 text-[#1D4ED8] shrink-0" aria-hidden="true" />
+              <span className="font-bold text-xs sm:text-sm text-[#0F172A] truncate">
+                {currentTestTitle.split('•')[0].trim()}
+              </span>
+              <span className="text-[11px] px-1.5 py-0.5 rounded bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] font-mono font-semibold shrink-0 tabular-nums">
+                {testQuestions.length}Q
+              </span>
             </div>
 
-            <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
-              {/* Pause / Resume */}
+            <div className="flex items-center gap-2 shrink-0">
               <button
+                type="button"
                 onClick={() => setTestStatus(isPaused ? 'running' : 'paused')}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-slate-800 active:bg-slate-700 text-xs font-medium text-slate-300 transition cursor-pointer"
+                className="btn-ghost py-1.5 px-2.5 text-xs"
                 title={isPaused ? 'Resume exam' : 'Pause exam'}
               >
-                {isPaused ? <Play className="w-3.5 h-3.5 text-emerald-400" /> : <Pause className="w-3.5 h-3.5 text-amber-400" />}
+                {isPaused ? (
+                  <Play className="w-3.5 h-3.5 text-[#15803D]" aria-hidden="true" />
+                ) : (
+                  <Pause className="w-3.5 h-3.5 text-[#B45309]" aria-hidden="true" />
+                )}
                 <span className="hidden sm:inline">{isPaused ? 'Resume' : 'Pause'}</span>
               </button>
 
-              {/* Countdown Display */}
               <div
-                className={`flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-mono font-black border transition-all ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-mono font-bold border tabular-nums ${
                   isTimeCritical
-                    ? 'bg-rose-500/20 text-rose-300 border-rose-500/40 animate-pulse'
+                    ? 'bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]'
                     : isTimeUrgent
-                    ? 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-                    : 'bg-slate-800 text-cyan-300 border-slate-700'
+                    ? 'bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]'
+                    : 'bg-[#F8FAFC] text-[#0F172A] border-[#E2E8F0]'
                 }`}
               >
-                <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                <Clock className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>{formatTime(secondsLeft)}</span>
               </div>
 
-              {/* Submit Button */}
               <button
+                type="button"
                 onClick={() => setShowSubmitModal(true)}
-                className="px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white font-bold text-xs shadow-md shadow-indigo-600/30 transition cursor-pointer"
+                className="btn-primary py-1.5 px-3.5 text-xs"
               >
                 Submit
               </button>
             </div>
           </div>
 
-          {/* Row 2: Status pill and Mobile Palette Drawer Trigger */}
-          <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-slate-800/80 text-[11px] sm:text-xs text-slate-400">
-            <div className="flex items-center gap-2">
-              <span>Q <strong className="text-white">{currentIndex + 1}</strong>/120</span>
-              <span>•</span>
-              <span className="text-emerald-400 font-semibold">{testStats.answered} Ans</span>
-              <span>•</span>
-              <span className="text-purple-400 font-semibold">{testStats.review} Rev</span>
+          <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#E2E8F0] text-xs text-[#475569] font-mono tabular-nums">
+            <div className="flex items-center gap-2.5">
+              <span>
+                Q <strong className="text-[#0F172A]">{currentIndex + 1}</strong>/{testQuestions.length}
+              </span>
+              <span className="text-[#CBD5E1]">·</span>
+              <span className="text-[#15803D] font-semibold">{testStats.answered} Ans</span>
+              <span className="text-[#CBD5E1]">·</span>
+              <span className="text-[#B45309] font-semibold">{testStats.review} Rev</span>
             </div>
 
-            {/* Mobile Question Palette button */}
             <button
+              type="button"
               onClick={() => setIsMobilePaletteOpen(true)}
-              className="lg:hidden flex items-center gap-1 px-2.5 py-1 rounded-lg bg-indigo-600/30 active:bg-indigo-600/50 text-indigo-300 border border-indigo-500/40 text-[11px] font-bold cursor-pointer transition active:scale-95"
+              className="lg:hidden btn-ghost py-1 px-2.5 text-[11px]"
             >
-              <Layers className="w-3 h-3 text-indigo-400" />
-              <span>Palette (120)</span>
+              <Layers className="w-3.5 h-3.5 text-[#1D4ED8]" aria-hidden="true" />
+              <span>Palette ({testQuestions.length})</span>
             </button>
           </div>
         </div>
 
-        {/* If Paused overlay */}
+        {/* Paused Overlay */}
         {isPaused ? (
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-10 text-center space-y-4 max-w-lg mx-auto my-12 shadow-2xl">
-            <div className="w-14 h-14 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto">
-              <Pause className="w-7 h-7" />
+          <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-10 text-center space-y-4 max-w-lg mx-auto my-8">
+            <div className="w-12 h-12 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] text-[#B45309] flex items-center justify-center mx-auto">
+              <Pause className="w-6 h-6" aria-hidden="true" />
             </div>
-            <h2 className="text-xl font-bold text-white">Exam Paused</h2>
-            <p className="text-xs text-slate-400">
-              The 120-minute timer has been paused. Questions are hidden while the test is paused to preserve exam integrity.
+            <h2 className="text-lg font-bold text-[#0F172A] m-0">Exam Paused</h2>
+            <p className="text-xs text-[#475569] m-0">
+              The {Math.round(totalDurationSeconds / 60)}-minute timer is paused. Questions are hidden while paused.
             </p>
             <button
+              type="button"
               onClick={() => setTestStatus('running')}
-              className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition cursor-pointer shadow-lg shadow-emerald-600/30"
+              className="btn-primary text-xs"
             >
               Resume Test ({formatTime(secondsLeft)} Left)
             </button>
           </div>
         ) : (
-          /* Main 2-Column Exam Interface */
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-            {/* Left 8 Cols: Current Question Panel */}
-            <div className="lg:col-span-8 space-y-4">
-              <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-8 shadow-xl space-y-6">
-                {/* Question Info Bar */}
-                <div className="flex items-center justify-between border-b border-slate-800/80 pb-4 flex-wrap gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="px-3 py-1 rounded-xl bg-indigo-500/20 text-indigo-300 font-bold text-xs border border-indigo-500/30">
+            {/* Left 8 Cols: Question Panel */}
+            <div className="lg:col-span-8">
+              <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl p-5 sm:p-6 space-y-5">
+                <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3 flex-wrap gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-xs font-mono font-bold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-0.5 rounded tabular-nums">
                       Question {currentIndex + 1} of {testQuestions.length}
                     </span>
-                    <span className={`px-2.5 py-0.5 rounded-lg text-xs font-semibold ${activeCat?.bgLight}`}>
-                      {activeCat?.name || currentQuestion?.categoryId}
+                    <span className="text-xs font-medium text-[#475569]">
+                      {currentQuestion?.sectionLabel || activeCat?.name || currentQuestion?.categoryId}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2 text-xs">
-                    <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 font-mono font-semibold">
+                  <div className="flex items-center gap-2 text-xs font-mono tabular-nums">
+                    <span className="text-[#15803D] font-semibold">
                       +{MARKS_PER_CORRECT.toFixed(2)}
                     </span>
-                    <span className="px-2 py-0.5 rounded bg-rose-500/10 text-rose-400 font-mono font-semibold">
-                      -{NEGATIVE_MARK.toFixed(2)}
+                    <span className="text-[#CBD5E1]">/</span>
+                    <span className="text-[#B91C1C] font-semibold">
+                      −{NEGATIVE_MARK.toFixed(2)}
                     </span>
                   </div>
                 </div>
 
-                {/* Question Text */}
-                <h2 className="text-base sm:text-xl font-bold text-white tracking-tight leading-relaxed">
+                <h2 className="text-base sm:text-[17px] font-semibold text-[#0F172A] leading-[1.6] m-0">
                   {currentQuestion?.question}
                 </h2>
 
-                {/* Multiple Choice Options */}
-                <div className="space-y-3 pt-2">
+                <div className="space-y-2.5">
                   {currentQuestion?.options.map((opt, optIdx) => {
                     const isSelected = currentAnswerState.selectedOption === opt;
                     const letter = String.fromCharCode(65 + optIdx);
@@ -976,84 +1041,86 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
                     return (
                       <button
                         key={optIdx}
+                        type="button"
                         onClick={() => handleSelectOption(opt)}
-                        className={`w-full p-4 rounded-2xl border text-left text-xs sm:text-sm transition-all flex items-start gap-3 cursor-pointer ${
-                          isSelected
-                            ? 'bg-indigo-600/20 border-indigo-500 text-white shadow-md shadow-indigo-600/20 font-medium'
-                            : 'bg-slate-850/60 hover:bg-slate-800 border-slate-800 text-slate-300 hover:border-slate-700'
-                        }`}
+                        className={`quiz-option ${isSelected ? 'quiz-option-selected' : ''}`}
                       >
                         <span
-                          className={`w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 transition-colors ${
+                          className={`w-6 h-6 rounded-md flex items-center justify-center text-xs font-mono font-bold shrink-0 ${
                             isSelected
-                              ? 'bg-indigo-600 text-white'
-                              : 'bg-slate-800 text-slate-400'
+                              ? 'bg-[#1D4ED8] text-white'
+                              : 'bg-[#F1F5F9] text-[#475569]'
                           }`}
                         >
                           {letter}
                         </span>
-                        <span className="pt-0.5 leading-snug flex-1">{opt}</span>
+                        <span className="text-sm sm:text-[15px] leading-[1.6] text-[#0F172A] flex-1">
+                          {opt}
+                        </span>
                         {isSelected && (
-                          <Check className="w-4 h-4 text-indigo-400 shrink-0 mt-1" />
+                          <Check className="w-4 h-4 text-[#1D4ED8] shrink-0 mt-1" aria-hidden="true" />
                         )}
                       </button>
                     );
                   })}
                 </div>
 
-                {/* Action Controls Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-800/80">
+                <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-[#E2E8F0]">
                   <div className="flex items-center gap-2">
-                    {/* Mark for review */}
                     <button
+                      type="button"
                       onClick={handleToggleReview}
-                      className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+                      className={`px-3 py-2 rounded-lg text-xs font-semibold border transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
                         currentAnswerState.isMarkedForReview
-                          ? 'bg-purple-600 text-white shadow-md shadow-purple-600/30'
-                          : 'bg-slate-800 hover:bg-slate-700 text-purple-300'
+                          ? 'bg-[#FFFBEB] text-[#B45309] border-[#F59E0B]'
+                          : 'bg-[#FFFFFF] text-[#475569] border-[#E2E8F0] hover:border-[#CBD5E1] hover:text-[#0F172A]'
                       }`}
                     >
-                      <BookmarkCheck className="w-3.5 h-3.5" />
-                      <span>{currentAnswerState.isMarkedForReview ? 'Review Flagged' : 'Mark for Review'}</span>
+                      <BookmarkCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>
+                        {currentAnswerState.isMarkedForReview ? 'Marked for Review' : 'Mark for Review'}
+                      </span>
                     </button>
 
-                    {/* Clear selection */}
                     {currentAnswerState.selectedOption && (
                       <button
+                        type="button"
                         onClick={handleClearResponse}
-                        className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white text-xs font-medium transition cursor-pointer"
+                        className="btn-ghost py-2 px-3 text-xs"
                       >
                         Clear Response
                       </button>
                     )}
                   </div>
 
-                  {/* Previous / Next buttons */}
                   <div className="flex items-center gap-2">
                     <button
+                      type="button"
                       disabled={currentIndex === 0}
                       onClick={() => setCurrentIndex((prev) => Math.max(0, prev - 1))}
-                      className="flex items-center gap-1 px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 disabled:opacity-30 disabled:cursor-not-allowed text-xs font-bold text-slate-200 transition cursor-pointer"
+                      className="btn-ghost py-2 px-3.5 text-xs disabled:opacity-40 disabled:cursor-not-allowed"
                     >
-                      <ArrowLeft className="w-3.5 h-3.5" />
+                      <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Previous</span>
                     </button>
 
                     {currentIndex < testQuestions.length - 1 ? (
                       <button
+                        type="button"
                         onClick={() => setCurrentIndex((prev) => prev + 1)}
-                        className="flex items-center gap-1 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition cursor-pointer shadow-md shadow-indigo-600/30"
+                        className="btn-primary py-2 px-4 text-xs"
                       >
-                        <span>Save & Next</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <span>Save &amp; Next</span>
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
                     ) : (
                       <button
+                        type="button"
                         onClick={() => setShowSubmitModal(true)}
-                        className="flex items-center gap-1 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition cursor-pointer shadow-md shadow-emerald-600/30"
+                        className="btn-primary py-2 px-4 text-xs"
                       >
                         <span>Submit Exam</span>
-                        <CheckCircle2 className="w-3.5 h-3.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />
                       </button>
                     )}
                   </div>
@@ -1061,93 +1128,88 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
               </div>
             </div>
 
-            {/* Right 4 Cols: CBT Question Palette (1 to 120 Grid) - Desktop */}
-            <div className="hidden lg:block lg:col-span-4 bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-xl space-y-4 sticky top-36">
-              <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+            {/* Right 4 Cols: Desktop Sticky Question Palette */}
+            <aside className="hidden lg:block lg:col-span-4 bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-4 space-y-4 sticky top-36">
+              <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-2.5">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-[#0F172A] m-0">
                   Question Palette ({testQuestions.length})
                 </h3>
-                <span className="text-[11px] text-slate-500">Click to jump</span>
+                <span className="text-[11px] text-[#64748B]">Click to jump</span>
               </div>
 
-              {/* Status Legend */}
-              <div className="grid grid-cols-2 gap-2 text-[11px] font-medium text-slate-400">
+              <div className="grid grid-cols-2 gap-2 text-[11px] font-medium text-[#475569] tabular-nums">
                 <div className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded-full bg-emerald-500" />
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[#16A34A]" />
                   <span>Answered ({testStats.answered})</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded-full bg-purple-500" />
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[#D97706]" />
                   <span>Review ({testStats.review})</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded-full bg-slate-800 border border-slate-700" />
-                  <span>Unanswered ({testStats.unattempted})</span>
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[#FFFFFF] border border-[#CBD5E1]" />
+                  <span>Pending ({testStats.unattempted})</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded-full bg-indigo-500 ring-2 ring-indigo-400/50" />
-                  <span>Current Question</span>
+                  <span className="w-2.5 h-2.5 rounded-sm bg-[#1D4ED8]" />
+                  <span>Current</span>
                 </div>
               </div>
 
-              {/* Section Filter Pills (if Full Exam) */}
-              {selectedSection === 'all' && (
-                <div className="flex items-center gap-1 overflow-x-auto pb-1 scrollbar-none border-t border-slate-800/60 pt-3">
+              {selectedSection === 'all' && paletteSections.length > 1 && (
+                <div className="flex items-center gap-1 overflow-x-auto pb-1 border-t border-[#E2E8F0] pt-3">
                   <button
+                    type="button"
                     onClick={() => setPaletteFilterSection('all')}
-                    className={`px-2 py-1 rounded-lg text-[10px] font-bold whitespace-nowrap cursor-pointer transition ${
+                    className={`px-2 py-1 rounded text-[10px] font-semibold whitespace-nowrap cursor-pointer border transition-colors ${
                       paletteFilterSection === 'all'
-                        ? 'bg-indigo-600 text-white'
-                        : 'bg-slate-800 text-slate-400 hover:text-white'
+                        ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
+                        : 'bg-[#FFFFFF] text-[#475569] border-[#E2E8F0] hover:text-[#0F172A]'
                     }`}
                   >
-                    All (120)
+                    All ({testQuestions.length})
                   </button>
-                  {CATEGORIES.map((cat) => {
-                    const hasQuestions = testQuestions.some((q) => q.categoryId === cat.id);
-                    if (!hasQuestions) return null;
-                    return (
-                      <button
-                        key={cat.id}
-                        onClick={() => setPaletteFilterSection(cat.id)}
-                        className={`px-2 py-1 rounded-lg text-[10px] font-bold whitespace-nowrap cursor-pointer transition ${
-                          paletteFilterSection === cat.id
-                            ? 'bg-indigo-600 text-white'
-                            : 'bg-slate-800 text-slate-400 hover:text-white'
-                        }`}
-                      >
-                        {cat.name.split(' ')[0]}
-                      </button>
-                    );
-                  })}
+                  {paletteSections.map((sec) => (
+                    <button
+                      key={sec.key}
+                      type="button"
+                      onClick={() => setPaletteFilterSection(sec.key)}
+                      className={`px-2 py-1 rounded text-[10px] font-semibold whitespace-nowrap cursor-pointer border transition-colors ${
+                        paletteFilterSection === sec.key
+                          ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
+                          : 'bg-[#FFFFFF] text-[#475569] border-[#E2E8F0] hover:text-[#0F172A]'
+                      }`}
+                    >
+                      {sec.label}
+                    </button>
+                  ))}
                 </div>
               )}
 
-              {/* 120 Grid */}
-              <div className="max-h-96 overflow-y-auto pr-1 scrollbar-thin">
-                <div className="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-2">
+              <div className="max-h-96 overflow-y-auto pr-1">
+                <div className="grid grid-cols-6 gap-1.5">
                   {visiblePaletteIndices.map((idx) => {
                     const status = getQuestionStatus(idx);
                     const isCurrent = idx === currentIndex;
 
-                    let btnStyle = 'bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-white border-slate-750';
+                    let btnStyle =
+                      'bg-[#FFFFFF] text-[#475569] border-[#E2E8F0] hover:border-[#94A3B8] hover:text-[#0F172A]';
                     if (status === 'answered') {
-                      btnStyle = 'bg-emerald-600 text-white font-bold border-emerald-500';
-                    } else if (status === 'review_answered') {
-                      btnStyle = 'bg-purple-600 text-white font-bold border-purple-400 ring-1 ring-emerald-400';
-                    } else if (status === 'review') {
-                      btnStyle = 'bg-purple-600 text-white font-bold border-purple-500';
+                      btnStyle = 'bg-[#F0FDF4] text-[#15803D] font-bold border-[#16A34A]';
+                    } else if (status === 'review_answered' || status === 'review') {
+                      btnStyle = 'bg-[#FFFBEB] text-[#B45309] font-bold border-[#D97706]';
                     }
 
                     if (isCurrent) {
-                      btnStyle += ' ring-2 ring-indigo-400 ring-offset-2 ring-offset-slate-900';
+                      btnStyle += ' ring-2 ring-[#1D4ED8] ring-offset-1';
                     }
 
                     return (
                       <button
                         key={idx}
+                        type="button"
                         onClick={() => setCurrentIndex(idx)}
-                        className={`w-full aspect-square rounded-xl text-xs font-mono border flex items-center justify-center transition-all cursor-pointer ${btnStyle}`}
+                        className={`w-full aspect-square rounded-lg text-xs font-mono border flex items-center justify-center transition-colors cursor-pointer tabular-nums ${btnStyle}`}
                       >
                         {idx + 1}
                       </button>
@@ -1156,113 +1218,93 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
                 </div>
               </div>
 
-              {/* Bottom Quick Submit CTA */}
               <button
+                type="button"
                 onClick={() => setShowSubmitModal(true)}
-                className="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white font-bold text-xs shadow-md transition cursor-pointer"
+                className="btn-primary w-full text-xs"
               >
                 Submit Mock Test
               </button>
-            </div>
+            </aside>
           </div>
         )}
 
-        {/* Mobile Slide-Up Question Palette Drawer */}
+        {/* Mobile Question Palette Drawer */}
         {isMobilePaletteOpen && !isPaused && (
-          <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/80 backdrop-blur-sm p-0 sm:p-4">
-            <div className="w-full sm:max-w-lg bg-slate-900 border border-slate-700 rounded-t-3xl sm:rounded-3xl p-5 shadow-2xl max-h-[85vh] flex flex-col space-y-4 animate-in slide-in-from-bottom duration-200">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+          <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#0F172A]/50 backdrop-blur-xs p-0 sm:p-4">
+            <div className="w-full sm:max-w-lg bg-[#FFFFFF] border border-[#E2E8F0] rounded-t-2xl sm:rounded-2xl p-5 shadow-xl max-h-[85vh] flex flex-col space-y-4">
+              <div className="flex items-center justify-between border-b border-[#E2E8F0] pb-3">
                 <div className="flex items-center gap-2">
-                  <Layers className="w-4 h-4 text-indigo-400" />
-                  <h3 className="text-sm font-bold text-white uppercase tracking-wider">
+                  <Layers className="w-4 h-4 text-[#1D4ED8]" aria-hidden="true" />
+                  <h3 className="text-sm font-bold text-[#0F172A] uppercase tracking-wider m-0">
                     Question Palette ({testQuestions.length})
                   </h3>
                 </div>
                 <button
+                  type="button"
                   onClick={() => setIsMobilePaletteOpen(false)}
-                  className="p-1.5 rounded-lg bg-slate-800 text-slate-400 hover:text-white"
+                  aria-label="Close question palette"
+                  className="p-1.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#475569] hover:text-[#0F172A] cursor-pointer"
                 >
-                  <XCircle className="w-5 h-5" />
+                  <XCircle className="w-4 h-4" />
                 </button>
               </div>
 
-              {/* Status Legend */}
-              <div className="grid grid-cols-2 gap-2 text-[11px] font-medium text-slate-400">
-                <div className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded-full bg-emerald-500" />
-                  <span>Answered ({testStats.answered})</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded-full bg-purple-500" />
-                  <span>Review ({testStats.review})</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded-full bg-slate-800 border border-slate-700" />
-                  <span>Unanswered ({testStats.unattempted})</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="w-3 h-3 rounded-full bg-indigo-500 ring-2 ring-indigo-400/50" />
-                  <span>Current Question</span>
-                </div>
-              </div>
-
-              {/* Section Filter Pills */}
-              {selectedSection === 'all' && (
-                <div className="flex items-center gap-1 overflow-x-auto pb-1 scrollbar-none border-t border-slate-800 pt-2 shrink-0">
+              {selectedSection === 'all' && paletteSections.length > 1 && (
+                <div className="flex items-center gap-1 overflow-x-auto pb-1 shrink-0">
                   <button
+                    type="button"
                     onClick={() => setPaletteFilterSection('all')}
-                    className={`px-2.5 py-1 rounded-lg text-[10px] font-bold whitespace-nowrap cursor-pointer transition ${
-                      paletteFilterSection === 'all' ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-400'
+                    className={`px-2.5 py-1 rounded text-[10px] font-semibold whitespace-nowrap cursor-pointer border ${
+                      paletteFilterSection === 'all'
+                        ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
+                        : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0]'
                     }`}
                   >
-                    All (120)
+                    All ({testQuestions.length})
                   </button>
-                  {CATEGORIES.map((cat) => {
-                    const hasQuestions = testQuestions.some((q) => q.categoryId === cat.id);
-                    if (!hasQuestions) return null;
-                    return (
-                      <button
-                        key={cat.id}
-                        onClick={() => setPaletteFilterSection(cat.id)}
-                        className={`px-2.5 py-1 rounded-lg text-[10px] font-bold whitespace-nowrap cursor-pointer transition ${
-                          paletteFilterSection === cat.id ? 'bg-indigo-600 text-white' : 'bg-slate-800 text-slate-400'
-                        }`}
-                      >
-                        {cat.name.split(' ')[0]}
-                      </button>
-                    );
-                  })}
+                  {paletteSections.map((sec) => (
+                    <button
+                      key={sec.key}
+                      type="button"
+                      onClick={() => setPaletteFilterSection(sec.key)}
+                      className={`px-2.5 py-1 rounded text-[10px] font-semibold whitespace-nowrap cursor-pointer border ${
+                        paletteFilterSection === sec.key
+                          ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
+                          : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0]'
+                      }`}
+                    >
+                      {sec.label}
+                    </button>
+                  ))}
                 </div>
               )}
 
-              {/* Grid of 120 Questions */}
               <div className="overflow-y-auto flex-1 pr-1 max-h-72">
                 <div className="grid grid-cols-6 sm:grid-cols-8 gap-2">
                   {visiblePaletteIndices.map((idx) => {
                     const status = getQuestionStatus(idx);
                     const isCurrent = idx === currentIndex;
 
-                    let btnStyle = 'bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-white border-slate-750';
+                    let btnStyle = 'bg-[#FFFFFF] text-[#475569] border-[#E2E8F0]';
                     if (status === 'answered') {
-                      btnStyle = 'bg-emerald-600 text-white font-bold border-emerald-500';
-                    } else if (status === 'review_answered') {
-                      btnStyle = 'bg-purple-600 text-white font-bold border-purple-400 ring-1 ring-emerald-400';
-                    } else if (status === 'review') {
-                      btnStyle = 'bg-purple-600 text-white font-bold border-purple-500';
+                      btnStyle = 'bg-[#F0FDF4] text-[#15803D] font-bold border-[#16A34A]';
+                    } else if (status === 'review_answered' || status === 'review') {
+                      btnStyle = 'bg-[#FFFBEB] text-[#B45309] font-bold border-[#D97706]';
                     }
-
                     if (isCurrent) {
-                      btnStyle += ' ring-2 ring-indigo-400 ring-offset-2 ring-offset-slate-900';
+                      btnStyle += ' ring-2 ring-[#1D4ED8]';
                     }
 
                     return (
                       <button
                         key={idx}
+                        type="button"
                         onClick={() => {
                           setCurrentIndex(idx);
                           setIsMobilePaletteOpen(false);
                         }}
-                        className={`h-9 rounded-xl flex items-center justify-center text-xs font-mono transition border cursor-pointer active:scale-95 ${btnStyle}`}
+                        className={`h-9 rounded-lg flex items-center justify-center text-xs font-mono border cursor-pointer tabular-nums ${btnStyle}`}
                       >
                         {idx + 1}
                       </button>
@@ -1271,77 +1313,69 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
                 </div>
               </div>
 
-              {/* Close Button at bottom */}
-              <div className="pt-2 border-t border-slate-800">
+              <div className="pt-2 border-t border-[#E2E8F0]">
                 <button
+                  type="button"
                   onClick={() => setIsMobilePaletteOpen(false)}
-                  className="w-full py-2.5 rounded-xl bg-slate-800 active:bg-slate-700 text-slate-200 text-xs font-bold text-center cursor-pointer"
+                  className="btn-ghost w-full text-xs"
                 >
-                  Close &amp; Return to Question {currentIndex + 1}
+                  Return to Question {currentIndex + 1}
                 </button>
               </div>
             </div>
           </div>
         )}
 
-        {/* Mobile Floating Action Button to quickly jump to palette anytime */}
-        {!isPaused && (
-          <button
-            onClick={() => setIsMobilePaletteOpen(true)}
-            className="lg:hidden fixed bottom-6 right-4 z-40 flex items-center gap-1.5 px-3.5 py-2.5 rounded-full bg-indigo-600 active:bg-indigo-700 text-white font-bold text-xs shadow-2xl shadow-indigo-600/50 border border-indigo-400/40 cursor-pointer active:scale-95"
-            title="Open Question Palette (120 Questions)"
-          >
-            <Layers className="w-4 h-4" />
-            <span>Palette ({testStats.answered}/120)</span>
-          </button>
-        )}
-
-        {/* Confirmation Modal Before Submission */}
+        {/* Submission Confirmation Modal */}
         {showSubmitModal && (
-          <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-6 animate-scale-in">
+          <div className="fixed inset-0 z-50 bg-[#0F172A]/50 backdrop-blur-xs flex items-center justify-center p-4">
+            <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-2xl p-6 max-w-md w-full shadow-xl space-y-5">
               <div className="text-center space-y-2">
-                <div className="w-12 h-12 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center mx-auto">
-                  <AlertTriangle className="w-6 h-6" />
+                <div className="w-11 h-11 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] flex items-center justify-center mx-auto">
+                  <AlertTriangle className="w-5 h-5" aria-hidden="true" />
                 </div>
-                <h3 className="text-lg font-bold text-white">Submit Exam Confirmation</h3>
-                <p className="text-xs text-slate-400">
-                  Are you ready to submit your exam? You cannot modify your answers after final submission.
+                <h3 className="text-lg font-bold text-[#0F172A] m-0">Submit Exam Confirmation</h3>
+                <p className="text-xs text-[#475569] m-0">
+                  Are you ready to submit your exam? Answers cannot be modified after submission.
                 </p>
               </div>
 
-              {/* Summary Stats Table */}
-              <div className="grid grid-cols-3 gap-2 p-3 bg-slate-800/80 rounded-2xl text-center border border-slate-700">
+              <div className="grid grid-cols-3 gap-2 p-3 bg-[#F8FAFC] rounded-xl text-center border border-[#E2E8F0] font-mono tabular-nums">
                 <div>
-                  <span className="text-[10px] text-slate-400 block uppercase">Answered</span>
-                  <span className="text-lg font-black text-emerald-400">{testStats.answered}</span>
+                  <span className="text-[10px] text-[#64748B] block uppercase font-sans">Answered</span>
+                  <span className="text-lg font-bold text-[#15803D]">{testStats.answered}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-400 block uppercase">Review</span>
-                  <span className="text-lg font-black text-purple-400">{testStats.review}</span>
+                  <span className="text-[10px] text-[#64748B] block uppercase font-sans">Review</span>
+                  <span className="text-lg font-bold text-[#B45309]">{testStats.review}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] text-slate-400 block uppercase">Unanswered</span>
-                  <span className="text-lg font-black text-rose-400">{testStats.unattempted}</span>
+                  <span className="text-[10px] text-[#64748B] block uppercase font-sans">Unanswered</span>
+                  <span className="text-lg font-bold text-[#B91C1C]">{testStats.unattempted}</span>
                 </div>
               </div>
 
-              <div className="text-center text-xs text-slate-400">
-                Time Remaining: <strong className="text-cyan-400 font-mono">{formatTime(secondsLeft)}</strong>
+              <div className="text-center text-xs text-[#475569]">
+                Time Remaining:{' '}
+                <strong className="text-[#0F172A] font-mono tabular-nums">
+                  {formatTime(secondsLeft)}
+                </strong>
               </div>
 
               <div className="flex items-center gap-3">
                 <button
+                  type="button"
                   onClick={() => setShowSubmitModal(false)}
-                  className="flex-1 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs transition cursor-pointer"
+                  className="btn-ghost flex-1 text-xs"
                 >
                   Return to Test
                 </button>
                 <button
+                  type="button"
                   onClick={handleSubmitTestFinal}
-                  className="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-lg shadow-indigo-600/30 transition cursor-pointer"
+                  className="btn-primary flex-1 text-xs"
                 >
-                  Confirm & Submit
+                  Confirm &amp; Submit
                 </button>
               </div>
             </div>
@@ -1352,98 +1386,95 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
   }
 
   // -------------------------------------------------------------
-  // VIEW 3: POST-SUBMISSION SCORECARD & COMPREHENSIVE SOLUTIONS
+  // VIEW 3: POST-SUBMISSION SCORECARD & SOLUTIONS
   // -------------------------------------------------------------
   if (testStatus === 'submitted' && testResult) {
-    const isPassingScore = testResult.score >= 70;
+    const isPassingScore = testResult.score >= testResult.maxMarks * 0.6;
     const timeSpentMins = Math.round(testResult.timeTakenSeconds / 60);
+    const totalMins = Math.round((testResult.totalTimeSeconds || TOTAL_TEST_TIME) / 60);
 
     return (
-      <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8 animate-fade-in">
-        {/* Scorecard Hero Banner */}
-        <div className="relative overflow-hidden rounded-3xl bg-slate-900 border border-slate-800 p-6 sm:p-8 shadow-2xl">
+      <div className="w-full space-y-6">
+        {/* Scorecard Summary Card */}
+        <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl p-6">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="space-y-3 text-center md:text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-300 text-xs font-bold border border-emerald-500/20">
-                <Trophy className="w-3.5 h-3.5 text-emerald-400" />
-                <span>Test Completed & Evaluated</span>
-              </div>
-              <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+            <div className="space-y-2 text-center md:text-left">
+              <span className="ui-badge ui-badge-success">Test Evaluated</span>
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] tracking-tight m-0">
                 {testResult.title}
-              </h1>
-              <p className="text-xs sm:text-sm text-slate-400 max-w-xl">
-                Time taken: <strong className="text-slate-200">{timeSpentMins} minutes</strong> out of 120 minutes · {testResult.totalQuestions} Questions
+              </h2>
+              <p className="text-xs sm:text-sm text-[#475569] m-0">
+                Time taken: <strong className="text-[#0F172A]">{timeSpentMins} minutes</strong> out of{' '}
+                {totalMins} minutes · {testResult.totalQuestions} Questions
               </p>
             </div>
 
-            {/* Score Pill Card */}
-            <div className="p-6 rounded-3xl bg-gradient-to-br from-indigo-950 via-slate-900 to-indigo-900 border border-indigo-500/40 text-center shadow-xl shrink-0 min-w-56">
-              <span className="text-xs text-indigo-300 font-semibold uppercase tracking-wider block mb-1">
+            <div className="p-5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-center shrink-0 min-w-52 font-mono tabular-nums">
+              <span className="text-xs font-sans text-[#475569] font-semibold uppercase tracking-wider block mb-1">
                 Net Score
               </span>
-              <div className="text-4xl sm:text-5xl font-black text-white tracking-tight">
-                {testResult.score}
-              </div>
-              <span className="text-xs text-slate-400 font-mono block mt-1">
+              <div className="text-4xl font-extrabold text-[#1D4ED8]">{testResult.score}</div>
+              <span className="text-xs text-[#64748B] block mt-1">
                 out of {testResult.maxMarks} Marks
               </span>
-              <div className="mt-3 pt-3 border-t border-indigo-500/20 text-[11px] text-amber-300 font-medium">
-                {isPassingScore ? '🎉 Strong Qualifying Score' : '📚 Good Practice Attempt'}
+              <div className="mt-2.5 pt-2.5 border-t border-[#E2E8F0] text-xs font-sans font-semibold text-[#0F172A]">
+                {isPassingScore ? 'Strong Qualifying Score' : 'Good Practice Attempt'}
               </div>
             </div>
           </div>
 
-          {/* Quick Metrics Row */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-6 border-t border-slate-800">
-            <div className="p-3.5 rounded-2xl bg-slate-800/60 border border-slate-700/60 text-center">
-              <span className="text-[11px] text-slate-400 block">Accuracy</span>
-              <span className="text-xl font-black text-emerald-400">{testResult.accuracy}%</span>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-6 pt-5 border-t border-[#E2E8F0] font-mono tabular-nums">
+            <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-center">
+              <span className="text-xs font-sans text-[#475569] block">Accuracy</span>
+              <span className="text-xl font-bold text-[#15803D]">{testResult.accuracy}%</span>
             </div>
-            <div className="p-3.5 rounded-2xl bg-slate-800/60 border border-slate-700/60 text-center">
-              <span className="text-[11px] text-slate-400 block">Correct (+1.00)</span>
-              <span className="text-xl font-black text-emerald-400">{testResult.correctCount}</span>
+            <div className="p-3 rounded-lg bg-[#F0FDF4] border border-[#BBF7D0] text-center">
+              <span className="text-xs font-sans text-[#475569] block">Correct (+1.00)</span>
+              <span className="text-xl font-bold text-[#15803D]">{testResult.correctCount}</span>
             </div>
-            <div className="p-3.5 rounded-2xl bg-slate-800/60 border border-slate-700/60 text-center">
-              <span className="text-[11px] text-slate-400 block">Incorrect (-0.25)</span>
-              <span className="text-xl font-black text-rose-400">{testResult.incorrectCount}</span>
-              <span className="text-[9px] text-rose-400/80 font-mono">-{testResult.negativeDeduction.toFixed(2)} M</span>
+            <div className="p-3 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-center">
+              <span className="text-xs font-sans text-[#475569] block">Incorrect (−0.25)</span>
+              <span className="text-xl font-bold text-[#B91C1C]">{testResult.incorrectCount}</span>
+              <span className="block text-[11px] text-[#B91C1C]">
+                −{testResult.negativeDeduction.toFixed(2)} M
+              </span>
             </div>
-            <div className="p-3.5 rounded-2xl bg-slate-800/60 border border-slate-700/60 text-center">
-              <span className="text-[11px] text-slate-400 block">Unattempted (0.0)</span>
-              <span className="text-xl font-black text-slate-400">{testResult.unattemptedCount}</span>
+            <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-center">
+              <span className="text-xs font-sans text-[#475569] block">Unattempted</span>
+              <span className="text-xl font-bold text-[#475569]">{testResult.unattemptedCount}</span>
             </div>
           </div>
         </div>
 
         {/* Section Breakdown Table */}
         {testResult.sectionBreakdown.length > 1 && (
-          <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl space-y-4">
-            <h2 className="text-base font-bold text-white flex items-center gap-2">
-              <BarChart2 className="w-5 h-5 text-indigo-400" />
+          <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl p-5 space-y-3">
+            <h2 className="text-base font-bold text-[#0F172A] flex items-center gap-2 m-0">
+              <BarChart2 className="w-4 h-4 text-[#1D4ED8]" aria-hidden="true" />
               <span>Section-Wise Performance Breakdown</span>
             </h2>
 
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="ui-table text-xs">
                 <thead>
-                  <tr className="border-b border-slate-800 text-slate-400">
-                    <th className="pb-3 font-semibold">Section</th>
-                    <th className="pb-3 font-semibold text-center">Questions</th>
-                    <th className="pb-3 font-semibold text-center">Correct</th>
-                    <th className="pb-3 font-semibold text-center">Incorrect</th>
-                    <th className="pb-3 font-semibold text-center">Unattempted</th>
-                    <th className="pb-3 font-semibold text-right">Net Score</th>
+                  <tr>
+                    <th>Section</th>
+                    <th className="text-center">Questions</th>
+                    <th className="text-center">Correct</th>
+                    <th className="text-center">Incorrect</th>
+                    <th className="text-center">Unattempted</th>
+                    <th className="text-right">Net Score</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60 font-medium">
+                <tbody className="font-mono tabular-nums">
                   {testResult.sectionBreakdown.map((sec) => (
-                    <tr key={sec.sectionId} className="hover:bg-slate-800/30">
-                      <td className="py-3 text-slate-200">{sec.sectionName}</td>
-                      <td className="py-3 text-center text-slate-400">{sec.total}</td>
-                      <td className="py-3 text-center text-emerald-400 font-bold">{sec.correct}</td>
-                      <td className="py-3 text-center text-rose-400">{sec.incorrect}</td>
-                      <td className="py-3 text-center text-slate-500">{sec.unattempted}</td>
-                      <td className="py-3 text-right font-black text-indigo-300">
+                    <tr key={sec.sectionId}>
+                      <td className="font-sans font-medium text-[#0F172A]">{sec.sectionName}</td>
+                      <td className="text-center text-[#475569]">{sec.total}</td>
+                      <td className="text-center text-[#15803D] font-bold">{sec.correct}</td>
+                      <td className="text-center text-[#B91C1C]">{sec.incorrect}</td>
+                      <td className="text-center text-[#64748B]">{sec.unattempted}</td>
+                      <td className="text-right font-bold text-[#1D4ED8]">
                         {sec.score.toFixed(2)}
                       </td>
                     </tr>
@@ -1454,21 +1485,20 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
           </div>
         )}
 
-        {/* Question Solutions & Explanations Review */}
+        {/* Question Solutions & Explanations */}
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-                <HelpCircle className="w-5 h-5 text-indigo-400" />
-                <span>Question Review with Official Explanations</span>
+              <h2 className="text-base font-bold text-[#0F172A] flex items-center gap-2 m-0">
+                <HelpCircle className="w-4 h-4 text-[#1D4ED8]" aria-hidden="true" />
+                <span>Question Review &amp; Explanations</span>
               </h2>
-              <p className="text-xs text-slate-400">
-                Detailed step-by-step solutions, key rules, and memory mnemonics for every question.
+              <p className="text-xs text-[#475569] mt-1 mb-0">
+                Step-by-step verified solutions for every question in this attempt.
               </p>
             </div>
 
-            {/* Filter buttons */}
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none">
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
               {(
                 [
                   { id: 'all', label: `All (${testQuestions.length})` },
@@ -1479,11 +1509,12 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
               ).map((f) => (
                 <button
                   key={f.id}
+                  type="button"
                   onClick={() => setReviewFilter(f.id)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap cursor-pointer ${
                     reviewFilter === f.id
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800'
+                      ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
+                      : 'bg-[#FFFFFF] text-[#475569] border-[#E2E8F0] hover:text-[#0F172A]'
                   }`}
                 >
                   {f.label}
@@ -1492,8 +1523,7 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
             </div>
           </div>
 
-          {/* Question List */}
-          <div className="space-y-4">
+          <div className="space-y-3">
             {filteredReviewIndices.map((qIdx) => {
               const q = testQuestions[qIdx];
               const ansState = userAnswers[qIdx];
@@ -1502,7 +1532,7 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
               const cat = CATEGORIES.find((c) => c.id === q.categoryId);
 
               let statusBadge = (
-                <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-400 border border-slate-700">
+                <span className="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-[#F1F5F9] text-[#475569] border border-[#E2E8F0]">
                   Unattempted (0.00)
                 </span>
               );
@@ -1510,14 +1540,14 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
               if (userAns) {
                 if (isCorrect) {
                   statusBadge = (
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3" /> Correct (+1.00)
+                    <span className="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-[#F0FDF4] text-[#15803D] border border-[#BBF7D0] inline-flex items-center gap-1">
+                      <CheckCircle2 className="w-3 h-3" aria-hidden="true" /> Correct (+1.00)
                     </span>
                   );
                 } else {
                   statusBadge = (
-                    <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center gap-1">
-                      <XCircle className="w-3 h-3" /> Incorrect (-0.25)
+                    <span className="px-2 py-0.5 rounded text-[11px] font-mono font-semibold bg-[#FEF2F2] text-[#B91C1C] border border-[#FECACA] inline-flex items-center gap-1">
+                      <XCircle className="w-3 h-3" aria-hidden="true" /> Incorrect (−0.25)
                     </span>
                   );
                 }
@@ -1526,73 +1556,61 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
               return (
                 <div
                   key={qIdx}
-                  className="bg-slate-900 border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-md space-y-4"
+                  className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl p-5 space-y-3.5"
                 >
                   <div className="flex items-center justify-between flex-wrap gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-slate-400">
-                        Q{qIdx + 1}.
+                    <div className="flex items-center gap-2 text-xs">
+                      <span className="font-mono font-bold text-[#1D4ED8]">Q{qIdx + 1}.</span>
+                      <span className="text-[#475569] font-medium">
+                        {q.sectionLabel || cat?.name || q.categoryId}
                       </span>
-                      <span className={`text-[10px] font-semibold px-2 py-0.5 rounded ${cat?.bgLight}`}>
-                        {cat?.name || q.categoryId}
-                      </span>
-                      {ansState?.isMarkedForReview && (
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300">
-                          Marked for Review
-                        </span>
-                      )}
                     </div>
                     {statusBadge}
                   </div>
 
-                  <h3 className="text-sm sm:text-base font-bold text-white leading-relaxed">
+                  <h3 className="text-sm sm:text-base font-semibold text-[#0F172A] leading-[1.6] m-0">
                     {q.question}
                   </h3>
 
-                  {/* Options review */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                     {q.options.map((opt, optIdx) => {
                       const isOptionCorrect = opt === q.answer;
                       const isOptionSelected = opt === userAns;
 
-                      let style = 'bg-slate-850/60 text-slate-400 border-slate-800';
+                      let style = 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0]';
                       if (isOptionCorrect) {
-                        style = 'bg-emerald-500/15 border-emerald-500/50 text-emerald-200 font-bold';
+                        style = 'bg-[#F0FDF4] border-[#16A34A] text-[#0F172A] font-semibold';
                       } else if (isOptionSelected && !isOptionCorrect) {
-                        style = 'bg-rose-500/15 border-rose-500/50 text-rose-300 font-semibold';
+                        style = 'bg-[#FEF2F2] border-[#DC2626] text-[#B91C1C] font-semibold';
                       }
 
                       return (
                         <div
                           key={optIdx}
-                          className={`p-3 rounded-xl border flex items-start gap-2.5 ${style}`}
+                          className={`p-3 rounded-lg border flex items-start gap-2.5 ${style}`}
                         >
-                          <span className="w-5 h-5 rounded flex items-center justify-center text-[10px] font-bold bg-slate-800 shrink-0">
-                            {String.fromCharCode(65 + optIdx)}
+                          <span className="font-mono font-bold text-[#475569] shrink-0">
+                            {String.fromCharCode(65 + optIdx)}.
                           </span>
-                          <span className="leading-snug pt-0.5 flex-1">{opt}</span>
+                          <span className="leading-snug flex-1">{opt}</span>
                           {isOptionCorrect && (
-                            <Check className="w-4 h-4 text-emerald-400 shrink-0" />
+                            <Check className="w-4 h-4 text-[#15803D] shrink-0" aria-hidden="true" />
                           )}
                           {isOptionSelected && !isOptionCorrect && (
-                            <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
+                            <XCircle className="w-4 h-4 text-[#B91C1C] shrink-0" aria-hidden="true" />
                           )}
                         </div>
                       );
                     })}
                   </div>
 
-                  {/* Explanation box */}
-                  <div className="p-4 rounded-2xl bg-indigo-950/30 border border-indigo-500/20 text-xs text-slate-300 space-y-1.5">
-                    <div className="flex items-center gap-1.5 font-bold text-indigo-300 text-[11px] uppercase tracking-wider">
-                      <Sparkles className="w-3.5 h-3.5" />
-                      <span>Explanation</span>
+                  <div className="p-3.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs text-[#475569] space-y-1">
+                    <div className="font-bold text-[#0F172A] uppercase tracking-wider text-[11px]">
+                      Explanation
                     </div>
-                    <p className="leading-relaxed text-slate-200">
-                      {q.explanation}
-                    </p>
+                    <p className="leading-[1.6] text-[#475569] m-0">{q.explanation}</p>
                     {q.tip && (
-                      <div className="text-[11px] text-amber-300/90 pt-1 flex items-center gap-1 font-medium">
+                      <div className="text-[11px] text-[#1D4ED8] pt-1 font-medium">
                         <strong>Tip:</strong> {q.tip}
                       </div>
                     )}
@@ -1603,11 +1621,14 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
           </div>
         </div>
 
-        {/* Footer CTAs */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+        {/* Footer Actions */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
           <button
+            type="button"
             onClick={() => {
-              if (currentTestNumber) {
+              if (activeNotif13) {
+                handleStartNotif13Mock(activeNotif13.annexure, activeNotif13.mode);
+              } else if (currentTestNumber) {
                 handleStartFullMock(currentTestNumber);
               } else if (selectedSection !== 'all') {
                 handleStartSectionMock(selectedSection);
@@ -1615,20 +1636,21 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
                 handleStartFullMock(1);
               }
             }}
-            className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow-lg shadow-indigo-600/30 transition cursor-pointer flex items-center justify-center gap-2"
+            className="btn-primary w-full sm:w-auto"
           >
-            <RotateCcw className="w-4 h-4" />
+            <RotateCcw className="w-4 h-4" aria-hidden="true" />
             <span>Retake This Exam</span>
           </button>
 
           <button
+            type="button"
             onClick={() => {
               setTestStatus('idle');
               setTestResult(null);
             }}
-            className="w-full sm:w-auto px-6 py-3 rounded-2xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm transition cursor-pointer"
+            className="btn-ghost w-full sm:w-auto"
           >
-            Back to Mock Test Portal (Choose from 10 Mocks)
+            Back to Mock Test Portal
           </button>
         </div>
       </div>

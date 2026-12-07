@@ -15,14 +15,96 @@ interface ContentSectionProps {
   currentMode: StudyMode;
   selectedCategory: CategoryId | 'all';
   currentSEO: CanonicalSEOResult;
+  totalUniqueMcqs?: number;
   onTopicLinkClick: (e: React.MouseEvent<HTMLAnchorElement>, catId: CategoryId | 'all') => void;
   onMockLinkClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
   onModeLinkClick?: (e: React.MouseEvent<HTMLAnchorElement>, mode: StudyMode) => void;
   onProgrammaticLinkClick?: (e: React.MouseEvent<HTMLAnchorElement>, slug: string) => void;
 }
 
+interface CoreSubjectItem {
+  title: string;
+  catId: CategoryId;
+  href: string;
+  weightage: string;
+  summary: string;
+}
+
+const CORE_SUBJECTS_GRID: CoreSubjectItem[] = [
+  {
+    title: 'General English',
+    catId: 'grammar',
+    href: '/jkssb-general-english-quiz',
+    weightage: '10 – 20 Marks',
+    summary: 'Tenses, narration, active/passive voice, articles, prepositions, clauses, idioms, and comprehension.',
+  },
+  {
+    title: 'General Awareness (Special Ref. to J&K UT)',
+    catId: 'general',
+    href: '/jkssb-general-knowledge-quiz',
+    weightage: '30 – 40 Marks',
+    summary: 'J&K Reorganisation Act 2019, rivers, lakes, hydropower, history, culture, GI tags, and UT welfare schemes.',
+  },
+  {
+    title: 'Computer Applications',
+    catId: 'cs',
+    href: '/jkssb-computer-applications-mcq',
+    weightage: '10 – 20 Marks',
+    summary: 'Hardware, operating systems, MS Word & Excel shortcuts, networking, cybersecurity, and e-governance.',
+  },
+  {
+    title: 'Accountancy & Bookkeeping',
+    catId: 'accounting',
+    href: '/jkssb-accountancy-mock-test',
+    weightage: '30 Marks (FAA)',
+    summary: 'Golden rules, double-entry bookkeeping, BRS, trial balance, partnership, GST, and PFMS public accounting.',
+  },
+  {
+    title: 'General Intelligence & Reasoning',
+    catId: 'jkpsi',
+    href: '/jkpsi-sub-inspector-mock-test',
+    weightage: '20 – 25 Marks',
+    summary: 'Coding-decoding, number & letter series, syllogisms, blood relations, seating arrangement, and directions.',
+  },
+  {
+    title: 'Quantitative Aptitude',
+    catId: 'math',
+    href: '/jkssb-mathematics-quiz',
+    weightage: '10 – 20 Marks',
+    summary: 'Percentages, ratio & proportion, profit & loss, SI/CI, time & work, mensuration, and probability.',
+  },
+];
+
+const CORE_JKSSB_2026_FAQS: Array<{ q: string; a: string }> = [
+  {
+    q: 'Are all JKSSB mock tests and 6,290+ practice MCQs on FlashMind completely free?',
+    a: 'Yes. Every full-length 120-question CBT mock test, Notification 13/2025 Annexures A–H test, subject-wise quiz, flashcard deck, cutoff calculator, typing test, and photo resizer on FlashMind ExamPrep is 100% free with no mandatory sign-up.',
+  },
+  {
+    q: 'How is the -0.25 negative marking calculated in JKSSB CBT exams?',
+    a: 'In standard 120-mark JKSSB objective examinations, each correct answer awards +1.00 mark, each wrong response deducts 0.25 mark (1/4th penalty), and unattempted questions carry 0 marks. Net Score = (Correct × 1.00) − (Wrong × 0.25). You can also test JKPSI (+2.00 / −0.50) scenarios using our built-in Cutoff Calculator.',
+  },
+  {
+    q: 'Which exams are covered under JKSSB Notification No. 13 of 2025 & 2026 Mocks?',
+    a: 'FlashMind includes syllabus-mapped CBT mock tests for all 8 Annexures (A through H) of JKSSB Advertisement Notification No. 13 of 2025: Assistant Handicraft Training Officer (AHTO), Supervisor (Mission Poshan), Motor Vehicle Traffic Assistant (MVTA), Fitter, Greaser Washer, Mechanic, Stores Officer, and Upholster, alongside FAA, JKPSI, Patwari, and Junior Assistant mocks.',
+  },
+  {
+    q: 'What are the official JKSSB Photograph and Signature upload size guidelines?',
+    a: 'For JKSSB online application forms, your Photograph must be JPG/JPEG between 20 KB and 50 KB measuring 3.5 cm (W) × 4.5 cm (H) on a plain white background. Your Signature must be JPG/JPEG between 10 KB and 20 KB measuring 3.5 cm (W) × 1.5 cm (H) in black or blue ink on white paper. Use the Photo & Signature Resizer link in the top navigation bar to resize files instantly.',
+  },
+  {
+    q: 'Does the question bank include J&K UT Special GK and 2026 Current Affairs?',
+    a: 'Yes. The question bank features dedicated J&K UT General Awareness modules covering the J&K Reorganisation Act 2019, rivers, lakes, hydropower projects, GI-tagged products, welfare schemes, and regularly updated J&K, National, and International Current Affairs MCQs for 2026.',
+  },
+  {
+    q: 'Can I practice JKSSB MCQs on my mobile phone and bookmark tough questions?',
+    a: 'Yes. FlashMind ExamPrep is mobile-responsive with a collapsible Question Palette, instant answer explanations, local bookmarking, spaced-repetition flashcards, and a real-time CBT exam timer so you can revise seamlessly on phones, tablets, or desktops.',
+  },
+];
+
 export const ContentSection: React.FC<ContentSectionProps> = ({
   currentSEO,
+  totalUniqueMcqs,
   onTopicLinkClick,
   onMockLinkClick,
   onModeLinkClick,
@@ -35,6 +117,21 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
   const contentConfig = getPageContentConfig(currentSEO.path);
   const programmaticChildren = getProgrammaticRoutesByCategory(activeTopicSEO.categoryId);
   const activeProgrammatic = currentSEO.programmaticRoute;
+
+  const syncedMcqCount =
+    totalUniqueMcqs && totalUniqueMcqs > 0 ? totalUniqueMcqs : contentConfig.questionCount;
+
+  const displayedFaqs =
+    currentSEO.path === '/'
+      ? CORE_JKSSB_2026_FAQS
+      : contentConfig.faqs.length >= 6
+      ? contentConfig.faqs
+      : [
+          ...contentConfig.faqs,
+          ...CORE_JKSSB_2026_FAQS.filter(
+            (core) => !contentConfig.faqs.some((existing) => existing.q === core.q)
+          ),
+        ].slice(0, 6);
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
@@ -85,6 +182,24 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
       '@context': 'https://schema.org',
       '@graph': [
         {
+          '@type': 'WebSite',
+          '@id': `${SITE_ORIGIN}/#website`,
+          url: `${SITE_ORIGIN}/`,
+          name: 'FlashMind ExamPrep',
+          description:
+            'Practice free JKSSB CBT mock tests with 6,290+ solved MCQs, -0.25 negative marking analytics, J&K Current Affairs, cutoff calculator, and photo resizer.',
+          publisher: {
+            '@id': `${SITE_ORIGIN}/#organization`,
+          },
+        },
+        {
+          '@type': 'EducationalOrganization',
+          '@id': `${SITE_ORIGIN}/#organization`,
+          name: 'FlashMind ExamPrep',
+          url: `${SITE_ORIGIN}/`,
+          logo: `${SITE_ORIGIN}/assets/aistudio/logo_flashmind_77da4392.png`,
+        },
+        {
           '@type': 'WebPage',
           '@id': `${currentSEO.canonicalUrl}#webpage`,
           url: currentSEO.canonicalUrl,
@@ -108,8 +223,8 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
           description: activeTopicSEO.intro,
           dateModified: contentConfig.lastUpdated,
           provider: {
-            '@type': 'Organization',
-            name: 'FlashMind Quiz & Flashcards',
+            '@type': 'EducationalOrganization',
+            name: 'FlashMind ExamPrep',
             sameAs: `${SITE_ORIGIN}/`,
           },
         },
@@ -166,7 +281,7 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
         {
           '@type': 'FAQPage',
           '@id': `${currentSEO.canonicalUrl}#faq`,
-          mainEntity: contentConfig.faqs.map((faq) => ({
+          mainEntity: displayedFaqs.map((faq) => ({
             '@type': 'Question',
             name: faq.q,
             acceptedAnswer: {
@@ -179,7 +294,7 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
     };
 
     targetSchemaEl.textContent = JSON.stringify(structuredSchema);
-  }, [currentSEO, activeTopicSEO, contentConfig, activeProgrammatic]);
+  }, [currentSEO, activeTopicSEO, contentConfig, activeProgrammatic, displayedFaqs]);
 
   const handleCopyLink = () => {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
@@ -190,34 +305,35 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
   };
 
   return (
-    <div className="container-reading mt-12">
-      <article className="space-y-10">
-        {/* Freshness & Key Takeaway */}
-        <section className="ui-card space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#94a3b8] font-mono">
+    <div className="container-layout mt-12 border-t border-[#E2E8F0] pt-10">
+      <article className="max-w-4xl mx-auto space-y-12">
+        {/* About / Overview & Freshness */}
+        <section id="about-flashmind" className="ui-card-muted space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569] font-mono tabular-nums">
             <span>
               Last updated: <time dateTime={contentConfig.lastUpdated}>{contentConfig.lastUpdated}</time> ·{' '}
-              {contentConfig.questionCount.toLocaleString()}+ Verified Questions
+              {syncedMcqCount.toLocaleString()} Verified Solved MCQs
             </span>
             <Button variant="ghost" onClick={handleCopyLink} className="py-1 px-2.5 text-xs">
               {copiedUrl ? 'Link Copied' : 'Copy Page Link'}
             </Button>
           </div>
-          <p className="key-takeaway text-sm text-[#f1f5f9] leading-relaxed m-0">
+          <p className="key-takeaway text-sm text-[#0F172A] leading-relaxed m-0">
             {contentConfig.keyTakeaway}
           </p>
 
           {activeProgrammatic && (
-            <div className="pt-3 border-t border-[#1e293b] flex flex-wrap items-center gap-3 text-xs">
-              <span className="text-[#94a3b8]">Parent Subject:</span>
+            <div className="pt-3 border-t border-[#E2E8F0] flex flex-wrap items-center gap-3 text-xs">
+              <span className="text-[#475569] font-medium">Parent Subject:</span>
               <a
                 href={activeProgrammatic.parentPath}
                 onClick={(e) => onTopicLinkClick(e, activeProgrammatic.categoryId)}
-                className="ui-link font-medium"
+                className="ui-link font-semibold"
               >
                 {activeProgrammatic.parentTitle}
               </a>
-              <span className="text-[#94a3b8]">· Related Sub-Topics:</span>
+              <span className="text-[#94A3B8]">·</span>
+              <span className="text-[#475569] font-medium">Related Sub-Topics:</span>
               {activeProgrammatic.relatedSlugs.map((relSlug) => {
                 const rel = PROGRAMMATIC_QUESTION_ROUTES[relSlug];
                 if (!rel) return null;
@@ -236,27 +352,71 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
           )}
         </section>
 
-        {/* 1. Exam Pattern */}
-        <section id="syllabus-section" className="space-y-3">
-          <h2 className="text-lg font-semibold text-[#f1f5f9]">Exam Pattern</h2>
-          <p className="text-sm text-[#94a3b8]">{contentConfig.markingSchemeSummary}</p>
-          <div className="ui-card overflow-x-auto">
+        {/* 1. JKSSB 2026 Exam Pattern & Marking Scheme */}
+        <section id="syllabus-section" className="space-y-4">
+          <div className="space-y-1">
+            <h2 className="text-xl font-bold text-[#0F172A] tracking-tight">
+              JKSSB 2026 Exam Pattern &amp; Marking Scheme
+            </h2>
+            <p className="text-sm text-[#475569] leading-relaxed">
+              {contentConfig.markingSchemeSummary}
+            </p>
+          </div>
+
+          {/* Core CBT Marking Summary Strip */}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] p-3.5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                Total Questions
+              </div>
+              <div className="text-lg font-bold text-[#0F172A] mt-0.5 tabular-nums">
+                120 MCQs
+              </div>
+            </div>
+            <div className="rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] p-3.5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#475569]">
+                Exam Duration
+              </div>
+              <div className="text-lg font-bold text-[#0F172A] mt-0.5 tabular-nums">
+                120 Minutes
+              </div>
+            </div>
+            <div className="rounded-lg bg-[#F0FDF4] border border-[#BBF7D0] p-3.5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#15803D]">
+                Correct Answer
+              </div>
+              <div className="text-lg font-bold text-[#15803D] mt-0.5 tabular-nums">
+                +1.00 Mark
+              </div>
+            </div>
+            <div className="rounded-lg bg-[#FEF2F2] border border-[#FECACA] p-3.5">
+              <div className="text-[11px] font-semibold uppercase tracking-wider text-[#B91C1C]">
+                Negative Marking
+              </div>
+              <div className="text-lg font-bold text-[#B91C1C] mt-0.5 tabular-nums">
+                −0.25 Mark
+              </div>
+            </div>
+          </div>
+
+          {/* Detailed Section-Wise Exam Table */}
+          <div className="rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] overflow-x-auto">
             <table className="ui-table">
               <thead>
                 <tr>
-                  <th>Section</th>
+                  <th>Exam Section</th>
                   <th>Questions</th>
-                  <th>Marks</th>
-                  <th>Time</th>
+                  <th>Maximum Marks</th>
+                  <th>Time Allocation</th>
                 </tr>
               </thead>
               <tbody>
                 {contentConfig.examPatternTable.map((row, idx) => (
                   <tr key={idx}>
-                    <td>{row.section}</td>
-                    <td className="font-mono">{row.questions}</td>
-                    <td className="font-mono">{row.marks}</td>
-                    <td className="text-[#94a3b8]">{row.time}</td>
+                    <td className="font-medium text-[#0F172A]">{row.section}</td>
+                    <td className="font-mono tabular-nums text-[#0F172A]">{row.questions}</td>
+                    <td className="font-mono tabular-nums text-[#0F172A]">{row.marks}</td>
+                    <td className="text-[#475569]">{row.time}</td>
                   </tr>
                 ))}
               </tbody>
@@ -264,18 +424,88 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
           </div>
         </section>
 
-        {/* 2. Sample Questions (20 SSR'd Solved Questions) */}
+        {/* 2. Subjects Covered in Our Free JKSSB Question Bank */}
         <section className="space-y-4">
-          <h2 className="text-lg font-semibold text-[#f1f5f9]">
-            Sample Questions ({activeTopicSEO.shortName})
-          </h2>
-          <p className="text-sm text-[#94a3b8]">
-            Review {contentConfig.sampleQuestions.length} solved JKSSB multiple-choice questions with verified answers and explanations:
-          </p>
+          <div className="space-y-1">
+            <h2 className="text-xl font-bold text-[#0F172A] tracking-tight">
+              Subjects Covered in Our Free JKSSB Question Bank
+            </h2>
+            <p className="text-sm text-[#475569] leading-relaxed">
+              Every question in our {syncedMcqCount.toLocaleString()}-MCQ bank is mapped directly to official JKSSB CBT and OMR syllabi across all six core exam subjects:
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {CORE_SUBJECTS_GRID.map((subj) => (
+              <a
+                key={subj.catId}
+                href={subj.href}
+                onClick={(e) => {
+                  onTopicLinkClick(e, subj.catId);
+                  if (typeof window !== 'undefined') {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
+                }}
+                className="group rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#1D4ED8] p-4 flex flex-col justify-between gap-3 transition no-underline"
+              >
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-sm font-bold text-[#0F172A] group-hover:text-[#1D4ED8] transition-colors">
+                      {subj.title}
+                    </h3>
+                  </div>
+                  <p className="text-xs text-[#475569] leading-relaxed m-0">
+                    {subj.summary}
+                  </p>
+                </div>
+                <div className="pt-2 border-t border-[#E2E8F0] flex items-center justify-between text-xs">
+                  <span className="font-mono text-[#475569] tabular-nums">{subj.weightage}</span>
+                  <span className="font-semibold text-[#1D4ED8] group-hover:underline">
+                    Practice MCQs →
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        {/* 3. Frequently Asked Questions (JKSSB 2026) — 6 Collapsible Native Details/Summary Items */}
+        <section id="jkssb-faq" className="space-y-4">
+          <div className="space-y-1">
+            <h2 className="text-xl font-bold text-[#0F172A] tracking-tight">
+              Frequently Asked Questions (JKSSB 2026)
+            </h2>
+            <p className="text-sm text-[#475569]">
+              Quick answers on free mock tests, −0.25 negative marking, Notification 13/2025, and form photo upload rules.
+            </p>
+          </div>
+
+          <div className="space-y-2.5">
+            {displayedFaqs.map((faq, idx) => (
+              <details key={idx} className="faq-item" open={idx === 0}>
+                <summary>{faq.q}</summary>
+                <p className="mt-2.5 text-sm text-[#475569] leading-relaxed m-0">
+                  {faq.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        {/* 4. Sample Questions (SSR'd Solved Practice Bank) */}
+        <section className="space-y-4">
+          <div className="space-y-1">
+            <h2 className="text-xl font-bold text-[#0F172A] tracking-tight">
+              Solved Sample Questions ({activeTopicSEO.shortName})
+            </h2>
+            <p className="text-sm text-[#475569]">
+              Review {contentConfig.sampleQuestions.length} verified JKSSB multiple-choice questions with step-by-step explanations:
+            </p>
+          </div>
           <div className="space-y-3">
             {contentConfig.sampleQuestions.map((sq, idx) => (
               <div key={idx} className="ui-card space-y-3">
-                <h3 className="text-sm font-semibold text-[#f1f5f9] leading-relaxed">
+                <h3 className="text-sm font-semibold text-[#0F172A] leading-relaxed">
                   Q{idx + 1}. {sq.question}
                 </h3>
                 <ol className="space-y-1.5 text-sm list-none p-0 m-0">
@@ -286,31 +516,38 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
                         key={oIdx}
                         className={`px-3 py-2 rounded-lg border text-xs ${
                           isAnswer
-                            ? 'border-[#22c55e] bg-[#22c55e]/10 text-[#f1f5f9] font-medium'
-                            : 'border-[#1e293b] bg-[#030712] text-[#94a3b8]'
+                            ? 'border-[#15803D] bg-[#F0FDF4] text-[#14532D] font-semibold'
+                            : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569]'
                         }`}
                       >
                         <span className="font-mono mr-2">{String.fromCharCode(65 + oIdx)}.</span>
                         {opt}
+                        {isAnswer && (
+                          <span className="ml-2 text-[11px] font-semibold text-[#15803D]">
+                            (Correct)
+                          </span>
+                        )}
                       </li>
                     );
                   })}
                 </ol>
-                <details className="pt-2 border-t border-[#1e293b] text-xs text-[#94a3b8]" open={idx < 3}>
-                  <summary className="cursor-pointer font-medium text-[#6366f1] hover:underline">
+                <details className="pt-2 border-t border-[#E2E8F0] text-xs text-[#475569]" open={idx < 2}>
+                  <summary className="cursor-pointer font-semibold text-[#1D4ED8] hover:underline">
                     View Explanation (Answer: {sq.answer})
                   </summary>
-                  <p className="mt-2 leading-relaxed text-[#f1f5f9]">{sq.explanation}</p>
+                  <p className="mt-2 leading-relaxed text-[#0F172A]">{sq.explanation}</p>
                 </details>
               </div>
             ))}
           </div>
         </section>
 
-        {/* 3. Previous Year Papers */}
+        {/* 5. Previous Year Papers */}
         <section className="space-y-3">
-          <h2 className="text-lg font-semibold text-[#f1f5f9]">Previous Year Papers</h2>
-          <p className="text-sm text-[#94a3b8]">
+          <h2 className="text-xl font-bold text-[#0F172A] tracking-tight">
+            Previous Year Papers &amp; Official Syllabi
+          </h2>
+          <p className="text-sm text-[#475569]">
             Download official JKSSB question papers and syllabus notifications in PDF format:
           </p>
           <div className="space-y-3">
@@ -320,17 +557,17 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
                 className="ui-card flex flex-col sm:flex-row sm:items-center justify-between gap-3"
               >
                 <div className="space-y-1">
-                  <div className="text-xs font-mono text-[#94a3b8]">
+                  <div className="text-xs font-mono text-[#475569] tabular-nums">
                     {pdf.exam} · {pdf.year} · {pdf.fileSize}
                   </div>
-                  <h3 className="text-sm font-semibold text-[#f1f5f9]">{pdf.title}</h3>
+                  <h3 className="text-sm font-semibold text-[#0F172A]">{pdf.title}</h3>
                 </div>
                 <a
                   href={pdf.pdfUrl}
                   download
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-ghost shrink-0"
+                  className="btn-ghost shrink-0 text-xs"
                 >
                   Download PDF
                 </a>
@@ -339,38 +576,36 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
           </div>
         </section>
 
-        {/* 4. Preparation Strategy */}
-        <section className="space-y-3">
-          <h2 className="text-lg font-semibold text-[#f1f5f9]">Preparation Strategy</h2>
-          <div className="space-y-4 text-sm text-[#94a3b8] leading-relaxed">
+        {/* 6. Preparation Strategy & Subject Weightage */}
+        <section className="space-y-4">
+          <h2 className="text-xl font-bold text-[#0F172A] tracking-tight">
+            Preparation Strategy &amp; Syllabus Weightage
+          </h2>
+          <div className="space-y-3 text-sm text-[#0F172A] leading-relaxed">
             {contentConfig.preparationStrategy.map((para, idx) => (
-              <p key={idx} className="ui-card m-0 text-[#f1f5f9]">
+              <p key={idx} className="ui-card-muted m-0">
                 {para}
               </p>
             ))}
           </div>
-        </section>
 
-        {/* 5. Subject Weightage & Syllabus Highlights */}
-        <section className="space-y-3">
-          <h2 className="text-lg font-semibold text-[#f1f5f9]">Subject Weightage</h2>
-          <div className="space-y-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {contentConfig.subjectWeightage.map((sw, idx) => (
               <div key={idx} className="ui-card space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm font-semibold text-[#f1f5f9]">{sw.subject}</h3>
-                  <span className="ui-badge ui-badge-accent font-mono">{sw.marks}</span>
+                  <h3 className="text-sm font-semibold text-[#0F172A]">{sw.subject}</h3>
+                  <span className="ui-badge ui-badge-accent font-mono tabular-nums">{sw.marks}</span>
                 </div>
-                <p className="text-xs text-[#94a3b8] leading-relaxed m-0">{sw.highYieldTopics}</p>
+                <p className="text-xs text-[#475569] leading-relaxed m-0">{sw.highYieldTopics}</p>
               </div>
             ))}
           </div>
 
-          <div className="ui-card space-y-2 mt-4">
-            <h3 className="text-sm font-semibold text-[#f1f5f9]">
+          <div className="ui-card-muted space-y-2">
+            <h3 className="text-sm font-semibold text-[#0F172A]">
               Key Syllabus Clauses ({activeTopicSEO.shortName})
             </h3>
-            <ul className="list-disc pl-5 space-y-1.5 text-xs text-[#94a3b8]">
+            <ul className="list-disc pl-5 space-y-1.5 text-xs text-[#475569]">
               {activeDetails.syllabusTopics.map((item, idx) => (
                 <li key={idx}>{item}</li>
               ))}
@@ -378,34 +613,19 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
           </div>
         </section>
 
-        {/* 6. FAQ */}
-        <section className="space-y-3">
-          <h2 className="text-lg font-semibold text-[#f1f5f9]">FAQ</h2>
-          <dl className="space-y-3">
-            {contentConfig.faqs.map((faq, idx) => (
-              <div key={idx} className="ui-card space-y-1.5">
-                <dt className="text-sm font-semibold text-[#f1f5f9]">
-                  Q{idx + 1}. {faq.q}
-                </dt>
-                <dd className="text-xs text-[#94a3b8] leading-relaxed m-0">{faq.a}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        {/* 7. Sub-Topic Question Banks (Programmatic SEO Internal Links) */}
-        <section className="space-y-3">
-          <h2 className="text-lg font-semibold text-[#f1f5f9]">
-            Sub-Topic Practice Pages ({activeTopicSEO.shortName})
-          </h2>
-          <div className="ui-card">
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 list-none p-0 m-0 text-xs">
+        {/* 7. Sub-Topic Practice Pages & All Modules Directory */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="ui-card space-y-3">
+            <h2 className="text-base font-bold text-[#0F172A]">
+              Sub-Topic Practice Pages ({activeTopicSEO.shortName})
+            </h2>
+            <ul className="space-y-1.5 list-none p-0 m-0 text-xs">
               {programmaticChildren.map((prog) => (
                 <li key={prog.slug}>
                   <a
                     href={prog.path}
                     onClick={(e) => onProgrammaticLinkClick && onProgrammaticLinkClick(e, prog.slug)}
-                    className="ui-link block py-1"
+                    className="ui-link block py-0.5"
                   >
                     {prog.subTopic}
                   </a>
@@ -413,13 +633,10 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
               ))}
             </ul>
           </div>
-        </section>
 
-        {/* 8. All 17 JKSSB Subject & Exam Pages */}
-        <section className="space-y-3">
-          <h2 className="text-lg font-semibold text-[#f1f5f9]">All JKSSB Practice Modules</h2>
-          <div className="ui-card">
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 list-none p-0 m-0 text-xs">
+          <div className="ui-card space-y-3">
+            <h2 className="text-base font-bold text-[#0F172A]">All JKSSB Practice Modules</h2>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 list-none p-0 m-0 text-xs">
               {Object.values(KEYWORD_MAP).map((entry) => (
                 <li key={entry.path}>
                   <a
@@ -463,7 +680,7 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
                         onTopicLinkClick(e, 'jkpsi');
                       }
                     }}
-                    className="ui-link block py-1"
+                    className="ui-link block py-0.5"
                   >
                     {entry.primary}
                   </a>
@@ -472,10 +689,10 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
             </ul>
           </div>
         </section>
-      </article>
 
-      {/* Lead Magnet Aside */}
-      <LeadMagnet leadMagnet={contentConfig.leadMagnet} />
+        {/* Lead Magnet Aside */}
+        <LeadMagnet leadMagnet={contentConfig.leadMagnet} />
+      </article>
     </div>
   );
 };

@@ -16,6 +16,7 @@ export type Difficulty = 'beginner' | 'intermediate' | 'advanced';
 export interface Flashcard {
   id: string;
   categoryId: CategoryId;
+  sectionLabel?: string; // Optional syllabus module/unit label for exam-specific mocks
   question: string;
   answer: string;
   options: string[]; // 4 options for quiz mode (one matches answer)
@@ -76,9 +77,10 @@ export interface ChatMessage {
 export type ChatRolePreset = 'mentor' | 'accounting' | 'gk' | 'mnemonics' | 'custom';
 
 export interface ActiveMockConfig {
-  type: 'full' | 'section';
+  type: 'full' | 'section' | 'notif13';
   testNumber?: number; // 1 to 10 for full syllabus tests
   sectionId?: CategoryId | 'all';
+  annexure?: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
   autoStart?: boolean;
 }
 
@@ -87,6 +89,7 @@ export interface MockTestResult {
   title: string;
   sectionId: CategoryId | 'all';
   testNumber?: number;
+  examKey?: string;
   date: string;
   totalQuestions: number;
   timeTakenSeconds: number;
@@ -99,7 +102,7 @@ export interface MockTestResult {
   accuracy: number;
   negativeDeduction: number;
   sectionBreakdown: {
-    sectionId: CategoryId;
+    sectionId: string;
     sectionName: string;
     total: number;
     correct: number;

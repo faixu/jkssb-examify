@@ -59,65 +59,67 @@ export const FlipCard: React.FC<FlipCardProps> = ({
         }`}
       >
         {/* ================= FRONT SIDE ================= */}
-        <div className="absolute inset-0 w-full h-full backface-hidden rounded-3xl bg-slate-900 border border-slate-800 p-4 sm:p-8 flex flex-col justify-between shadow-2xl shadow-slate-950/80 hover:border-indigo-500/50 transition-colors">
-          {/* Top Bar */}
-          <div className="flex items-center justify-between gap-2 border-b border-slate-800/80 pb-4">
+        <div className="absolute inset-0 w-full h-full backface-hidden rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#CBD5E1] p-5 sm:p-8 flex flex-col justify-between shadow-sm transition-colors">
+          <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-4">
             <div className="flex items-center gap-2">
-              <span className={`px-2.5 py-1 rounded-full text-xs font-bold ${category.bgLight} border border-indigo-500/20`}>
+              <span className="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">
                 {category.name}
               </span>
-              <span className="text-[11px] font-semibold text-slate-400 capitalize px-2 py-0.5 rounded-md bg-slate-800/80">
+              <span className="text-xs font-medium text-[#475569] capitalize px-2 py-0.5 rounded-md bg-[#F8FAFC] border border-[#E2E8F0]">
                 {card.difficulty}
               </span>
             </div>
 
             <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
               <button
+                type="button"
                 onClick={(e) => handleSpeak(e, card.question)}
-                className={`p-2 rounded-xl transition ${
-                  isSpeaking ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white bg-slate-800/60 hover:bg-slate-800'
+                className={`p-2 rounded-lg border transition cursor-pointer ${
+                  isSpeaking
+                    ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
+                    : 'text-[#475569] hover:text-[#0F172A] bg-[#F8FAFC] border-[#E2E8F0]'
                 }`}
-                title="Read question aloud (Speech synthesis)"
+                title="Read question aloud"
               >
                 <Volume2 className="w-4 h-4" />
               </button>
 
               <button
+                type="button"
                 onClick={onToggleBookmark}
-                className={`p-2 rounded-xl transition ${
+                className={`p-2 rounded-lg border transition cursor-pointer ${
                   isBookmarked
-                    ? 'text-amber-400 bg-amber-500/10 border border-amber-500/20'
-                    : 'text-slate-400 hover:text-white bg-slate-800/60 hover:bg-slate-800'
+                    ? 'text-[#B45309] bg-[#FFFBEB] border-[#FDE68A]'
+                    : 'text-[#475569] hover:text-[#0F172A] bg-[#F8FAFC] border-[#E2E8F0]'
                 }`}
                 title={isBookmarked ? 'Remove bookmark' : 'Bookmark card'}
               >
-                <Bookmark className={`w-4 h-4 ${isBookmarked ? 'fill-amber-400' : ''}`} />
+                <Bookmark className={`w-4 h-4 ${isBookmarked ? 'fill-[#B45309]' : ''}`} />
               </button>
             </div>
           </div>
 
-          {/* Question Center */}
-          <div className="my-auto py-3 sm:py-8 text-center">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 text-xs font-semibold mb-3 sm:mb-4 border border-indigo-500/20">
+          <div className="my-auto py-4 sm:py-8 text-center">
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1D4ED8] mb-3">
               <HelpCircle className="w-3.5 h-3.5" />
-              Question
+              <span>Question</span>
             </div>
-            <h2 className="text-base sm:text-xl lg:text-2xl font-extrabold text-white tracking-tight leading-relaxed max-w-xl mx-auto">
+            <h2 className="text-base sm:text-xl font-bold text-[#0F172A] leading-[1.55] max-w-xl mx-auto">
               {card.question}
             </h2>
 
-            {/* Hint Box (Optional preview) */}
             {card.tip && (
               <div className="mt-4" onClick={(e) => e.stopPropagation()}>
                 {showTip ? (
-                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-amber-500/10 text-amber-300 text-xs font-medium border border-amber-500/20 animate-fade-in">
-                    <Lightbulb className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-[#FFFBEB] text-[#B45309] text-xs font-medium border border-[#FDE68A]">
+                    <Lightbulb className="w-3.5 h-3.5 shrink-0" />
                     <span>{card.tip}</span>
                   </div>
                 ) : (
                   <button
+                    type="button"
                     onClick={() => setShowTip(true)}
-                    className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-amber-300 transition"
+                    className="inline-flex items-center gap-1.5 text-xs text-[#475569] hover:text-[#1D4ED8] bg-transparent border-0 cursor-pointer transition"
                   >
                     <Lightbulb className="w-3.5 h-3.5" />
                     <span>Show hint</span>
@@ -127,67 +129,66 @@ export const FlipCard: React.FC<FlipCardProps> = ({
             )}
           </div>
 
-          {/* Bottom Flip Prompt */}
-          <div className="flex items-center justify-between pt-4 border-t border-slate-800/80 text-xs text-slate-400">
-            <div className="flex items-center gap-1.5 text-slate-500">
-              <span className="hidden sm:inline">Press <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-mono text-[10px]">Space</kbd> or</span>
+          <div className="flex items-center justify-between pt-4 border-t border-[#E2E8F0] text-xs text-[#475569]">
+            <div>
+              <span className="hidden sm:inline">
+                Press <kbd className="px-1.5 py-0.5 rounded bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] font-mono text-[10px]">Space</kbd> or{' '}
+              </span>
               <span>Tap to flip</span>
             </div>
-            <div className="flex items-center gap-1.5 text-indigo-400 font-semibold group-hover:text-indigo-300">
+            <div className="flex items-center gap-1.5 text-[#1D4ED8] font-semibold">
               <span>Show Answer</span>
-              <RotateCw className="w-3.5 h-3.5 transition-transform group-hover:rotate-180 duration-500" />
+              <RotateCw className="w-3.5 h-3.5" />
             </div>
           </div>
         </div>
 
         {/* ================= BACK SIDE ================= */}
-        <div className="absolute inset-0 w-full h-full backface-hidden rotate-y-180 rounded-3xl bg-gradient-to-b from-slate-900 to-indigo-950/40 border border-indigo-500/40 p-4 sm:p-8 flex flex-col justify-between shadow-2xl shadow-indigo-950/50">
-          {/* Top Bar */}
-          <div className="flex items-center justify-between gap-2 border-b border-indigo-500/20 pb-4">
+        <div className="absolute inset-0 w-full h-full backface-hidden rotate-y-180 rounded-2xl bg-[#F8FAFC] border border-[#BFDBFE] p-5 sm:p-8 flex flex-col justify-between shadow-sm">
+          <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-4">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#F0FDF4] text-[#15803D] border border-[#BBF7D0]">
                 <CheckCircle className="w-3.5 h-3.5" />
                 Correct Answer
               </span>
-              <span className="text-xs text-slate-400 font-medium">{category.name}</span>
+              <span className="text-xs text-[#475569] font-medium">{category.name}</span>
             </div>
 
             <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
               <button
+                type="button"
                 onClick={(e) => handleSpeak(e, `${card.answer}. ${card.explanation}`)}
-                className="p-2 rounded-xl text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-800 transition"
+                className="p-2 rounded-lg text-[#475569] hover:text-[#0F172A] bg-[#FFFFFF] border border-[#E2E8F0] cursor-pointer transition"
                 title="Read answer aloud"
               >
-                <Volume2 className="w-4 h-4 text-indigo-300" />
+                <Volume2 className="w-4 h-4 text-[#1D4ED8]" />
               </button>
             </div>
           </div>
 
-          {/* Answer Body */}
           <div className="my-auto py-4 overflow-y-auto max-h-[240px] pr-1">
-            <h3 className="text-xl sm:text-2xl font-black text-emerald-300 tracking-tight mb-3">
+            <h3 className="text-lg sm:text-xl font-extrabold text-[#15803D] tracking-tight mb-3">
               {card.answer}
             </h3>
 
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal mb-3">
+            <p className="text-sm sm:text-[15px] text-[#0F172A] leading-[1.6] font-normal mb-3">
               {card.explanation}
             </p>
 
             {card.tip && (
-              <div className="mt-3 p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-xs text-indigo-200 flex items-start gap-2.5">
-                <Sparkles className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
+              <div className="mt-3 p-3 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-xs text-[#1E3A8A] flex items-start gap-2.5">
+                <Sparkles className="w-4 h-4 text-[#1D4ED8] shrink-0 mt-0.5" />
                 <div>
-                  <span className="font-bold text-white block mb-0.5">Quick takeaway / Mnemonic:</span>
+                  <span className="font-bold block mb-0.5">Quick takeaway:</span>
                   <span>{card.tip}</span>
                 </div>
               </div>
             )}
           </div>
 
-          {/* Bottom Prompt */}
-          <div className="flex items-center justify-between pt-4 border-t border-indigo-500/20 text-xs text-indigo-300">
+          <div className="flex items-center justify-between pt-4 border-t border-[#E2E8F0] text-xs text-[#475569]">
             <span>Rate your recall below to schedule next review</span>
-            <span className="flex items-center gap-1 hover:text-white">
+            <span className="flex items-center gap-1 text-[#1D4ED8] font-semibold">
               <span>Flip back</span>
               <RotateCw className="w-3.5 h-3.5" />
             </span>

@@ -44,7 +44,6 @@ export const PushToTelegramButton: React.FC<PushToTelegramButtonProps> = ({
   const [accessDeniedMessage, setAccessDeniedMessage] = useState<string | null>(null);
   const widgetContainerRef = useRef<HTMLDivElement>(null);
 
-  // Verify sessionStorage on mount and register window.onTelegramAuth(user)
   useEffect(() => {
     const verifySessionFromStorage = () => {
       try {
@@ -96,7 +95,6 @@ export const PushToTelegramButton: React.FC<PushToTelegramButtonProps> = ({
     };
   }, []);
 
-  // Dynamically load https://telegram.org/js/telegram-widget.js?22 when not authenticated
   useEffect(() => {
     if (isAdmin || !widgetContainerRef.current) return;
 
@@ -118,7 +116,6 @@ export const PushToTelegramButton: React.FC<PushToTelegramButtonProps> = ({
     };
   }, [isAdmin]);
 
-  // Reset broadcast status when the active question changes
   useEffect(() => {
     setStatus('idle');
     setErrorMessage(null);
@@ -176,34 +173,34 @@ export const PushToTelegramButton: React.FC<PushToTelegramButtonProps> = ({
             onClick={handleBroadcast}
             disabled={status === 'loading'}
             title={`Broadcast this MCQ as an interactive Quiz Poll to ${channelHandle}`}
-            className={`inline-flex items-center justify-center gap-1.5 rounded-xl font-bold transition-all duration-200 select-none border shadow-sm ${
+            className={`inline-flex items-center justify-center gap-1.5 rounded-lg font-semibold transition-colors select-none border ${
               compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-xs'
             } ${
               status === 'success'
-                ? 'bg-emerald-600 text-white border-emerald-400 shadow-emerald-500/25 cursor-default'
+                ? 'bg-[#15803D] text-white border-[#15803D] cursor-default'
                 : status === 'loading'
-                ? 'bg-sky-600/60 text-sky-100 border-sky-400/40 cursor-not-allowed opacity-80'
-                : 'bg-gradient-to-r from-[#229ED9] to-sky-600 hover:from-sky-500 hover:to-blue-600 text-white border-sky-400/40 hover:shadow-md hover:shadow-sky-500/20 active:scale-95 cursor-pointer'
+                ? 'bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE] cursor-not-allowed opacity-80'
+                : 'bg-[#1D4ED8] hover:bg-[#1E40AF] text-white border-[#1D4ED8] cursor-pointer'
             }`}
           >
             {status === 'loading' && (
               <>
                 <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
-                <span>Broadcasting...</span>
+                <span>Broadcasting…</span>
               </>
             )}
 
             {status === 'success' && (
               <>
                 <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                <span>✅ Sent to {channelHandle}!</span>
+                <span>Sent to {channelHandle}</span>
               </>
             )}
 
             {status === 'idle' && (
               <>
                 <Send className="w-3 h-3 shrink-0" />
-                <span>✈️ Push to Telegram</span>
+                <span>Push to Telegram</span>
               </>
             )}
           </button>
@@ -212,7 +209,7 @@ export const PushToTelegramButton: React.FC<PushToTelegramButtonProps> = ({
             type="button"
             onClick={handleAdminLogout}
             title="Clear Telegram Admin Session"
-            className={`inline-flex items-center justify-center gap-1 rounded-xl font-bold transition-all duration-200 border bg-slate-800 hover:bg-rose-950/80 text-slate-300 hover:text-rose-200 border-slate-700 hover:border-rose-500/50 cursor-pointer ${
+            className={`inline-flex items-center justify-center gap-1 rounded-lg font-semibold transition-colors border bg-[#FFFFFF] hover:bg-[#FEF2F2] text-[#475569] hover:text-[#B91C1C] border-[#E2E8F0] hover:border-[#FECACA] cursor-pointer ${
               compact ? 'px-2 py-1 text-[11px]' : 'px-2.5 py-1.5 text-xs'
             }`}
           >
@@ -231,11 +228,11 @@ export const PushToTelegramButton: React.FC<PushToTelegramButtonProps> = ({
               <button
                 type="button"
                 onClick={() => setShowIdPrompt(true)}
-                className={`inline-flex items-center gap-1 rounded-xl font-bold border bg-slate-900 hover:bg-slate-800 text-sky-300 border-sky-500/40 transition cursor-pointer ${
+                className={`inline-flex items-center gap-1 rounded-lg font-semibold border bg-[#FFFFFF] hover:bg-[#F8FAFC] text-[#0F172A] border-[#CBD5E1] transition-colors cursor-pointer ${
                   compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-xs'
                 }`}
               >
-                <KeyRound className="w-3 h-3 text-sky-400 shrink-0" />
+                <KeyRound className="w-3 h-3 text-[#1D4ED8] shrink-0" />
                 <span>Admin Sign In</span>
               </button>
             ) : (
@@ -245,18 +242,18 @@ export const PushToTelegramButton: React.FC<PushToTelegramButtonProps> = ({
                   value={adminIdInput}
                   onChange={(e) => setAdminIdInput(e.target.value)}
                   placeholder="Telegram ID"
-                  className="px-2 py-1 rounded-lg bg-slate-950 border border-slate-700 focus:border-sky-400 text-xs text-white w-28 font-mono outline-none"
+                  className="px-2 py-1 rounded-lg bg-[#FFFFFF] border border-[#CBD5E1] focus:border-[#1D4ED8] text-xs text-[#0F172A] w-28 font-mono outline-none"
                 />
                 <button
                   type="submit"
-                  className="px-2.5 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold cursor-pointer"
                 >
                   Unlock
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowIdPrompt(false)}
-                  className="p-1 text-slate-400 hover:text-white cursor-pointer"
+                  className="p-1 text-[#475569] hover:text-[#0F172A] cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -266,14 +263,14 @@ export const PushToTelegramButton: React.FC<PushToTelegramButtonProps> = ({
           {accessDeniedMessage && (
             <div
               role="alert"
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-rose-950/95 border border-rose-500/50 text-rose-200 text-[11px] shadow-md"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] text-[11px]"
             >
-              <ShieldAlert className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+              <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
               <span>{accessDeniedMessage}</span>
               <button
                 type="button"
                 onClick={() => setAccessDeniedMessage(null)}
-                className="text-rose-400 hover:text-white transition cursor-pointer ml-1"
+                className="text-[#B91C1C] hover:text-[#7F1D1D] transition cursor-pointer ml-1"
                 aria-label="Dismiss access denied alert"
               >
                 <X className="w-3 h-3" />
@@ -286,14 +283,14 @@ export const PushToTelegramButton: React.FC<PushToTelegramButtonProps> = ({
       {errorMessage && (
         <div
           role="alert"
-          className="flex items-start gap-2 px-3 py-2 rounded-xl bg-rose-950/95 border border-rose-500/50 text-rose-200 text-[11px] max-w-xs sm:max-w-sm shadow-lg animate-in fade-in duration-150"
+          className="flex items-start gap-2 px-3 py-2 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-[#B91C1C] text-[11px] max-w-xs sm:max-w-sm"
         >
-          <AlertCircle className="w-3.5 h-3.5 text-rose-400 shrink-0 mt-0.5" />
+          <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" />
           <span className="flex-1 leading-snug text-left">{errorMessage}</span>
           <button
             type="button"
             onClick={() => setErrorMessage(null)}
-            className="text-rose-400 hover:text-white transition cursor-pointer shrink-0"
+            className="text-[#B91C1C] hover:text-[#7F1D1D] transition cursor-pointer shrink-0"
             aria-label="Dismiss Telegram error"
           >
             <X className="w-3.5 h-3.5" />

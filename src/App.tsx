@@ -1,6 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { CategoryId, Flashcard, StudyMode, UserStats, ActiveMockConfig } from './types';
 import { getAllCards, loadCardsForCategory, loadUserStats } from './utils/storage';
+import { deduplicateFlashcards } from './data/initialDecks';
 import {
   resolveRouteFromLocation,
   getCanonicalSEO,
@@ -17,7 +18,6 @@ import { TypingSpeedTest } from './components/TypingSpeedTest';
 import { PhotoSignatureResizer } from './components/PhotoSignatureResizer';
 import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
 import { ContactUsModal } from './components/ContactUsModal';
-import { Crop } from 'lucide-react';
 
 export default function App() {
   const initialRoute =
@@ -37,13 +37,18 @@ export default function App() {
   const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
-  // Load and randomize active category's question pool on load or category change
+  // Load full question bank so Hero, Subject dropdown, and Sub-Topic dropdown stay dynamically synced
   useEffect(() => {
     let cancelled = false;
 
     async function loadActiveQuestions() {
       const updated = await loadCardsForCategory(selectedCategory);
       if (!cancelled) setCards(updated);
+      // Also ensure full bank is cached in background when landing on a specific category
+      if (selectedCategory !== 'all') {
+        const fullBank = await loadCardsForCategory('all');
+        if (!cancelled) setCards(fullBank);
+      }
     }
 
     loadActiveQuestions().catch(() => {});
@@ -52,6 +57,9 @@ export default function App() {
       cancelled = true;
     };
   }, [selectedCategory, currentMode]);
+
+  // Dynamically calculated unique question count across the loaded bank
+  const totalUniqueMcqs = useMemo(() => deduplicateFlashcards(cards).length, [cards]);
 
   // Listen for browser back/forward navigation (popstate)
   useEffect(() => {
@@ -147,6 +155,13 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  const handleOpenNotif13Mocks = () => {
+    setProgrammaticSlug(null);
+    setActiveSubTopic(undefined);
+    setActiveMockConfig({ type: 'notif13' });
+    setCurrentMode('mock');
+  };
+
   const currentSEO = getCanonicalSEO(currentMode, selectedCategory, programmaticSlug);
   const contentConfig = getPageContentConfig(currentSEO.path);
 
@@ -159,30 +174,53 @@ export default function App() {
         if (mode !== 'mock') setActiveMockConfig(null);
         setCurrentMode(mode);
       }}
+      onSelectNotif13Mocks={handleOpenNotif13Mocks}
       onSelectHome={(e) => handleTopicLinkClick(e, 'all')}
       onOpenPrivacy={() => setIsPrivacyModalOpen(true)}
       onOpenContact={() => setIsContactModalOpen(true)}
     >
-      {/* Hero (Clean, No Fluff — Max width 720px reading container) */}
-      <div className="container-reading mb-8">
-        <header className="space-y-3">
-          <h1 className="text-2xl font-bold text-[#f1f5f9] leading-tight m-0">
-            {currentSEO.h1}
-          </h1>
-          <p className="text-sm text-[#94a3b8] leading-relaxed m-0">
-            {currentSEO.description}
-          </p>
+      {/* Compact Editorial Hero — keeps Subject/Sub-Topic filters & Question 1 above the fold */}
+      <section className="container-layout mb-5 pb-4 border-b border-[#E2E8F0]">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div className="space-y-1.5 max-w-2xl">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] leading-tight tracking-tight m-0">
+              {currentSEO.h1}
+            </h1>
+            <p className="text-sm text-[#475569] leading-relaxed m-0">
+              {currentSEO.path === '/' && totalUniqueMcqs > 500
+                ? `Practice ${totalUniqueMcqs.toLocaleString()} verified JKSSB MCQs, 120-question CBT mocks with −0.25 negative marking, and J&K Current Affairs — 100% free.`
+                : currentSEO.description}
+            </p>
+          </div>
+
           {currentMode !== 'photo_resizer' && (
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
               <a
-                href="#quiz-container"
+                href="/jkssb-faa-mock-test"
                 onClick={(e) => {
                   e.preventDefault();
-                  document.getElementById('quiz-container')?.scrollIntoView({ behavior: 'smooth' });
+                  if (currentMode === 'mock') {
+                    document.getElementById('quiz-container')?.scrollIntoView({ behavior: 'smooth' });
+                  } else {
+                    setProgrammaticSlug(null);
+                    setActiveSubTopic(undefined);
+                    setActiveMockConfig(null);
+                    setCurrentMode('mock');
+                  }
                 }}
-                className="btn-primary"
+                className="btn-primary whitespace-nowrap"
               >
-                Start Free Test
+                Start Free Mock Test
+              </a>
+              <a
+                href="/jkssb-faa-mock-test"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleOpenNotif13Mocks();
+                }}
+                className="btn-ghost whitespace-nowrap"
+              >
+                Notif. 13/2025 &amp; 2026 Mocks
               </a>
               <a
                 href="#syllabus-section"
@@ -190,24 +228,16 @@ export default function App() {
                   e.preventDefault();
                   document.getElementById('syllabus-section')?.scrollIntoView({ behavior: 'smooth' });
                 }}
-                className="btn-ghost"
+                className="btn-ghost whitespace-nowrap"
               >
                 View Syllabus
               </a>
-              <a
-                href="/jkssb-photo-signature-resizer"
-                onClick={(e) => handleModeLinkClick(e, 'photo_resizer')}
-                className="btn-ghost"
-              >
-                <Crop className="w-4 h-4 text-[#6366f1] shrink-0" aria-hidden="true" />
-                <span>Photo &amp; Signature Resizer</span>
-              </a>
             </div>
           )}
-        </header>
-      </div>
+        </div>
+      </section>
 
-      {/* Quiz Module (Interactive, SSR'd — Two-column desktop layout container) */}
+      {/* Primary Interactive Workspace (Quiz / Mock / Current Affairs / Tools) */}
       <section
         id="quiz-container"
         aria-labelledby="quiz-heading"
@@ -257,7 +287,7 @@ export default function App() {
 
         {currentMode === 'calculator' && (
           <NegativeMarkingCalculator
-            isDarkMode={true}
+            isDarkMode={false}
             onNavigateToMock={() => {
               setActiveMockConfig(null);
               setCurrentMode('mock');
@@ -266,7 +296,7 @@ export default function App() {
           />
         )}
 
-        {currentMode === 'typing' && <TypingSpeedTest isDarkMode={true} />}
+        {currentMode === 'typing' && <TypingSpeedTest isDarkMode={false} />}
 
         {currentMode === 'photo_resizer' && (
           <PhotoSignatureResizer
@@ -280,11 +310,12 @@ export default function App() {
         )}
       </section>
 
-      {/* Content Sections (Clean Prose + Lead Magnet Aside inside 720px reading container) */}
+      {/* Crawlable Editorial SEO Section (Exam Pattern, Subjects, 6 Collapsible FAQs) */}
       <ContentSection
         currentMode={currentMode}
         selectedCategory={selectedCategory}
         currentSEO={currentSEO}
+        totalUniqueMcqs={totalUniqueMcqs}
         onTopicLinkClick={handleTopicLinkClick}
         onMockLinkClick={handleMockLinkClick}
         onModeLinkClick={handleModeLinkClick}

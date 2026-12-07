@@ -19,13 +19,13 @@ export const QuizProgress: React.FC<QuizProgressProps> = ({
 
   return (
     <div className="mb-4 space-y-2">
-      <div className="flex items-center justify-between text-xs text-[#94a3b8] font-mono">
-        <span>
+      <div className="flex items-center justify-between text-xs text-[#475569] font-mono tabular-nums">
+        <span className="font-medium text-[#0F172A]">
           Question {clampedCurrent} of {safeTotal}
         </span>
         <span>
-          Correct: <strong className="text-[#22c55e]">{correctCount}</strong> · Wrong:{' '}
-          <strong className="text-[#ef4444]">{wrongCount}</strong>
+          Correct: <strong className="text-[#15803D]">{correctCount}</strong> · Wrong:{' '}
+          <strong className="text-[#B91C1C]">{wrongCount}</strong>
         </span>
       </div>
       <div
@@ -34,10 +34,10 @@ export const QuizProgress: React.FC<QuizProgressProps> = ({
         aria-valuemin={1}
         aria-valuemax={safeTotal}
         aria-label={`Question ${clampedCurrent} of ${safeTotal}`}
-        className="w-full h-1.5 bg-[#0f172a] border border-[#1e293b] rounded-full overflow-hidden"
+        className="w-full h-1.5 bg-[#F1F5F9] border border-[#E2E8F0] rounded-full overflow-hidden"
       >
         <div
-          className="h-full bg-[#6366f1] transition-all duration-150"
+          className="h-full bg-[#1D4ED8] transition-all duration-150"
           style={{ width: `${percentage}%` }}
         />
       </div>

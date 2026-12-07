@@ -213,16 +213,14 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
 
   const activeCategoryMeta = CATEGORIES.find((c) => c.id === selectedCategory);
   const getCategoryDisplayCount = (catId: CategoryId | 'all') => {
-    const loadedCount =
-      catId === 'all' ? cards.length : cards.filter((c) => c.categoryId === catId).length;
-    return Math.max(CATEGORY_QUESTION_COUNTS[catId] || 0, loadedCount);
+    return catId === 'all' ? cards.length : cards.filter((c) => c.categoryId === catId).length;
   };
   const activeCount = getCategoryDisplayCount(selectedCategory);
 
   return (
-    <div className="w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 min-h-[720px]">
+    <div className="container-layout py-6 sm:py-8 min-h-[720px]">
       {/* Category & Filters Header */}
-      <div className="mb-6 space-y-4 min-h-[104px]">
+      <div className="mb-6 space-y-4">
         {/* Clean Subject Selection Dropdown & Quick Access */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           {/* Custom Interactive Subject Dropdown */}
@@ -230,18 +228,12 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
             <button
               type="button"
               onClick={() => setIsSubjectDropdownOpen((prev) => !prev)}
-              className="w-full sm:w-auto min-w-[280px] md:min-w-[340px] flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-slate-900/90 hover:bg-slate-850 border border-slate-700/80 hover:border-indigo-500/60 shadow-lg shadow-black/30 transition-all cursor-pointer group text-left"
+              className="w-full sm:w-auto min-w-[280px] md:min-w-[340px] flex items-center justify-between gap-3 px-4 py-2.5 rounded-xl bg-[#FFFFFF] hover:bg-[#F8FAFC] border border-[#E2E8F0] hover:border-[#CBD5E1] transition cursor-pointer group text-left"
               aria-expanded={isSubjectDropdownOpen}
               aria-haspopup="listbox"
             >
               <div className="flex items-center gap-3 min-w-0">
-                <div
-                  className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 shadow-inner ${
-                    selectedCategory === 'all'
-                      ? 'bg-indigo-600/20 text-indigo-400 border border-indigo-500/30'
-                      : activeCategoryMeta?.bgLight || 'bg-slate-800 text-slate-300'
-                  }`}
-                >
+                <div className="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">
                   {selectedCategory === 'all' ? (
                     <Layers className="w-4 h-4" />
                   ) : (
@@ -249,27 +241,27 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
                   )}
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[10px] uppercase tracking-wider font-extrabold text-slate-400 flex items-center gap-1.5">
+                  <div className="text-[11px] uppercase tracking-wider font-semibold text-[#475569] flex items-center gap-1.5">
                     <span>Subject Deck</span>
                     {activeCategoryMeta?.marks && (
-                      <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold">
+                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#F0FDF4] text-[#15803D] border border-[#BBF7D0] font-semibold">
                         {activeCategoryMeta.marks} Marks
                       </span>
                     )}
                   </div>
-                  <div className="text-sm font-bold text-white group-hover:text-indigo-300 transition-colors truncate">
+                  <div className="text-sm font-bold text-[#0F172A] group-hover:text-[#1D4ED8] transition-colors truncate">
                     {selectedCategory === 'all' ? 'All Subjects Combined' : activeCategoryMeta?.name}
                   </div>
                 </div>
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
-                <span className="text-xs font-mono font-semibold text-slate-300 bg-slate-800/80 px-2 py-0.5 rounded-lg border border-slate-700/60">
+                <span className="text-xs font-mono font-semibold text-[#0F172A] bg-[#F8FAFC] px-2 py-0.5 rounded border border-[#E2E8F0] tabular-nums">
                   {activeCount} Qs
                 </span>
                 <ChevronDown
-                  className={`w-4 h-4 text-slate-400 group-hover:text-white transition-transform duration-200 ${
-                    isSubjectDropdownOpen ? 'rotate-180 text-indigo-400' : ''
+                  className={`w-4 h-4 text-[#475569] transition-transform duration-150 ${
+                    isSubjectDropdownOpen ? 'rotate-180 text-[#1D4ED8]' : ''
                   }`}
                 />
               </div>
@@ -277,10 +269,12 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
 
             {/* Dropdown Menu Modal */}
             {isSubjectDropdownOpen && (
-              <div className="absolute left-0 mt-2 w-full sm:w-[400px] max-h-[420px] overflow-y-auto rounded-2xl bg-slate-900 border border-slate-700/90 shadow-2xl shadow-black/80 z-50 p-2 space-y-1 scrollbar-thin scrollbar-thumb-slate-700 scrollbar-track-slate-900 animate-in fade-in zoom-in-95 duration-150">
-                <div className="px-3 py-2 text-[11px] font-semibold text-slate-400 flex items-center justify-between border-b border-slate-800/80 mb-1">
-                  <span>Select Subject to Study:</span>
-                  <span className="text-[10px] text-indigo-400 font-mono font-bold">11 Decks Available</span>
+              <div className="absolute left-0 mt-2 w-full sm:w-[400px] max-h-[420px] overflow-y-auto rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] shadow-md z-50 p-2 space-y-1">
+                <div className="px-3 py-2 text-[11px] font-semibold text-[#475569] flex items-center justify-between border-b border-[#E2E8F0] mb-1">
+                  <span>Select Subject to Study</span>
+                  <span className="text-[10px] text-[#1D4ED8] font-mono font-semibold">
+                    {CATEGORIES.length} Decks
+                  </span>
                 </div>
 
                 {/* Option: All Subjects Combined */}
@@ -290,21 +284,27 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
                     onSelectCategory('all');
                     setIsSubjectDropdownOpen(false);
                   }}
-                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left transition-all cursor-pointer ${
+                  className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left transition cursor-pointer ${
                     selectedCategory === 'all'
-                      ? 'bg-indigo-600 text-white font-bold shadow-md shadow-indigo-600/30'
-                      : 'hover:bg-slate-800/80 text-slate-200'
+                      ? 'bg-[#1D4ED8] text-white font-semibold'
+                      : 'hover:bg-[#F8FAFC] text-[#0F172A]'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center shrink-0">
+                    <div
+                      className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
+                        selectedCategory === 'all'
+                          ? 'bg-white/20 text-white'
+                          : 'bg-[#EFF6FF] text-[#1D4ED8]'
+                      }`}
+                    >
                       <Layers className="w-4 h-4" />
                     </div>
                     <div className="min-w-0">
                       <div className="text-xs font-bold truncate">All Subjects Combined</div>
                       <div
-                        className={`text-[10px] ${
-                          selectedCategory === 'all' ? 'text-indigo-200' : 'text-slate-400'
+                        className={`text-[11px] ${
+                          selectedCategory === 'all' ? 'text-blue-100' : 'text-[#475569]'
                         }`}
                       >
                         Complete syllabus question pool
@@ -313,10 +313,10 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <span
-                      className={`text-[11px] font-mono px-2 py-0.5 rounded-md ${
+                      className={`text-[11px] font-mono px-2 py-0.5 rounded tabular-nums ${
                         selectedCategory === 'all'
-                          ? 'bg-indigo-700/60 text-white'
-                          : 'bg-slate-800 text-slate-300'
+                          ? 'bg-white/20 text-white'
+                          : 'bg-[#F8FAFC] text-[#475569] border border-[#E2E8F0]'
                       }`}
                     >
                       {cards.length} Qs
@@ -337,16 +337,16 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
                         onSelectCategory(cat.id);
                         setIsSubjectDropdownOpen(false);
                       }}
-                      className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-left transition-all cursor-pointer ${
+                      className={`w-full flex items-center justify-between px-3 py-2.5 rounded-lg text-left transition cursor-pointer ${
                         isSelected
-                          ? 'bg-indigo-600 text-white font-bold shadow-md shadow-indigo-600/30'
-                          : 'hover:bg-slate-800/80 text-slate-200'
+                          ? 'bg-[#1D4ED8] text-white font-semibold'
+                          : 'hover:bg-[#F8FAFC] text-[#0F172A]'
                       }`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <div
                           className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                            isSelected ? 'bg-white/20 text-white' : cat.bgLight
+                            isSelected ? 'bg-white/20 text-white' : 'bg-[#F8FAFC] text-[#475569] border border-[#E2E8F0]'
                           }`}
                         >
                           <BookOpen className="w-4 h-4" />
@@ -356,10 +356,10 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
                           <div className="flex items-center gap-2 mt-0.5">
                             {cat.marks && (
                               <span
-                                className={`text-[9px] font-mono px-1.5 py-0.2 rounded border ${
+                                className={`text-[10px] font-mono px-1.5 py-0.5 rounded border ${
                                   isSelected
                                     ? 'bg-white/20 text-white border-white/30'
-                                    : 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'
+                                    : 'bg-[#F0FDF4] text-[#15803D] border-[#BBF7D0]'
                                 }`}
                               >
                                 {cat.marks} Marks
@@ -367,7 +367,7 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
                             )}
                             <span
                               className={`text-[10px] ${
-                                isSelected ? 'text-indigo-200' : 'text-slate-400'
+                                isSelected ? 'text-blue-100' : 'text-[#475569]'
                               } truncate`}
                             >
                               {cat.syllabusRef}
@@ -377,8 +377,10 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         <span
-                          className={`text-[11px] font-mono px-2 py-0.5 rounded-md ${
-                            isSelected ? 'bg-indigo-700/60 text-white' : 'bg-slate-800 text-slate-300'
+                          className={`text-[11px] font-mono px-2 py-0.5 rounded tabular-nums ${
+                            isSelected
+                              ? 'bg-white/20 text-white'
+                              : 'bg-[#F8FAFC] text-[#475569] border border-[#E2E8F0]'
                           }`}
                         >
                           {count} Qs
@@ -392,18 +394,18 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
             )}
           </div>
 
-          {/* Quick-Access Pills for Fast Switching */}
-          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 scrollbar-none text-xs">
-            <span className="text-[11px] font-semibold text-slate-400 shrink-0 hidden md:inline">
+          {/* Quick-Access Buttons for Fast Switching */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
+            <span className="text-[11px] font-semibold text-[#475569] shrink-0 hidden md:inline">
               Quick:
             </span>
             <button
               type="button"
               onClick={() => onSelectCategory('all')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer border tabular-nums ${
                 selectedCategory === 'all'
-                  ? 'bg-indigo-600 text-white shadow-sm'
-                  : 'bg-slate-900/80 text-slate-400 hover:text-white border border-slate-800'
+                  ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
+                  : 'bg-[#FFFFFF] text-[#475569] hover:text-[#0F172A] border-[#E2E8F0] hover:border-[#CBD5E1]'
               }`}
             >
               All ({cards.length})
@@ -419,14 +421,14 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
                   key={cat.id}
                   type="button"
                   onClick={() => onSelectCategory(cat.id)}
-                  className={`px-2.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition cursor-pointer flex items-center gap-1 ${
+                  className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer flex items-center gap-1 border tabular-nums ${
                     isSelected
-                      ? 'bg-indigo-600 text-white shadow-sm'
-                      : 'bg-slate-900/80 text-slate-400 hover:text-white border border-slate-800'
+                      ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
+                      : 'bg-[#FFFFFF] text-[#475569] hover:text-[#0F172A] border-[#E2E8F0] hover:border-[#CBD5E1]'
                   }`}
                 >
                   <span>{label}</span>
-                  <span className="text-[10px] opacity-70 font-mono">({count})</span>
+                  <span className="text-[11px] opacity-80 font-mono">({count})</span>
                 </button>
               );
             })}
@@ -434,9 +436,9 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
         </div>
 
         {/* Sub-Filters: Difficulty + Bookmarks + Shuffle */}
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900/60 p-3 rounded-2xl border border-slate-800/80">
-          <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xs font-semibold text-slate-400 flex items-center gap-1">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-[#F8FAFC] p-3 rounded-xl border border-[#E2E8F0]">
+          <div className="flex items-center gap-1.5 flex-wrap">
+            <span className="text-xs font-semibold text-[#475569] flex items-center gap-1 mr-1">
               <Filter className="w-3.5 h-3.5" />
               Level:
             </span>
@@ -444,10 +446,10 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
               <button
                 key={diff}
                 onClick={() => setDifficultyFilter(diff)}
-                className={`px-2.5 py-1 rounded-lg text-xs font-medium capitalize transition cursor-pointer ${
+                className={`px-2.5 py-1 rounded-lg text-xs font-semibold capitalize transition cursor-pointer border ${
                   difficultyFilter === diff
-                    ? 'bg-slate-800 text-indigo-400 border border-indigo-500/30'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-[#FFFFFF] text-[#1D4ED8] border-[#1D4ED8]'
+                    : 'bg-transparent border-transparent text-[#475569] hover:text-[#0F172A]'
                 }`}
               >
                 {diff}
@@ -456,14 +458,14 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
 
             <button
               onClick={() => setOnlyBookmarks(!onlyBookmarks)}
-              className={`ml-2 px-2.5 py-1 rounded-lg text-xs font-medium transition cursor-pointer flex items-center gap-1.5 ${
+              className={`ml-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer flex items-center gap-1.5 border ${
                 onlyBookmarks
-                  ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]'
+                  : 'bg-transparent border-transparent text-[#475569] hover:text-[#0F172A]'
               }`}
             >
               <span>Bookmarked</span>
-              <span className="text-[10px] font-mono">({bookmarks.length})</span>
+              <span className="text-[11px] font-mono tabular-nums">({bookmarks.length})</span>
             </button>
           </div>
 
@@ -471,7 +473,7 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
             <button
               onClick={handleShuffle}
               disabled={deck.length <= 1}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-300 bg-slate-800 hover:bg-slate-700 transition disabled:opacity-40 cursor-pointer"
+              className="btn-ghost py-1.5 px-3 text-xs disabled:opacity-40"
               title="Shuffle card order"
             >
               <Shuffle className="w-3.5 h-3.5" />
@@ -483,83 +485,77 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
 
       {/* Main Study Arena */}
       {deck.length === 0 ? (
-        <div className="text-center py-16 bg-slate-900/40 rounded-3xl border border-slate-800 p-8 max-w-lg mx-auto">
-          <Award className="w-12 h-12 text-slate-600 mx-auto mb-4" />
-          <h3 className="text-lg font-bold text-white mb-2">No flashcards match these filters</h3>
-          <p className="text-sm text-slate-400 mb-6">Try resetting filters or picking another category.</p>
+        <div className="text-center py-14 bg-[#F8FAFC] rounded-xl border border-[#E2E8F0] p-8 max-w-lg mx-auto">
+          <Award className="w-10 h-10 text-[#64748B] mx-auto mb-3" />
+          <h3 className="text-lg font-bold text-[#0F172A] mb-2">No flashcards match these filters</h3>
+          <p className="text-sm text-[#475569] mb-6">Try resetting filters or picking another category.</p>
           <button
             onClick={() => {
               setDifficultyFilter('all');
               setOnlyBookmarks(false);
               onSelectCategory('all');
             }}
-            className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-xl transition cursor-pointer"
+            className="btn-primary text-xs"
           >
             Show All Cards
           </button>
         </div>
       ) : sessionCompleted ? (
         /* Session Completed Screen */
-        <div className="max-w-xl mx-auto bg-slate-900 border border-indigo-500/30 rounded-3xl p-6 sm:p-8 text-center shadow-2xl relative overflow-hidden">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-500 to-yellow-300 flex items-center justify-center mx-auto mb-4 shadow-lg shadow-amber-500/30">
-            <Trophy className="w-8 h-8 text-slate-950" />
+        <div className="max-w-xl mx-auto bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl p-6 sm:p-8 text-center">
+          <div className="w-14 h-14 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center mx-auto mb-4">
+            <Trophy className="w-7 h-7 text-[#1D4ED8]" />
           </div>
 
-          <h2 className="text-2xl font-black text-white tracking-tight mb-1">
-            Session Completed!
+          <h2 className="text-2xl font-bold text-[#0F172A] tracking-tight mb-1">
+            Session Completed
           </h2>
-          <p className="text-sm text-slate-400 mb-6">
-            Awesome recall! Your spaced repetition intervals and streak have been updated.
+          <p className="text-sm text-[#475569] mb-6">
+            Your spaced repetition intervals and daily study streak have been updated.
           </p>
 
           {/* Stats Breakdown */}
           <div className="grid grid-cols-4 gap-2 sm:gap-3 mb-6">
-            <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-center">
-              <span className="block text-xl font-black text-emerald-400">{sessionRatings.easy}</span>
-              <span className="text-[11px] text-emerald-300 font-medium">Easy</span>
+            <div className="p-3 rounded-lg bg-[#F0FDF4] border border-[#BBF7D0] text-center">
+              <span className="block text-xl font-bold text-[#15803D] tabular-nums">{sessionRatings.easy}</span>
+              <span className="text-[11px] text-[#15803D] font-semibold">Easy</span>
             </div>
-            <div className="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 text-center">
-              <span className="block text-xl font-black text-indigo-400">{sessionRatings.good}</span>
-              <span className="text-[11px] text-indigo-300 font-medium">Good</span>
+            <div className="p-3 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-center">
+              <span className="block text-xl font-bold text-[#1D4ED8] tabular-nums">{sessionRatings.good}</span>
+              <span className="text-[11px] text-[#1D4ED8] font-semibold">Good</span>
             </div>
-            <div className="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-center">
-              <span className="block text-xl font-black text-amber-400">{sessionRatings.hard}</span>
-              <span className="text-[11px] text-amber-300 font-medium">Hard</span>
+            <div className="p-3 rounded-lg bg-[#FFFBEB] border border-[#FDE68A] text-center">
+              <span className="block text-xl font-bold text-[#B45309] tabular-nums">{sessionRatings.hard}</span>
+              <span className="text-[11px] text-[#B45309] font-semibold">Hard</span>
             </div>
-            <div className="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-center">
-              <span className="block text-xl font-black text-rose-400">{sessionRatings.again}</span>
-              <span className="text-[11px] text-rose-300 font-medium">Again</span>
+            <div className="p-3 rounded-lg bg-[#FEF2F2] border border-[#FECACA] text-center">
+              <span className="block text-xl font-bold text-[#B91C1C] tabular-nums">{sessionRatings.again}</span>
+              <span className="text-[11px] text-[#B91C1C] font-semibold">Again</span>
             </div>
           </div>
 
-          <div className="p-4 rounded-2xl bg-slate-800/60 border border-slate-800 mb-6 flex items-center justify-between text-left">
+          <div className="p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] mb-6 flex items-center justify-between text-left">
             <div>
-              <span className="text-xs text-slate-400 block">Current Daily Streak</span>
-              <span className="text-lg font-bold text-amber-400 flex items-center gap-1.5">
-                🔥 {userStats.streak} Days Running
+              <span className="text-xs text-[#475569] block">Current Daily Streak</span>
+              <span className="text-base font-bold text-[#0F172A] tabular-nums">
+                {userStats.streak} Days Running
               </span>
             </div>
             <div className="text-right">
-              <span className="text-xs text-slate-400 block">XP Gained</span>
-              <span className="text-lg font-bold text-indigo-400 flex items-center gap-1 justify-end">
-                <Zap className="w-4 h-4 fill-indigo-400" />
+              <span className="text-xs text-[#475569] block">XP Gained</span>
+              <span className="text-base font-bold text-[#1D4ED8] flex items-center gap-1 justify-end tabular-nums">
+                <Zap className="w-4 h-4" />
                 +{(sessionRatings.easy * 20) + (sessionRatings.good * 15) + (sessionRatings.hard * 8) + (sessionRatings.again * 2)} XP
               </span>
             </div>
           </div>
 
           <div className="flex items-center gap-3 justify-center">
-            <button
-              onClick={restartDeck}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs transition cursor-pointer shadow-lg shadow-indigo-600/30"
-            >
+            <button onClick={restartDeck} className="btn-primary text-xs">
               <RotateCcw className="w-4 h-4" />
               <span>Study Again</span>
             </button>
-            <button
-              onClick={handleShuffle}
-              className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs transition cursor-pointer border border-slate-700"
-            >
+            <button onClick={handleShuffle} className="btn-ghost text-xs">
               <Shuffle className="w-4 h-4" />
               <span>Shuffle Deck</span>
             </button>
@@ -569,17 +565,20 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
         /* Active Card View */
         <div className="space-y-6">
           {/* Card counter & Progress Bar */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs font-semibold text-slate-400">
-              <span className="flex items-center gap-1.5">
-                <CheckCircle2 className="w-3.5 h-3.5 text-indigo-400" />
-                Card <strong className="text-white">{currentIndex + 1}</strong> of <strong className="text-white">{deck.length}</strong>
+          <div className="space-y-2 max-w-2xl mx-auto">
+            <div className="flex items-center justify-between text-xs font-semibold text-[#475569]">
+              <span className="flex items-center gap-1.5 tabular-nums">
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#1D4ED8]" />
+                Card <strong className="text-[#0F172A]">{currentIndex + 1}</strong> of{' '}
+                <strong className="text-[#0F172A]">{deck.length}</strong>
               </span>
-              <span>{Math.round(((currentIndex + 1) / deck.length) * 100)}%</span>
+              <span className="tabular-nums font-mono">
+                {Math.round(((currentIndex + 1) / deck.length) * 100)}%
+              </span>
             </div>
-            <div className="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+            <div className="w-full h-1.5 bg-[#E2E8F0] rounded-full overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-indigo-500 to-pink-500 rounded-full transition-all duration-300"
+                className="h-full bg-[#1D4ED8] rounded-full transition-all duration-150"
                 style={{ width: `${((currentIndex + 1) / deck.length) * 100}%` }}
               />
             </div>
@@ -599,40 +598,40 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
             {isFlipped ? (
               /* Spaced Repetition Confidence Buttons */
               <div className="max-w-2xl mx-auto">
-                <p className="text-xs font-semibold text-slate-400 text-center mb-3">
-                  How well did you recall this? (Keys 1 - 4)
+                <p className="text-xs font-semibold text-[#475569] text-center mb-3">
+                  How well did you recall this? (Keyboard shortcuts: 1 – 4)
                 </p>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                   <button
                     onClick={() => handleRate('again')}
-                    className="p-3 rounded-2xl bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 border border-rose-500/30 transition flex flex-col items-center justify-center gap-1 group active:scale-95 cursor-pointer"
+                    className="p-3 rounded-lg bg-[#FEF2F2] hover:bg-[#FEE2E2] text-[#B91C1C] border border-[#FECACA] transition flex flex-col items-center justify-center gap-0.5 cursor-pointer"
                   >
-                    <span className="text-xs font-black group-hover:text-rose-200">1. Again</span>
-                    <span className="text-[10px] text-rose-400/80">Review soon (1d)</span>
+                    <span className="text-xs font-bold">1. Again</span>
+                    <span className="text-[11px] opacity-80">Review soon (1d)</span>
                   </button>
 
                   <button
                     onClick={() => handleRate('hard')}
-                    className="p-3 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/30 transition flex flex-col items-center justify-center gap-1 group active:scale-95 cursor-pointer"
+                    className="p-3 rounded-lg bg-[#FFFBEB] hover:bg-[#FEF3C7] text-[#B45309] border border-[#FDE68A] transition flex flex-col items-center justify-center gap-0.5 cursor-pointer"
                   >
-                    <span className="text-xs font-black group-hover:text-amber-200">2. Hard</span>
-                    <span className="text-[10px] text-amber-400/80">Difficult recall</span>
+                    <span className="text-xs font-bold">2. Hard</span>
+                    <span className="text-[11px] opacity-80">Difficult recall</span>
                   </button>
 
                   <button
                     onClick={() => handleRate('good')}
-                    className="p-3 rounded-2xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 transition flex flex-col items-center justify-center gap-1 group active:scale-95 cursor-pointer"
+                    className="p-3 rounded-lg bg-[#EFF6FF] hover:bg-[#DBEAFE] text-[#1D4ED8] border border-[#BFDBFE] transition flex flex-col items-center justify-center gap-0.5 cursor-pointer"
                   >
-                    <span className="text-xs font-black group-hover:text-indigo-200">3. Good</span>
-                    <span className="text-[10px] text-indigo-400/80">Optimal recall</span>
+                    <span className="text-xs font-bold">3. Good</span>
+                    <span className="text-[11px] opacity-80">Optimal recall</span>
                   </button>
 
                   <button
                     onClick={() => handleRate('easy')}
-                    className="p-3 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 transition flex flex-col items-center justify-center gap-1 group active:scale-95 cursor-pointer"
+                    className="p-3 rounded-lg bg-[#F0FDF4] hover:bg-[#DCFCE7] text-[#15803D] border border-[#BBF7D0] transition flex flex-col items-center justify-center gap-0.5 cursor-pointer"
                   >
-                    <span className="text-xs font-black group-hover:text-emerald-200">4. Easy</span>
-                    <span className="text-[10px] text-emerald-400/80">Mastered (+20 XP)</span>
+                    <span className="text-xs font-bold">4. Easy</span>
+                    <span className="text-[11px] opacity-80">Mastered (+20 XP)</span>
                   </button>
                 </div>
               </div>
@@ -647,7 +646,7 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
                     }
                   }}
                   disabled={currentIndex === 0}
-                  className="flex items-center gap-1 px-4 py-2 rounded-xl text-xs font-bold text-slate-300 bg-slate-900 border border-slate-800 hover:bg-slate-800 disabled:opacity-30 transition cursor-pointer"
+                  className="btn-ghost text-xs disabled:opacity-35"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   <span className="hidden sm:inline">Previous</span>
@@ -655,7 +654,7 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
 
                 <button
                   onClick={() => setIsFlipped(true)}
-                  className="flex-1 py-3 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-500 hover:to-indigo-600 text-white font-extrabold text-sm shadow-lg shadow-indigo-600/30 transition active:scale-98 cursor-pointer text-center"
+                  className="btn-primary flex-1 py-2.5 text-sm text-center justify-center"
                 >
                   Flip Card (Reveal Answer)
                 </button>
@@ -668,7 +667,7 @@ export const StudyFlipMode: React.FC<StudyFlipModeProps> = ({
                     }
                   }}
                   disabled={currentIndex + 1 >= deck.length}
-                  className="flex items-center gap-1 px-4 py-2 rounded-xl text-xs font-bold text-slate-300 bg-slate-900 border border-slate-800 hover:bg-slate-800 disabled:opacity-30 transition cursor-pointer"
+                  className="btn-ghost text-xs disabled:opacity-35"
                 >
                   <span className="hidden sm:inline">Next</span>
                   <ChevronRight className="w-4 h-4" />

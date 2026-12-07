@@ -315,10 +315,10 @@ export function injectRouteSEOIntoHtml(rawHtml: string, reqUrl: string): string 
       .map(
         (row) => `
                 <tr>
-                  <td class="py-2 px-3 border-b border-slate-800">${escapeHtml(row.section)}</td>
-                  <td class="py-2 px-3 border-b border-slate-800 text-center">${escapeHtml(String(row.questions))}</td>
-                  <td class="py-2 px-3 border-b border-slate-800 text-center">${escapeHtml(String(row.marks))}</td>
-                  <td class="py-2 px-3 border-b border-slate-800 text-right">${escapeHtml(row.time)}</td>
+                  <td class="py-2 px-3 border-b border-[#E2E8F0] text-[#0F172A]">${escapeHtml(row.section)}</td>
+                  <td class="py-2 px-3 border-b border-[#E2E8F0] text-center font-mono">${escapeHtml(String(row.questions))}</td>
+                  <td class="py-2 px-3 border-b border-[#E2E8F0] text-center font-mono">${escapeHtml(String(row.marks))}</td>
+                  <td class="py-2 px-3 border-b border-[#E2E8F0] text-right text-[#475569]">${escapeHtml(row.time)}</td>
                 </tr>`
       )
       .join('\n');
@@ -335,15 +335,15 @@ export function injectRouteSEOIntoHtml(rawHtml: string, reqUrl: string): string 
           )
           .join('\n                  ');
         return `
-              <article class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-                <h3 class="font-bold text-white text-sm">Q${idx + 1}. ${escapeHtml(sq.question)}</h3>
-                <ol type="A" class="pl-5 text-xs text-slate-300 space-y-1">
+              <article class="p-4 rounded-xl bg-white border border-[#E2E8F0] space-y-2">
+                <h3 class="font-bold text-[#0F172A] text-sm">Q${idx + 1}. ${escapeHtml(sq.question)}</h3>
+                <ol type="A" class="pl-5 text-xs text-[#475569] space-y-1">
                   ${optionsHtml}
                 </ol>
-                <details open class="pt-2 border-t border-slate-800 text-xs text-slate-300">
-                  <summary class="font-semibold text-emerald-400 cursor-pointer">View Answer &amp; Explanation</summary>
-                  <p class="mt-1 text-emerald-300"><strong>Correct Answer:</strong> ${escapeHtml(sq.answer)}</p>
-                  <p class="mt-1 text-slate-300"><strong>Explanation:</strong> ${escapeHtml(sq.explanation)}</p>
+                <details open class="pt-2 border-t border-[#E2E8F0] text-xs text-[#475569]">
+                  <summary class="font-semibold text-[#1D4ED8] cursor-pointer">View Answer &amp; Explanation</summary>
+                  <p class="mt-1 text-[#15803D]"><strong>Correct Answer:</strong> ${escapeHtml(sq.answer)}</p>
+                  <p class="mt-1 text-[#475569]"><strong>Explanation:</strong> ${escapeHtml(sq.explanation)}</p>
                 </details>
               </article>`;
       })
@@ -352,20 +352,20 @@ export function injectRouteSEOIntoHtml(rawHtml: string, reqUrl: string): string 
     const pyqLinksHtml = contentConfig.pyqLinks
       .map(
         (pdf) =>
-          `<li><a href="${escapeHtml(pdf.pdfUrl)}" download>${escapeHtml(pdf.title)} (${escapeHtml(
+          `<li><a href="${escapeHtml(pdf.pdfUrl)}" download class="text-[#1D4ED8] underline">${escapeHtml(pdf.title)} (${escapeHtml(
             pdf.exam
           )} • ${escapeHtml(pdf.year)} • ${escapeHtml(pdf.fileSize)})</a></li>`
       )
       .join('\n              ');
 
     const prepStrategyHtml = contentConfig.preparationStrategy
-      .map((para) => `<p class="text-xs text-slate-300 leading-relaxed mt-3">${escapeHtml(para)}</p>`)
+      .map((para) => `<p class="text-xs text-[#475569] leading-relaxed mt-3">${escapeHtml(para)}</p>`)
       .join('\n              ');
 
     const weightageHtml = contentConfig.subjectWeightage
       .map(
         (sw) =>
-          `<li><strong>${escapeHtml(sw.subject)} (${escapeHtml(sw.marks)}):</strong> ${escapeHtml(
+          `<li><strong class="text-[#0F172A]">${escapeHtml(sw.subject)} (${escapeHtml(sw.marks)}):</strong> ${escapeHtml(
             sw.highYieldTopics
           )}</li>`
       )
@@ -374,17 +374,17 @@ export function injectRouteSEOIntoHtml(rawHtml: string, reqUrl: string): string 
     const faqsHtml = contentConfig.faqs
       .map(
         (faq, idx) => `
-              <div class="mt-3">
-                <dt class="font-bold text-white text-xs">Q${idx + 1}. ${escapeHtml(faq.q)}</dt>
-                <dd class="text-xs text-slate-300 mt-1">${escapeHtml(faq.a)}</dd>
-              </div>`
+              <details class="p-4 rounded-lg bg-white border border-[#E2E8F0]">
+                <summary class="font-semibold text-[#0F172A] text-xs cursor-pointer">Q${idx + 1}. ${escapeHtml(faq.q)}</summary>
+                <p class="text-xs text-[#475569] mt-2 leading-relaxed">${escapeHtml(faq.a)}</p>
+              </details>`
       )
       .join('\n');
 
     const mainHubLinksHtml = Object.values(KEYWORD_MAP)
       .map(
         (entry) =>
-          `<li><a href="${escapeHtml(entry.path)}">${escapeHtml(entry.primary)} — ${escapeHtml(
+          `<li><a href="${escapeHtml(entry.path)}" class="text-[#1D4ED8] hover:underline">${escapeHtml(entry.primary)} — ${escapeHtml(
             entry.h1
           )}</a></li>`
       )
@@ -393,19 +393,19 @@ export function injectRouteSEOIntoHtml(rawHtml: string, reqUrl: string): string 
     const programmaticChildrenHtml = programmaticChildren
       .map(
         (prog) =>
-          `<li><a href="${escapeHtml(prog.path)}">${escapeHtml(prog.subTopic)} MCQs (${escapeHtml(
+          `<li><a href="${escapeHtml(prog.path)}" class="text-[#1D4ED8] hover:underline">${escapeHtml(prog.subTopic)} MCQs (${escapeHtml(
             prog.subjectName
           )})</a></li>`
       )
       .join('\n              ');
 
     const programmaticParentAndRelatedHtml = activeProgrammatic
-      ? `<nav aria-label="Parent and Related Sub-Topics" class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
-          <h2 class="text-sm font-bold text-white">Parent Subject Hub &amp; Related Sub-Topic Quizzes</h2>
-          <p class="text-xs text-slate-300">Parent Subject: <a href="${escapeHtml(
+      ? `<nav aria-label="Parent and Related Sub-Topics" class="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] space-y-2">
+          <h2 class="text-sm font-bold text-[#0F172A]">Parent Subject Hub &amp; Related Sub-Topic Quizzes</h2>
+          <p class="text-xs text-[#475569]">Parent Subject: <a href="${escapeHtml(
             activeProgrammatic.parentPath
-          )}" class="text-indigo-400 underline">${escapeHtml(activeProgrammatic.parentTitle)}</a></p>
-          <ul class="list-disc pl-5 text-xs text-indigo-400 space-y-1">
+          )}" class="text-[#1D4ED8] underline">${escapeHtml(activeProgrammatic.parentTitle)}</a></p>
+          <ul class="list-disc pl-5 text-xs text-[#1D4ED8] space-y-1">
             ${activeProgrammatic.relatedSlugs
               .map((rSlug) => {
                 const rel = PROGRAMMATIC_QUESTION_ROUTES[rSlug];
@@ -419,47 +419,45 @@ export function injectRouteSEOIntoHtml(rawHtml: string, reqUrl: string): string 
       : '';
 
     const prerenderedRootContent = `<div id="root">
-      <div class="min-h-screen bg-[#030712] text-[#f1f5f9] flex flex-col">
-        <header class="sticky top-0 z-40 bg-[#030712]/95 border-b border-[#1e293b]">
+      <div class="min-h-screen bg-[#FFFFFF] text-[#0F172A] flex flex-col">
+        <header class="sticky top-0 z-40 bg-[#FFFFFF]/95 border-b border-[#E2E8F0]">
           <div class="container-layout flex items-center justify-between py-3">
-            <a href="/" class="font-bold text-lg text-[#f1f5f9]">FlashMind</a>
-            <nav aria-label="Main Navigation" class="flex items-center gap-6 text-sm text-[#94a3b8]">
-              <a href="/jkssb-faa-mock-test">FAA Mock Test</a>
+            <a href="/" class="font-extrabold text-lg text-[#0F172A]">FlashMind</a>
+            <nav aria-label="Main Navigation" class="flex items-center gap-6 text-sm text-[#475569]">
+              <a href="/jkssb-faa-mock-test">Mock Tests</a>
               <a href="/current-affairs">Current Affairs</a>
               <a href="/flashcards">Flashcards</a>
               <a href="/jkssb-negative-marking-calculator">Cutoff Calculator</a>
               <a href="/jkssb-typing-test">Typing Test</a>
             </nav>
+            <a href="/jkssb-photo-signature-resizer" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-[#CBD5E1] text-[#0F172A]">Photo &amp; Signature Resizer</a>
           </div>
         </header>
-        <main class="flex-1 w-full py-6 md:py-10">
-          <div class="container-reading mb-8">
-            <header class="space-y-3">
-              <div class="text-xs font-mono text-[#94a3b8]">
-                Last updated: <time datetime="${safeLastmod}">${safeLastmod}</time> · ${contentConfig.questionCount.toLocaleString()}+ Verified Questions
-              </div>
-              <h1 class="text-2xl font-bold text-[#f1f5f9]">${escapeHtml(seo.h1)}</h1>
-              <p class="key-takeaway text-sm text-[#94a3b8]">${escapeHtml(contentConfig.keyTakeaway)}</p>
-              <div class="flex gap-3 pt-2">
-                <a href="#quiz-container" class="btn-primary">Start Free Test</a>
+        <main class="flex-1 w-full py-5 md:py-6">
+          <div class="container-layout mb-6 pb-4 border-b border-[#E2E8F0]">
+            <header class="space-y-2 max-w-2xl">
+              <h1 class="text-xl sm:text-2xl font-extrabold text-[#0F172A]">${escapeHtml(seo.h1)}</h1>
+              <p class="key-takeaway text-sm text-[#475569]">${escapeHtml(contentConfig.keyTakeaway)}</p>
+              <div class="flex flex-wrap gap-2.5 pt-2">
+                <a href="/jkssb-faa-mock-test" class="btn-primary">Start Free Mock Test</a>
                 <a href="#syllabus-section" class="btn-ghost">View Syllabus</a>
               </div>
             </header>
           </div>
           <section id="quiz-container" aria-labelledby="quiz-heading" class="container-layout mb-12 space-y-4">
-            <h2 id="quiz-heading" class="text-lg font-semibold text-[#f1f5f9]">Interactive Practice Questions (${escapeHtml(
+            <h2 id="quiz-heading" class="text-lg font-semibold text-[#0F172A]">Interactive Practice Questions (${escapeHtml(
               topic.shortName
             )})</h2>
-            <p class="text-sm text-[#94a3b8]">${escapeHtml(topic.intro)}</p>
+            <p class="text-sm text-[#475569]">${escapeHtml(topic.intro)}</p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               ${ssrQuizQuestionsHtml}
             </div>
           </section>
-          <article class="container-reading space-y-10 text-[#f1f5f9]">
+          <article class="container-reading space-y-10 text-[#0F172A]">
             ${programmaticParentAndRelatedHtml}
             <section id="syllabus-section">
-              <h2 class="text-lg font-semibold text-[#f1f5f9]">Exam Pattern</h2>
-              <p class="text-sm text-[#94a3b8] mt-1">${escapeHtml(contentConfig.markingSchemeSummary)}</p>
+              <h2 class="text-lg font-semibold text-[#0F172A]">JKSSB 2026 Exam Pattern &amp; Marking Scheme</h2>
+              <p class="text-sm text-[#475569] mt-1">${escapeHtml(contentConfig.markingSchemeSummary)}</p>
               <div class="overflow-x-auto mt-3">
                 <table class="ui-table">
                   <thead>
@@ -477,27 +475,27 @@ export function injectRouteSEOIntoHtml(rawHtml: string, reqUrl: string): string 
               </div>
             </section>
             <section>
-              <h2 class="text-lg font-semibold text-[#f1f5f9]">Syllabus Covered (${escapeHtml(
+              <h2 class="text-lg font-semibold text-[#0F172A]">Syllabus Covered (${escapeHtml(
                 topic.marksWeightage
               )})</h2>
-              <ul class="mt-2 list-disc pl-5 space-y-1 text-xs text-[#94a3b8]">
+              <ul class="mt-2 list-disc pl-5 space-y-1 text-xs text-[#475569]">
                 ${syllabusItemsHtml}
               </ul>
             </section>
             <section>
-              <h2 class="text-lg font-semibold text-[#f1f5f9]">Key Study Notes &amp; Exam Revision Highlights</h2>
-              <ul class="mt-2 list-disc pl-5 space-y-1 text-xs text-[#94a3b8]">
+              <h2 class="text-lg font-semibold text-[#0F172A]">Key Study Notes &amp; Exam Revision Highlights</h2>
+              <ul class="mt-2 list-disc pl-5 space-y-1 text-xs text-[#475569]">
                 ${notesItemsHtml}
               </ul>
             </section>
             <section>
-              <h2 class="text-lg font-semibold text-[#f1f5f9]">Previous Year Papers</h2>
-              <ul class="mt-2 list-disc pl-5 space-y-1.5 text-xs text-[#6366f1]">
+              <h2 class="text-lg font-semibold text-[#0F172A]">Previous Year Papers</h2>
+              <ul class="mt-2 list-disc pl-5 space-y-1.5 text-xs text-[#1D4ED8]">
                 ${pyqLinksHtml}
               </ul>
               <aside class="mt-4 ui-card">
-                <h3 class="text-sm font-semibold text-[#f1f5f9]">${escapeHtml(contentConfig.leadMagnet.title)}</h3>
-                <p class="text-xs text-[#94a3b8] mt-1">${escapeHtml(contentConfig.leadMagnet.subtitle)}</p>
+                <h3 class="text-sm font-semibold text-[#0F172A]">${escapeHtml(contentConfig.leadMagnet.title)}</h3>
+                <p class="text-xs text-[#475569] mt-1">${escapeHtml(contentConfig.leadMagnet.subtitle)}</p>
                 <p class="mt-2"><a href="${escapeHtml(
                   contentConfig.leadMagnet.pdfUrl
                 )}" download class="btn-primary">${escapeHtml(
@@ -506,40 +504,40 @@ export function injectRouteSEOIntoHtml(rawHtml: string, reqUrl: string): string 
               </aside>
             </section>
             <section>
-              <h2 class="text-lg font-semibold text-[#f1f5f9]">Preparation Strategy</h2>
+              <h2 class="text-lg font-semibold text-[#0F172A]">Preparation Strategy</h2>
               ${prepStrategyHtml}
             </section>
             <section>
-              <h2 class="text-lg font-semibold text-[#f1f5f9]">Subject Weightage</h2>
-              <ul class="mt-2 list-disc pl-5 space-y-2 text-xs text-[#94a3b8]">
+              <h2 class="text-lg font-semibold text-[#0F172A]">Subject Weightage</h2>
+              <ul class="mt-2 list-disc pl-5 space-y-2 text-xs text-[#475569]">
                 ${weightageHtml}
               </ul>
             </section>
             <section>
-              <h2 class="text-lg font-semibold text-[#f1f5f9]">FAQ</h2>
-              <dl class="mt-2 space-y-3">
+              <h2 class="text-lg font-semibold text-[#0F172A]">Frequently Asked Questions (JKSSB 2026)</h2>
+              <div class="mt-2 space-y-2.5">
                 ${faqsHtml}
-              </dl>
+              </div>
             </section>
             <nav aria-label="Sub-Topic Question Banks">
-              <h2 class="text-lg font-semibold text-[#f1f5f9]">Sub-Topic Practice Pages (${escapeHtml(
+              <h2 class="text-lg font-semibold text-[#0F172A]">Sub-Topic Practice Pages (${escapeHtml(
                 topic.shortName
               )})</h2>
-              <ul class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-[#6366f1]">
+              <ul class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs text-[#1D4ED8]">
                 ${programmaticChildrenHtml}
               </ul>
             </nav>
             <nav aria-label="JKSSB Subject Quizzes">
-              <h2 class="text-lg font-semibold text-[#f1f5f9]">All JKSSB Practice Modules</h2>
-              <ul class="mt-2 space-y-1 text-xs text-[#6366f1]">
+              <h2 class="text-lg font-semibold text-[#0F172A]">Subjects Covered in Our Free JKSSB Question Bank</h2>
+              <ul class="mt-2 space-y-1 text-xs text-[#1D4ED8]">
                 ${mainHubLinksHtml}
               </ul>
             </nav>
           </article>
         </main>
-        <footer class="border-t border-[#1e293b] py-8 text-center text-sm text-[#94a3b8]">
+        <footer class="bg-[#F8FAFC] border-t border-[#E2E8F0] py-8 text-center text-sm text-[#475569]">
           <div class="container-reading">
-            <p>© 2026 FlashMind. Free JKSSB prep. Not affiliated with JKSSB.</p>
+            <p>© 2026 FlashMind ExamPrep. Free JKSSB prep. Not affiliated with JKSSB.</p>
           </div>
         </footer>
       </div>
