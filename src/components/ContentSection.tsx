@@ -435,6 +435,8 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
                         onModeLinkClick(e, 'calculator');
                       } else if (entry.path === '/jkssb-typing-test' && onModeLinkClick) {
                         onModeLinkClick(e, 'typing');
+                      } else if (entry.path === '/jkssb-photo-signature-resizer' && onModeLinkClick) {
+                        onModeLinkClick(e, 'photo_resizer');
                       } else if (entry.path === '/') {
                         onTopicLinkClick(e, 'all');
                       } else if (entry.path === '/jkssb-general-knowledge-quiz') {

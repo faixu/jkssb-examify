@@ -270,6 +270,13 @@ export const MODE_SEO_MAP: Record<
     h1: KEYWORD_MAP['/jkssb-typing-test'].h1,
     description: KEYWORD_MAP['/jkssb-typing-test'].description,
   },
+  photo_resizer: {
+    path: '/jkssb-photo-signature-resizer',
+    legacyPaths: ['/photo-resizer', '/photo-signature-resizer'],
+    title: KEYWORD_MAP['/jkssb-photo-signature-resizer'].title,
+    h1: KEYWORD_MAP['/jkssb-photo-signature-resizer'].h1,
+    description: KEYWORD_MAP['/jkssb-photo-signature-resizer'].description,
+  },
 };
 
 export function resolveRouteFromLocation(
@@ -333,6 +340,13 @@ export function resolveRouteFromLocation(
   }
   if (cleanPath === '/jkssb-typing-test' || cleanPath === '/typing-test') {
     return { mode: 'typing', category: 'all' };
+  }
+  if (
+    cleanPath === '/jkssb-photo-signature-resizer' ||
+    cleanPath === '/photo-resizer' ||
+    cleanPath === '/photo-signature-resizer'
+  ) {
+    return { mode: 'photo_resizer', category: 'all' };
   }
 
   // Match canonical top-level topic landing pages (/jkssb-general-knowledge-quiz, /jkssb-accountancy-mock-test, etc.)

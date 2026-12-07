@@ -61,7 +61,8 @@ export type StudyMode =
   | 'chat'
   | 'current_affairs'
   | 'calculator'
-  | 'typing';
+  | 'typing'
+  | 'photo_resizer';
 
 export interface ChatMessage {
   id: string;

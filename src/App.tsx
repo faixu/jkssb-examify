@@ -14,8 +14,10 @@ import { MockTestMode } from './components/MockTestMode';
 import { CurrentAffairsSection } from './components/CurrentAffairsSection';
 import { NegativeMarkingCalculator } from './components/NegativeMarkingCalculator';
 import { TypingSpeedTest } from './components/TypingSpeedTest';
+import { PhotoSignatureResizer } from './components/PhotoSignatureResizer';
 import { PrivacyPolicyModal } from './components/PrivacyPolicyModal';
 import { ContactUsModal } from './components/ContactUsModal';
+import { Crop } from 'lucide-react';
 
 export default function App() {
   const initialRoute =
@@ -170,28 +172,38 @@ export default function App() {
           <p className="text-sm text-[#94a3b8] leading-relaxed m-0">
             {currentSEO.description}
           </p>
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <a
-              href="#quiz-container"
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById('quiz-container')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="btn-primary"
-            >
-              Start Free Test
-            </a>
-            <a
-              href="#syllabus-section"
-              onClick={(e) => {
-                e.preventDefault();
-                document.getElementById('syllabus-section')?.scrollIntoView({ behavior: 'smooth' });
-              }}
-              className="btn-ghost"
-            >
-              View Syllabus
-            </a>
-          </div>
+          {currentMode !== 'photo_resizer' && (
+            <div className="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href="#quiz-container"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById('quiz-container')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="btn-primary"
+              >
+                Start Free Test
+              </a>
+              <a
+                href="#syllabus-section"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById('syllabus-section')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="btn-ghost"
+              >
+                View Syllabus
+              </a>
+              <a
+                href="/jkssb-photo-signature-resizer"
+                onClick={(e) => handleModeLinkClick(e, 'photo_resizer')}
+                className="btn-ghost"
+              >
+                <Crop className="w-4 h-4 text-[#6366f1] shrink-0" aria-hidden="true" />
+                <span>Photo &amp; Signature Resizer</span>
+              </a>
+            </div>
+          )}
         </header>
       </div>
 
@@ -255,6 +267,17 @@ export default function App() {
         )}
 
         {currentMode === 'typing' && <TypingSpeedTest isDarkMode={true} />}
+
+        {currentMode === 'photo_resizer' && (
+          <PhotoSignatureResizer
+            onBackToQuiz={() => {
+              setProgrammaticSlug(null);
+              setActiveSubTopic(undefined);
+              setCurrentMode('quiz');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          />
+        )}
       </section>
 
       {/* Content Sections (Clean Prose + Lead Magnet Aside inside 720px reading container) */}

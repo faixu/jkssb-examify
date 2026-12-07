@@ -1,4 +1,5 @@
 import React from 'react';
+import { Crop } from 'lucide-react';
 import { StudyMode } from '../types';
 
 interface LayoutProps {
@@ -96,6 +97,18 @@ export const Layout: React.FC<LayoutProps> = ({
             >
               Typing Test
             </a>
+            <a
+              href="/jkssb-photo-signature-resizer"
+              onClick={(e) => handleNavClick(e, 'photo_resizer')}
+              className={`inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 no-underline px-2.5 py-1.5 rounded-lg border transition-colors ${
+                currentMode === 'photo_resizer'
+                  ? 'bg-[#6366f1] text-white border-[#6366f1] font-semibold'
+                  : 'bg-[#0f172a] text-[#f1f5f9] border-[#1e293b] hover:border-[#334155] font-medium'
+              }`}
+            >
+              <Crop className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Photo &amp; Signature Resizer</span>
+            </a>
           </nav>
         </div>
       </header>
@@ -116,6 +129,13 @@ export const Layout: React.FC<LayoutProps> = ({
             </a>
             <a href="/flashcards" onClick={(e) => handleNavClick(e, 'flip')} className="ui-link">
               Flashcards
+            </a>
+            <a
+              href="/jkssb-photo-signature-resizer"
+              onClick={(e) => handleNavClick(e, 'photo_resizer')}
+              className="ui-link"
+            >
+              Photo &amp; Signature Resizer
             </a>
             <button
               type="button"

@@ -329,6 +329,23 @@ export const KEYWORD_MAP: Record<string, RouteKeywordEntry> = {
     lastmod: '2026-11-10',
     questionCount: 6290,
   },
+  '/jkssb-photo-signature-resizer': {
+    path: '/jkssb-photo-signature-resizer',
+    slug: 'jkssb-photo-signature-resizer',
+    primary: 'JKSSB photo and signature resizer',
+    secondary: [
+      'JKSSB photo size 20kb to 50kb',
+      'JKSSB signature resizer 10kb to 20kb',
+      'JKSSB exam form photo upload tool',
+    ],
+    h1: 'JKSSB Photo & Signature Resizer — Exam Form Upload Utility',
+    title: 'JKSSB Photo & Signature Resizer (20-50 KB Photo, 10-20 KB Sign) | FlashMind',
+    description:
+      'Resize your JKSSB exam form photograph (JPG/JPEG, 20–50 KB, 3.5 × 4.5 cm) and signature (10–20 KB, 3.5 × 1.5 cm) accurately before uploading.',
+    ogImage: '/assets/og/home.svg',
+    lastmod: TODAY_ISO_DATE,
+    questionCount: 6290,
+  },
 };
 
 const CATEGORY_TO_PARENT_META: Record<
