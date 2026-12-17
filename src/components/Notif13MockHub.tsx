@@ -9,6 +9,7 @@ import {
   Zap,
   Loader2,
   BookOpen,
+  Send,
 } from 'lucide-react';
 import { MockTestResult } from '../types';
 import {
@@ -22,7 +23,9 @@ import { Notif13MockMode } from '../data/notif13Mocks/loader';
 interface Notif13MockHubProps {
   savedResults: MockTestResult[];
   loadingExamKey: string | null;
+  loadingBulkKey?: string | null;
   onStartExam: (annexure: Notif13AnnexureCode, mode: Notif13MockMode) => void;
+  onBulkPushExam?: (annexure: Notif13AnnexureCode) => void;
 }
 
 type DepartmentFilter =
@@ -35,7 +38,9 @@ type DepartmentFilter =
 export const Notif13MockHub: React.FC<Notif13MockHubProps> = ({
   savedResults,
   loadingExamKey,
+  loadingBulkKey = null,
   onStartExam,
+  onBulkPushExam,
 }) => {
   const [deptFilter, setDeptFilter] = useState<DepartmentFilter>('all');
   const [expandedSyllabus, setExpandedSyllabus] = useState<Record<string, boolean>>({});
@@ -265,6 +270,23 @@ export const Notif13MockHub: React.FC<Notif13MockHubProps> = ({
                     )}
                     <span>30-Q Sprint</span>
                   </button>
+
+                  {onBulkPushExam && (
+                    <button
+                      type="button"
+                      disabled={loadingExamKey !== null || loadingBulkKey !== null}
+                      onClick={() => onBulkPushExam(exam.annexure)}
+                      className="btn-ghost text-xs py-2.5 px-3"
+                      title={`Load ${exam.shortTitle} questions into Bulk Telegram Broadcaster (@flshmnd)`}
+                    >
+                      {loadingBulkKey === exam.examKey ? (
+                        <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                      ) : (
+                        <Send className="w-3.5 h-3.5 text-[#0F172A]" aria-hidden="true" />
+                      )}
+                      <span>Bulk Push</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </article>

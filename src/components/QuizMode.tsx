@@ -510,9 +510,9 @@ In 3-4 crisp bullet points for a JKSSB aspirant, explain:
       2
     )})\n❌ Wrong (-0.25): -${negativeDeduction.toFixed(2)}\n🏆 Net Official Marks: ${netOfficialMarks} / ${
       quizQuestions.length
-    }\n🔥 Accuracy: ${accuracyPercent}% | Streak: ${userStats.streak} Days\n\nPractice 7,750+ J&K Specific MCQs (0 Login): https://jkssb-mcq-quiz.ai.studio/`;
+    }\n🔥 Accuracy: ${accuracyPercent}% | Streak: ${userStats.streak} Days\n\nPractice 7,750+ J&K Specific MCQs (0 Login): https://flashmindpro.in/`;
     const telegramUrl = `https://t.me/share/url?url=${encodeURIComponent(
-      'https://jkssb-mcq-quiz.ai.studio/'
+      'https://flashmindpro.in/'
     )}&text=${encodeURIComponent(shareText)}`;
     window.open(telegramUrl, '_blank', 'noopener,noreferrer');
   };

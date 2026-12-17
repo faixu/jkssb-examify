@@ -49,7 +49,7 @@ export const TELEGRAM_CONFIG = {
   ADMIN_SESSION_KEY: 'tg_admin_session',
   WIDGET_SCRIPT_URL: 'https://telegram.org/js/telegram-widget.js?22',
   DEFAULT_CHANNEL: '@flshmnd',
-  WEBSITE_URL: 'https://jkssb-mcq-quiz.ai.studio/',
+  WEBSITE_URL: 'https://flashmindpro.in/',
   OPEN_PERIOD_SECONDS: 120,
 } as const;
 
@@ -221,7 +221,7 @@ async function dispatchSinglePoll(
 
 /**
  * Publishes a single MCQ to the official @flshmnd Telegram channel as a native Quiz Poll,
- * followed by a reply message containing a referral link back to jkssb-mcq-quiz.ai.studio.
+ * followed by a reply message containing a referral link back to flashmindpro.in.
  */
 export async function publishMcqToTelegram(
   mcq: TelegramMcqPayload,
@@ -247,7 +247,7 @@ export async function publishMcqToTelegram(
 
     const referralText =
       `📖 *Attempt full mock tests & daily GK practice at:*\n` +
-      `[jkssb-mcq-quiz.ai.studio](${TELEGRAM_CONFIG.WEBSITE_URL})\n\n` +
+      `[flashmindpro.in](${TELEGRAM_CONFIG.WEBSITE_URL})\n\n` +
       `🔔 *Join ${targetChannel} for daily drills!*`;
 
     let referralMessageId: number | undefined;
@@ -408,7 +408,7 @@ export async function publishBulkMcqsToTelegram(
     const summaryReferralText =
       titleLine +
       `📖 *Attempt full 120-Q CBT mock tests, check your -0.25 negative marking rank & practice 7,750+ MCQs at:*\n` +
-      `[jkssb-mcq-quiz.ai.studio](${TELEGRAM_CONFIG.WEBSITE_URL})\n\n` +
+      `[flashmindpro.in](${TELEGRAM_CONFIG.WEBSITE_URL})\n\n` +
       `🔔 *Stay tuned to ${targetChannel} for daily drills!*`;
 
     try {

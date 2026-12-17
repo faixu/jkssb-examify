@@ -1,8 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { CategoryId, StudyMode } from '../types';
-import { CanonicalSEOResult, SITE_ORIGIN } from '../utils/seo';
+import { CanonicalSEOResult, getActiveOrigin } from '../utils/seo';
 import { TOPIC_SEO_DETAILS } from '../utils/seoDetails';
-import { getPageContentConfig } from '../data/contentConfig';
+import {
+  AEO_DIRECT_ANSWERS,
+  EXAM_COMPARISON_MATRIX,
+  getPageContentConfig,
+} from '../data/contentConfig';
 import {
   KEYWORD_MAP,
   PROGRAMMATIC_QUESTION_ROUTES,
@@ -20,6 +24,7 @@ interface ContentSectionProps {
   onMockLinkClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
   onModeLinkClick?: (e: React.MouseEvent<HTMLAnchorElement>, mode: StudyMode) => void;
   onProgrammaticLinkClick?: (e: React.MouseEvent<HTMLAnchorElement>, slug: string) => void;
+  onLandingPathClick?: (e: React.MouseEvent<HTMLAnchorElement>, path: string) => void;
 }
 
 interface CoreSubjectItem {
@@ -77,8 +82,8 @@ const CORE_SUBJECTS_GRID: CoreSubjectItem[] = [
 
 const CORE_JKSSB_2026_FAQS: Array<{ q: string; a: string }> = [
   {
-    q: 'Are all JKSSB mock tests and 6,290+ practice MCQs on FlashMind completely free?',
-    a: 'Yes. Every full-length 120-question CBT mock test, Notification 13/2025 Annexures A–H test, subject-wise quiz, flashcard deck, cutoff calculator, typing test, and photo resizer on FlashMind ExamPrep is 100% free with no mandatory sign-up.',
+    q: 'Are all JKSSB practice MCQs and CBT mock tests on Flashmind Pro free?',
+    a: 'Yes. All 6,290+ solved MCQs, subject quizzes, spaced-repetition flashcards, J&K Current Affairs 2026, Cutoff Calculator, Typing Test, and Photo & Signature Resizer are 100% free with no login needed. Timed 120-Q CBT Mock Tests (FAA, Notification 13/2025, AHTO, Stock Assistant) are completely free with quick 1-click Gmail verification.',
   },
   {
     q: 'How is the -0.25 negative marking calculated in JKSSB CBT exams?',
@@ -97,8 +102,8 @@ const CORE_JKSSB_2026_FAQS: Array<{ q: string; a: string }> = [
     a: 'Yes. The question bank features dedicated J&K UT General Awareness modules covering the J&K Reorganisation Act 2019, rivers, lakes, hydropower projects, GI-tagged products, welfare schemes, and regularly updated J&K, National, and International Current Affairs MCQs for 2026.',
   },
   {
-    q: 'Can I practice JKSSB MCQs on my mobile phone and bookmark tough questions?',
-    a: 'Yes. FlashMind ExamPrep is mobile-responsive with a collapsible Question Palette, instant answer explanations, local bookmarking, spaced-repetition flashcards, and a real-time CBT exam timer so you can revise seamlessly on phones, tablets, or desktops.',
+    q: 'Can I practice Competitive Aptitude, Verbal/Non-Verbal Reasoning, DI & Computer MCQs on mobile?',
+    a: 'Yes. Flashmind Pro includes dedicated Competitive Exams tracks (Aptitude, Verbal Reasoning, Non-Verbal Reasoning, Data Interpretation, Banking Awareness), Subject-Wise GK (State GK, History, Geography, Physics, Chemistry, Biology, Environmental Science), and Computer Fundamentals (Word, Excel, PowerPoint, OS) optimized for mobile and desktop.',
   },
 ];
 
@@ -109,6 +114,7 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
   onMockLinkClick,
   onModeLinkClick,
   onProgrammaticLinkClick,
+  onLandingPathClick,
 }) => {
   const [copiedUrl, setCopiedUrl] = useState(false);
 
@@ -147,12 +153,14 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
       document.head.appendChild(targetSchemaEl);
     }
 
+    const origin = getActiveOrigin();
+
     const breadcrumbItems = [
       {
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: `${SITE_ORIGIN}/`,
+        item: `${origin}/`,
       },
     ];
 
@@ -161,7 +169,7 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
         '@type': 'ListItem',
         position: 2,
         name: activeProgrammatic.parentTitle,
-        item: `${SITE_ORIGIN}${activeProgrammatic.parentPath}`,
+        item: `${origin}${activeProgrammatic.parentPath}`,
       });
       breadcrumbItems.push({
         '@type': 'ListItem',
@@ -183,21 +191,59 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
       '@graph': [
         {
           '@type': 'WebSite',
-          '@id': `${SITE_ORIGIN}/#website`,
-          url: `${SITE_ORIGIN}/`,
-          name: 'FlashMind ExamPrep',
+          '@id': `${origin}/#website`,
+          url: `${origin}/`,
+          name: 'Flashmind Pro',
+          alternateName: ['FlashMind ExamPrep', 'flashmindpro.in'],
+          inLanguage: 'en-IN',
           description:
-            'Practice free JKSSB CBT mock tests with 6,290+ solved MCQs, -0.25 negative marking analytics, J&K Current Affairs, cutoff calculator, and photo resizer.',
+            'Practice free JKSSB CBT mock tests with 6,290+ solved MCQs, -0.25 negative marking analytics, AHTO Notification 13/2025 & Stock Assistant papers, J&K Current Affairs, and photo resizer.',
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: `${origin}/?topic={search_term_string}`,
+            'query-input': 'required name=search_term_string',
+          },
           publisher: {
-            '@id': `${SITE_ORIGIN}/#organization`,
+            '@id': `${origin}/#organization`,
           },
         },
         {
           '@type': 'EducationalOrganization',
-          '@id': `${SITE_ORIGIN}/#organization`,
-          name: 'FlashMind ExamPrep',
-          url: `${SITE_ORIGIN}/`,
-          logo: `${SITE_ORIGIN}/assets/aistudio/logo_flashmind_77da4392.png`,
+          '@id': `${origin}/#organization`,
+          name: 'Flashmind Pro',
+          url: `${origin}/`,
+          logo: `${origin}/assets/aistudio/logo_flashmind_77da4392.png`,
+          areaServed: {
+            '@type': 'AdministrativeArea',
+            name: 'Jammu and Kashmir, India',
+          },
+          sameAs: [
+            'https://t.me/flshmnd',
+            'https://t.me/FlashMindQuizBot',
+            'https://github.com/faixu/flashmind-quiz-bot',
+          ],
+        },
+        {
+          '@type': 'WebApplication',
+          '@id': `${origin}/#webapp`,
+          name: 'Flashmind Pro JKSSB CBT Simulator',
+          applicationCategory: 'EducationalApplication',
+          operatingSystem: 'All',
+          browserRequirements: 'Requires JavaScript',
+          url: currentSEO.canonicalUrl,
+          featureList: [
+            '120-Question Timed JKSSB CBT Mock Simulator (-0.25 Negative Marking)',
+            'Notification No. 13 of 2025 Annexures A–H (AHTO & Stock Assistant) Mock Tests',
+            '6,290+ Solved MCQs across 10 Syllabus Subjects & Competitive Tracks',
+            '5-Box Leitner Spaced Repetition Flashcards',
+            'JKSSB Negative Marking Calculator & 35 WPM Typing Test',
+            'JKSSB Photo (20-50 KB) & Signature (10-20 KB) Resizer Utility',
+          ],
+          offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'INR',
+          },
         },
         {
           '@type': 'WebPage',
@@ -205,10 +251,13 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
           url: currentSEO.canonicalUrl,
           name: currentSEO.title,
           description: currentSEO.description,
+          inLanguage: 'en-IN',
           dateModified: contentConfig.lastUpdated,
+          isPartOf: { '@id': `${origin}/#website` },
+          about: { '@type': 'Thing', name: activeTopicSEO.shortName },
           speakable: {
             '@type': 'SpeakableSpecification',
-            cssSelector: ['h1', 'h2', '.key-takeaway'],
+            cssSelector: ['h1', 'h2', '.key-takeaway', '.aeo-direct-answer'],
           },
         },
         {
@@ -222,11 +271,40 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
           name: currentSEO.h1,
           description: activeTopicSEO.intro,
           dateModified: contentConfig.lastUpdated,
+          inLanguage: 'en-IN',
+          isAccessibleForFree: true,
           provider: {
             '@type': 'EducationalOrganization',
-            name: 'FlashMind ExamPrep',
-            sameAs: `${SITE_ORIGIN}/`,
+            name: 'Flashmind Pro',
+            sameAs: `${origin}/`,
           },
+        },
+        {
+          '@type': 'HowTo',
+          '@id': `${origin}/#howto-jkssb-score`,
+          name: 'How to Calculate JKSSB Net Score & Prepare Form Uploads (2026)',
+          description:
+            'Step-by-step method to compute exact net score with -0.25 negative marking and prepare JPG photo/signature uploads for JKSSB CBT & OMR examinations.',
+          step: [
+            {
+              '@type': 'HowToStep',
+              position: 1,
+              name: 'Count Correct Answers',
+              text: 'Multiply total correct responses by +1.00 mark for 120-Q JKSSB exams (FAA, AHTO, Stock Assistant) or by +2.00 marks for 100-Q JKPSI.',
+            },
+            {
+              '@type': 'HowToStep',
+              position: 2,
+              name: 'Deduct Negative Marking Penalty',
+              text: 'Multiply incorrect responses by 0.25 (or 0.50 for JKPSI) and subtract from gross marks. Unattempted questions carry zero penalty.',
+            },
+            {
+              '@type': 'HowToStep',
+              position: 3,
+              name: 'Resize Exam Form Photo & Signature',
+              text: 'Prepare a 20–50 KB JPG Photograph (3.5 × 4.5 cm, white background) and a 10–20 KB JPG Signature (3.5 × 1.5 cm, black/blue ink) before portal upload.',
+            },
+          ],
         },
         {
           '@type': 'Quiz',
@@ -250,7 +328,7 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
             {
               '@type': 'AlignmentObject',
               alignmentType: 'educationalLevel',
-              targetName: 'Competitive Examination (Graduate & 12th Standard)',
+              targetName: 'Competitive Examination (Graduate & 12th Standard — J&K)',
             },
           ],
           hasPart: contentConfig.sampleQuestions.slice(0, 20).map((sq, qIdx) => {
@@ -417,6 +495,84 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
                     <td className="font-mono tabular-nums text-[#0F172A]">{row.questions}</td>
                     <td className="font-mono tabular-nums text-[#0F172A]">{row.marks}</td>
                     <td className="text-[#475569]">{row.time}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {/* AEO Direct Answer Capsules & Multi-Exam Pattern Matrix */}
+        <section aria-labelledby="aeo-heading" className="space-y-5">
+          <div className="space-y-1">
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[#64748B] m-0">
+              Quick Reference · Advt No. 13/2025, FAA, Stock Assistant &amp; JKPSI
+            </p>
+            <h2 id="aeo-heading" className="text-xl font-bold text-[#0F172A] tracking-tight m-0">
+              JKSSB Exam Facts &amp; Official Syllabus Comparison (2026)
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            {AEO_DIRECT_ANSWERS.map((item, idx) => (
+              <div
+                key={idx}
+                className="bg-[#F9FAFB] border border-[#E2E8F0] rounded-xl p-4 space-y-2"
+              >
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#059669]">
+                  {item.citationLabel}
+                </span>
+                <h3 className="text-sm font-bold text-[#0F172A] leading-snug m-0">
+                  {item.question}
+                </h3>
+                <p className="aeo-direct-answer text-xs text-[#334155] leading-relaxed m-0">
+                  {item.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] overflow-x-auto">
+            <table className="ui-table">
+              <thead>
+                <tr>
+                  <th>JKSSB Exam</th>
+                  <th>Notification / Dept.</th>
+                  <th>Pattern &amp; Penalty</th>
+                  <th>High-Weightage Sections</th>
+                  <th>Mock Series</th>
+                </tr>
+              </thead>
+              <tbody>
+                {EXAM_COMPARISON_MATRIX.map((row) => (
+                  <tr key={row.examName}>
+                    <td className="font-semibold text-[#0F172A]">{row.examName}</td>
+                    <td className="text-xs text-[#475569]">
+                      <div className="font-medium text-[#0F172A]">{row.notification}</div>
+                      <div>{row.department}</div>
+                    </td>
+                    <td className="font-mono text-xs text-[#0F172A]">
+                      <div>{row.marksAndTime}</div>
+                      <div className="text-[#64748B]">{row.negativeMarking}</div>
+                    </td>
+                    <td className="text-xs text-[#334155]">{row.highestWeightageSections}</td>
+                    <td>
+                      <a
+                        href={row.practicePath}
+                        onClick={(e) => {
+                          if (row.practicePath === '/jkssb-faa-mock-test') {
+                            onMockLinkClick(e);
+                          } else if (row.practicePath === '/jkpsi-sub-inspector-mock-test') {
+                            onTopicLinkClick(e, 'jkpsi');
+                          } else if (onLandingPathClick) {
+                            onLandingPathClick(e, row.practicePath);
+                          }
+                        }}
+                        className="ui-link text-xs whitespace-nowrap font-semibold"
+                      >
+                        Practice CBT →
+                      </a>
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -693,7 +849,15 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
                   <a
                     href={entry.path}
                     onClick={(e) => {
-                      if (entry.path === '/jkssb-faa-mock-test') {
+                      if (
+                        (entry.path === '/jkssb-ahto-mock-test' ||
+                          entry.path === '/jkssb-stock-assistant-mock-test' ||
+                          entry.path === '/jkssb-notification-13-2025-mock-test' ||
+                          entry.path === '/jkssb-reasoning-aptitude-di-mcq') &&
+                        onLandingPathClick
+                      ) {
+                        onLandingPathClick(e, entry.path);
+                      } else if (entry.path === '/jkssb-faa-mock-test') {
                         onMockLinkClick(e);
                       } else if (entry.path === '/current-affairs' && onModeLinkClick) {
                         onModeLinkClick(e, 'current_affairs');

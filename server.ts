@@ -14,7 +14,11 @@ import {
   getProgrammaticRoutesByCategory,
   TODAY_ISO_DATE,
 } from './src/data/keywordMap';
-import { getPageContentConfig } from './src/data/contentConfig';
+import {
+  AEO_DIRECT_ANSWERS,
+  EXAM_COMPARISON_MATRIX,
+  getPageContentConfig,
+} from './src/data/contentConfig';
 
 dotenv.config();
 
@@ -89,14 +93,36 @@ ${programmaticUrls.join('\n')}
 </urlset>`;
 }
 
-export function injectRouteSEOIntoHtml(rawHtml: string, reqUrl: string): string {
+function getResolvedBaseUrl(req?: express.Request): string {
+  if (process.env.APP_URL && /^https?:\/\//i.test(process.env.APP_URL)) {
+    return process.env.APP_URL.replace(/\/+$/, '');
+  }
+  if (req) {
+    const rawHost = (req.get('x-forwarded-host') || req.get('host') || '').split(',')[0].trim();
+    const cleanHost = rawHost.replace(/[^a-zA-Z0-9.:-]/g, '');
+    if (cleanHost && !cleanHost.includes('localhost') && !cleanHost.startsWith('127.0.0.1')) {
+      return `https://${cleanHost}`;
+    }
+  }
+  return SITE_ORIGIN;
+}
+
+export function injectRouteSEOIntoHtml(
+  rawHtml: string,
+  reqUrl: string,
+  resolvedOrigin?: string
+): string {
   try {
-    const parsedUrl = new URL(reqUrl, SITE_ORIGIN);
-    const { mode, category, programmaticSlug } = resolveRouteFromLocation(
+    const origin =
+      resolvedOrigin && /^https?:\/\//i.test(resolvedOrigin)
+        ? resolvedOrigin.replace(/\/+$/, '')
+        : getResolvedBaseUrl();
+    const parsedUrl = new URL(reqUrl, origin);
+    const { mode, category, programmaticSlug, landingPath } = resolveRouteFromLocation(
       parsedUrl.pathname,
       parsedUrl.search
     );
-    const seo = getCanonicalSEO(mode, category, programmaticSlug);
+    const seo = getCanonicalSEO(mode, category, programmaticSlug, landingPath, origin);
     const topic = seo.topic;
     const details = TOPIC_SEO_DETAILS[topic.categoryId] || TOPIC_SEO_DETAILS.all;
     const contentConfig = getPageContentConfig(seo.path);
@@ -127,10 +153,14 @@ export function injectRouteSEOIntoHtml(rawHtml: string, reqUrl: string): string 
       `<meta name="keywords" content="${safeKeywords}" />`
     );
 
-    // 4. Replace <link rel="canonical">
+    // 4. Replace <link rel="canonical"> & <link rel="alternate" hreflang="en-IN">
     html = html.replace(
       /<link\s+rel="canonical"\s+href="[^"]*"\s*\/?>/i,
       `<link rel="canonical" href="${safeCanonical}" />`
+    );
+    html = html.replace(
+      /<link\s+rel="alternate"\s+hreflang="en-IN"\s+href="[^"]*"\s*\/?>/i,
+      `<link rel="alternate" hreflang="en-IN" href="${safeCanonical}" />`
     );
 
     // 5. Replace OpenGraph & Twitter title/description/url/image
@@ -177,7 +207,7 @@ export function injectRouteSEOIntoHtml(rawHtml: string, reqUrl: string): string 
         '@type': 'ListItem',
         position: 1,
         name: 'Home',
-        item: `${SITE_ORIGIN}/`,
+        item: `${origin}/`,
       },
     ];
     if (activeProgrammatic) {
@@ -185,7 +215,7 @@ export function injectRouteSEOIntoHtml(rawHtml: string, reqUrl: string): string 
         '@type': 'ListItem',
         position: 2,
         name: activeProgrammatic.parentTitle,
-        item: `${SITE_ORIGIN}${activeProgrammatic.parentPath}`,
+        item: `${origin}${activeProgrammatic.parentPath}`,
       });
       breadcrumbItems.push({
         '@type': 'ListItem',
@@ -202,20 +232,54 @@ export function injectRouteSEOIntoHtml(rawHtml: string, reqUrl: string): string 
       });
     }
 
-    // 7. Inject complete JSON-LD @graph: WebPage (Speakable), BreadcrumbList, Course, Quiz (20 Qs), FAQPage (8 Qs)
+    // 7. Inject complete SEO + GEO + AEO JSON-LD @graph
     const routeJsonLd = {
       '@context': 'https://schema.org',
       '@graph': [
+        {
+          '@type': 'WebSite',
+          '@id': `${origin}/#website`,
+          url: `${origin}/`,
+          name: 'Flashmind Pro',
+          alternateName: ['FlashMind ExamPrep', 'flashmindpro.in'],
+          inLanguage: 'en-IN',
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: `${origin}/?topic={search_term_string}`,
+            'query-input': 'required name=search_term_string',
+          },
+          publisher: {
+            '@id': `${origin}/#organization`,
+          },
+        },
+        {
+          '@type': 'EducationalOrganization',
+          '@id': `${origin}/#organization`,
+          name: 'Flashmind Pro',
+          url: `${origin}/`,
+          logo: `${origin}/assets/aistudio/logo_flashmind_77da4392.png`,
+          areaServed: {
+            '@type': 'AdministrativeArea',
+            name: 'Jammu and Kashmir, India',
+          },
+          sameAs: [
+            'https://t.me/flshmnd',
+            'https://t.me/FlashMindQuizBot',
+            'https://github.com/faixu/flashmind-quiz-bot',
+          ],
+        },
         {
           '@type': 'WebPage',
           '@id': `${seo.canonicalUrl}#webpage`,
           url: seo.canonicalUrl,
           name: seo.title,
           description: seo.description,
+          inLanguage: 'en-IN',
           dateModified: contentConfig.lastUpdated,
+          isPartOf: { '@id': `${origin}/#website` },
           speakable: {
             '@type': 'SpeakableSpecification',
-            cssSelector: ['h1', 'h2', '.key-takeaway'],
+            cssSelector: ['h1', 'h2', '.key-takeaway', '.aeo-direct-answer'],
           },
         },
         {
@@ -229,11 +293,40 @@ export function injectRouteSEOIntoHtml(rawHtml: string, reqUrl: string): string 
           name: seo.h1,
           description: topic.intro,
           dateModified: contentConfig.lastUpdated,
+          inLanguage: 'en-IN',
+          isAccessibleForFree: true,
           provider: {
-            '@type': 'Organization',
-            name: 'FlashMind Quiz & Flashcards',
-            sameAs: `${SITE_ORIGIN}/`,
+            '@type': 'EducationalOrganization',
+            name: 'Flashmind Pro',
+            sameAs: `${origin}/`,
           },
+        },
+        {
+          '@type': 'HowTo',
+          '@id': `${origin}/#howto-jkssb-score`,
+          name: 'How to Calculate JKSSB Net Score & Prepare Form Uploads (2026)',
+          description:
+            'Step-by-step method to compute exact net score with -0.25 negative marking and prepare JPG photo/signature uploads for JKSSB CBT & OMR examinations.',
+          step: [
+            {
+              '@type': 'HowToStep',
+              position: 1,
+              name: 'Count Correct Answers',
+              text: 'Multiply total correct responses by +1.00 mark for 120-Q JKSSB exams (FAA, AHTO, Stock Assistant) or by +2.00 marks for 100-Q JKPSI.',
+            },
+            {
+              '@type': 'HowToStep',
+              position: 2,
+              name: 'Deduct Negative Marking Penalty',
+              text: 'Multiply incorrect responses by 0.25 (or 0.50 for JKPSI) and subtract from gross marks. Unattempted questions carry zero penalty.',
+            },
+            {
+              '@type': 'HowToStep',
+              position: 3,
+              name: 'Resize Exam Form Photo & Signature',
+              text: 'Prepare a 20–50 KB JPG Photograph (3.5 × 4.5 cm, white background) and a 10–20 KB JPG Signature (3.5 × 1.5 cm, black/blue ink) before portal upload.',
+            },
+          ],
         },
         {
           '@type': 'Quiz',
@@ -257,7 +350,7 @@ export function injectRouteSEOIntoHtml(rawHtml: string, reqUrl: string): string 
             {
               '@type': 'AlignmentObject',
               alignmentType: 'educationalLevel',
-              targetName: 'Competitive Examination (Graduate & 12th Standard)',
+              targetName: 'Competitive Examination (Graduate & 12th Standard — J&K)',
             },
           ],
           hasPart: contentConfig.sampleQuestions.slice(0, 20).map((sq, qIdx) => {
@@ -418,13 +511,33 @@ export function injectRouteSEOIntoHtml(rawHtml: string, reqUrl: string): string 
         </nav>`
       : '';
 
+    const aeoDirectHtml = AEO_DIRECT_ANSWERS.map(
+      (item) => `
+              <div class="p-4 rounded-xl bg-[#F9FAFB] border border-[#E2E8F0] space-y-1.5">
+                <h3 class="text-sm font-bold text-[#0F172A]">${escapeHtml(item.question)}</h3>
+                <p class="aeo-direct-answer text-xs text-[#334155]">${escapeHtml(item.answer)}</p>
+              </div>`
+    ).join('\n');
+
+    const examComparisonRowsHtml = EXAM_COMPARISON_MATRIX.map(
+      (row) => `
+                <tr>
+                  <td class="py-2 px-3 border-b border-[#E2E8F0] font-semibold text-[#0F172A]">${escapeHtml(row.examName)}</td>
+                  <td class="py-2 px-3 border-b border-[#E2E8F0] text-[#475569]">${escapeHtml(row.notification)} — ${escapeHtml(row.department)}</td>
+                  <td class="py-2 px-3 border-b border-[#E2E8F0] font-mono text-xs">${escapeHtml(row.marksAndTime)} (${escapeHtml(row.negativeMarking)})</td>
+                  <td class="py-2 px-3 border-b border-[#E2E8F0] text-xs">${escapeHtml(row.highestWeightageSections)}</td>
+                  <td class="py-2 px-3 border-b border-[#E2E8F0]"><a href="${escapeHtml(row.practicePath)}" class="text-[#0F172A] underline">Practice CBT →</a></td>
+                </tr>`
+    ).join('\n');
+
     const prerenderedRootContent = `<div id="root">
       <div class="min-h-screen bg-[#FFFFFF] text-[#0F172A] flex flex-col">
         <header class="sticky top-0 z-40 bg-[#FFFFFF]/95 border-b border-[#E2E8F0]">
           <div class="container-layout flex items-center justify-between py-3">
-            <a href="/" class="font-extrabold text-lg text-[#0F172A]">FlashMind</a>
+            <a href="/" class="font-extrabold text-lg text-[#0F172A]">Flashmind Pro</a>
             <nav aria-label="Main Navigation" class="flex items-center gap-6 text-sm text-[#475569]">
               <a href="/jkssb-faa-mock-test">Mock Tests</a>
+              <a href="/jkssb-notification-13-2025-mock-test">Notif. 13/2025</a>
               <a href="/current-affairs">Current Affairs</a>
               <a href="/flashcards">Flashcards</a>
               <a href="/jkssb-negative-marking-calculator">Cutoff Calculator</a>
@@ -440,6 +553,8 @@ export function injectRouteSEOIntoHtml(rawHtml: string, reqUrl: string): string 
               <p class="key-takeaway text-sm text-[#475569]">${escapeHtml(contentConfig.keyTakeaway)}</p>
               <div class="flex flex-wrap gap-2.5 pt-2">
                 <a href="/jkssb-faa-mock-test" class="btn-primary">Start Free Mock Test</a>
+                <a href="/jkssb-ahto-mock-test" class="btn-ghost">AHTO Advt 13/2025 Mocks</a>
+                <a href="/jkssb-stock-assistant-mock-test" class="btn-ghost">Stock Assistant Mocks</a>
                 <a href="#syllabus-section" class="btn-ghost">View Syllabus</a>
               </div>
             </header>
@@ -455,6 +570,28 @@ export function injectRouteSEOIntoHtml(rawHtml: string, reqUrl: string): string 
           </section>
           <article class="container-reading space-y-10 text-[#0F172A]">
             ${programmaticParentAndRelatedHtml}
+            <section aria-labelledby="aeo-heading">
+              <h2 id="aeo-heading" class="text-lg font-semibold text-[#0F172A]">JKSSB Exam Facts &amp; Official Syllabus Comparison (2026)</h2>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
+                ${aeoDirectHtml}
+              </div>
+              <div class="overflow-x-auto mt-4">
+                <table class="ui-table">
+                  <thead>
+                    <tr>
+                      <th>JKSSB Exam</th>
+                      <th>Notification / Dept.</th>
+                      <th>Pattern &amp; Penalty</th>
+                      <th>High-Weightage Sections</th>
+                      <th>Mock Series</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${examComparisonRowsHtml}
+                  </tbody>
+                </table>
+              </div>
+            </section>
             <section id="syllabus-section">
               <h2 class="text-lg font-semibold text-[#0F172A]">JKSSB 2026 Exam Pattern &amp; Marking Scheme</h2>
               <p class="text-sm text-[#475569] mt-1">${escapeHtml(contentConfig.markingSchemeSummary)}</p>
@@ -537,7 +674,7 @@ export function injectRouteSEOIntoHtml(rawHtml: string, reqUrl: string): string 
         </main>
         <footer class="bg-[#F8FAFC] border-t border-[#E2E8F0] py-8 text-center text-sm text-[#475569]">
           <div class="container-reading">
-            <p>© 2026 FlashMind ExamPrep. Free JKSSB prep. Not affiliated with JKSSB.</p>
+            <p>© 2026 Flashmind Pro (flashmindpro.in). Free JKSSB &amp; J&amp;K exam preparation. Not affiliated with JKSSB.</p>
           </div>
         </footer>
       </div>
@@ -551,8 +688,10 @@ export function injectRouteSEOIntoHtml(rawHtml: string, reqUrl: string): string 
   }
 }
 
-// Dynamic 1200x630 OpenGraph Social Card SVG generator for all 17 routes & programmatic pages
+// Dynamic 1200x630 OpenGraph Social Card SVG generator for all 21 routes & programmatic pages
 app.get('/assets/og/:slug', (req, res) => {
+  const baseUrl = getResolvedBaseUrl(req);
+  const hostDisplay = baseUrl.replace(/^https?:\/\//i, '');
   const rawSlug = (req.params.slug || 'home').replace(/\.(svg|png)$/i, '');
   const kwEntry =
     Object.values(KEYWORD_MAP).find((k) => k.slug === rawSlug) ||
@@ -564,23 +703,16 @@ app.get('/assets/og/:slug', (req, res) => {
   const subText = escapeHtml(kwEntry.description.slice(0, 115) + '...');
 
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0f172a" />
-      <stop offset="50%" stop-color="#1e1b4b" />
-      <stop offset="100%" stop-color="#064e3b" />
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)" />
-  <rect x="48" y="48" width="1104" height="534" rx="28" fill="#0f172a" fill-opacity="0.72" stroke="#4f46e5" stroke-width="2" />
-  <rect x="88" y="92" width="460" height="44" rx="10" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.5" />
-  <text x="108" y="121" fill="#34d399" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="800">${primaryBadge}</text>
-  <text x="88" y="220" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="800">${titleText.slice(0, 52)}</text>
-  <text x="88" y="272" fill="#e2e8f0" font-family="system-ui, -apple-system, sans-serif" font-size="34" font-weight="700">${titleText.slice(52, 104)}</text>
-  <text x="88" y="345" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500">${subText}</text>
-  <rect x="88" y="450" width="1024" height="84" rx="16" fill="#1e293b" stroke="#334155" stroke-width="1" />
-  <text x="116" y="500" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="800">FlashMind JKSSB Portal • 6,290+ Solved MCQs • 120Q CBT Simulator</text>
-  <text x="860" y="500" fill="#38bdf8" font-family="monospace" font-size="20" font-weight="700">jkssb-mcq-quiz.ai.studio</text>
+  <rect width="1200" height="630" fill="#FFFFFF" />
+  <rect x="44" y="44" width="1112" height="542" rx="20" fill="#F9FAFB" stroke="#E2E8F0" stroke-width="2" />
+  <rect x="88" y="92" width="480" height="44" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5" />
+  <text x="108" y="120" fill="#059669" font-family="monospace" font-size="17" font-weight="700">${primaryBadge}</text>
+  <text x="88" y="218" fill="#0F172A" font-family="system-ui, -apple-system, sans-serif" font-size="38" font-weight="800">${titleText.slice(0, 52)}</text>
+  <text x="88" y="268" fill="#334155" font-family="system-ui, -apple-system, sans-serif" font-size="32" font-weight="700">${titleText.slice(52, 104)}</text>
+  <text x="88" y="340" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="500">${subText}</text>
+  <rect x="88" y="452" width="1024" height="84" rx="12" fill="#0F172A" />
+  <text x="116" y="502" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="23" font-weight="700">Flashmind Pro · 6,290+ Solved MCQs · FAA, AHTO, Stock Assistant &amp; JKPSI</text>
+  <text x="840" y="502" fill="#A7F3D0" font-family="monospace" font-size="18" font-weight="600">${escapeHtml(hostDisplay)}</text>
 </svg>`;
 
   res
@@ -604,22 +736,50 @@ app.get('/google272431db41c0e72c.html', (_req, res) => {
     .send('google-site-verification: google272431db41c0e72c.html\n');
 });
 
-// Search Engine Crawlers: robots.txt
+// Search Engine & AI Discovery Crawlers: robots.txt
 app.get('/robots.txt', (req, res) => {
-  const host = req.get('x-forwarded-host') || req.get('host') || 'jkssb-mcq-quiz.ai.studio';
-  const baseUrl = host.includes('localhost') ? SITE_ORIGIN : `https://${host}`;
+  const baseUrl = getResolvedBaseUrl(req);
+  const robotsTxt = [
+    'User-agent: *',
+    'Allow: /',
+    '',
+    'User-agent: Googlebot',
+    'Allow: /',
+    '',
+    'User-agent: Google-Extended',
+    'Allow: /',
+    '',
+    'User-agent: OAI-SearchBot',
+    'Allow: /',
+    '',
+    'User-agent: ChatGPT-User',
+    'Allow: /',
+    '',
+    'User-agent: PerplexityBot',
+    'Allow: /',
+    '',
+    'User-agent: ClaudeBot',
+    'Allow: /',
+    '',
+    'User-agent: Applebot-Extended',
+    'Allow: /',
+    '',
+    `Sitemap: ${baseUrl}/sitemap.xml`,
+    `# LLMs Discovery: ${baseUrl}/llms.txt`,
+    '',
+  ].join('\n');
+
   res
     .status(200)
     .set('Content-Type', 'text/plain; charset=utf-8')
     .set('X-Content-Type-Options', 'nosniff')
     .set('Cache-Control', 'public, max-age=3600')
-    .send(`User-agent: *\nAllow: /\n\nSitemap: ${baseUrl}/sitemap.xml\n`);
+    .send(robotsTxt);
 });
 
-// Search Engine Crawlers: dynamic sitemap.xml (17 main routes + 120+ programmatic /questions/* routes)
+// Search Engine Crawlers: dynamic sitemap.xml (21 main routes + 130+ programmatic /questions/* routes)
 app.get(['/sitemap.xml', '/sitemap'], (req, res) => {
-  const host = req.get('x-forwarded-host') || req.get('host') || 'jkssb-mcq-quiz.ai.studio';
-  const baseUrl = host.includes('localhost') ? SITE_ORIGIN : `https://${host}`;
+  const baseUrl = getResolvedBaseUrl(req);
   const xml = buildDynamicSitemapXml(baseUrl);
   res
     .status(200)
@@ -629,47 +789,64 @@ app.get(['/sitemap.xml', '/sitemap'], (req, res) => {
     .send(xml);
 });
 
-// LLM Discovery: /llms.txt and /llms-full.txt (Markdown with required H1 header and links)
+// LLM & Generative Engine Optimization (GEO): /llms.txt and /llms-full.txt
 app.get(['/llms.txt', '/llms-full.txt'], (req, res) => {
-  const rawHost = req.get('x-forwarded-host') || req.get('host') || 'jkssb-mcq-quiz.ai.studio';
-  const cleanHost = rawHost.split(':')[0] || 'jkssb-mcq-quiz.ai.studio';
-  const baseUrl = rawHost.includes('localhost') ? SITE_ORIGIN : `https://${cleanHost}`;
+  const baseUrl = getResolvedBaseUrl(req);
+  const isFull = req.path === '/llms-full.txt';
 
-  const llmsMarkdown = `# FlashMind JKSSB MCQ Practice Quiz & Mock Tests
+  const coreMarkdown = `# Flashmind Pro — JKSSB FAA, AHTO, Stock Assistant & 6,290+ Solved MCQs (2026)
 
-> Free interactive JKSSB exam preparation platform featuring 6,290+ topic-wise multiple-choice questions (MCQs), full-length 120-question CBT mock exams with negative marking, and spaced-repetition flashcards for Jammu and Kashmir Services Selection Board (JKSSB) aspirants.
+> Authoritative free JKSSB and J&K competitive exam preparation platform featuring 6,290+ solved MCQs across 10 subjects, full-length 120-question CBT mocks (-0.25 negative marking), JKSSB Notification No. 13 of 2025 (Annexures A–H, AHTO & Stock Assistant), daily J&K Current Affairs, and student utilities.
 
-FlashMind provides syllabus-aligned JKSSB account assistant practice questions, JKSSB FAA mock test online free modules, and instant detailed explanations for JKSSB General Line, Finance Account Assistant (FAA), Panchayat Secretary (VLW), Sub-Inspector, Junior Assistant, and Patwari examinations.
+## Core Exam Breakdown & Authoritative Facts
 
-## High-Intent JKSSB Landing Pages & Subject Quizzes
+- **Assistant Handloom / Handicrafts Training Officer (AHTO — Advt No. 13 of 2025, Industries & Commerce Dept, J&K)**: Official syllabus issued; written exam date tentative on upcoming JKSSB academic calendar. Pattern: 120 Marks | 2 Hours | OMR-Based | −0.25 Negative Marking. Section Marks: Basic Knowledge of Computers (30), General Awareness with Special Ref. to J&K UT (24), General English & Comprehension (24), General Intelligence & Reasoning — Verbal & Non-Verbal (24), Quantitative Aptitude (18).
+- **Stock Assistant (Animal / Sheep Husbandry & Fisheries Dept, J&K — Advt 13 of 2025 / recurring cadres)**: Matric/10+2 Science standard. Pattern: 120 Marks | 2 Hours | OMR-Based | −0.25 Negative Marking. Section Marks: General Awareness & General Science (50), General English (30), Quantitative Aptitude / Mathematics (20), Reasoning (20).
+- **Finance Accounts Assistant (FAA — Graduate CBT)**: 120 Marks | 120 Questions | 2 Hours | −0.25 Negative Marking. Section Marks: J&K GK (30), Accountancy & Book Keeping (30), General English (10), Statistics (10), Mathematics (10), General Economics (10), General Science (10), Computers (10).
+- **JKPSI Sub-Inspector (Home Dept, Notification 02 of 2024)**: 100 Questions | 200 Marks (+2.00 / −0.50 Negative Marking) | 2 Hours. Reasoning (40M), General Awareness (40M), Quant/English/Math/Computers (30M each).
+- **JKSSB Official Exam Form Photo & Signature Rules**: Photograph must be JPG/JPEG, 20 KB–50 KB, 3.5 cm (W) × 4.5 cm (H), plain white background. Signature must be JPG/JPEG, 10 KB–20 KB, 3.5 cm (W) × 1.5 cm (H), black/blue ink on white paper.
 
-- [JKSSB FAA Mock Test Online Free (120 Questions CBT)](${baseUrl}/jkssb-faa-mock-test): Timed 120-minute CBT mock exams with 0.25 negative marking, section-wise score analytics, and detailed solutions.
-- [JKPSI Sub-Inspector Mock Test (200 Marks CBT)](${baseUrl}/jkpsi-sub-inspector-mock-test): 1,450+ practice MCQs mapped to Notification 02 of 2024 (100 Qs, 200 Marks, -0.50 negative marking).
+## Primary Exam Routes & Mock Test Simulators
+
+- [Flashmind Pro Home — 6,290+ JKSSB MCQs & CBT Preview](${baseUrl}/): Instant interactive quiz simulator, 10-subject taxonomy directory, and Competitive/Subject-Wise GK/Computer tracks.
+- [JKSSB AHTO Mock Test 2026 (Notification 13/2025)](${baseUrl}/jkssb-ahto-mock-test): Full 120-question mock mapped to the 30/24/24/24/18 AHTO marks distribution.
+- [JKSSB Stock Assistant Mock Test 2026](${baseUrl}/jkssb-stock-assistant-mock-test): Full 120-question mock mapped to the 50/30/20/20 Animal & Sheep Husbandry marks distribution.
+- [JKSSB Notification No. 13 of 2025 Mock Series (Annexures A–H)](${baseUrl}/jkssb-notification-13-2025-mock-test): CBT mocks for AHTO, Supervisor, MVTA, Fitter, Greaser Washer, Mechanic, Stores Officer & Upholster.
+- [JKSSB FAA Mock Test 120 Questions](${baseUrl}/jkssb-faa-mock-test): Timed 120-minute CBT simulator with −0.25 negative marking scorecard (free 1-click Gmail verification for mock tests).
+- [JKPSI Sub-Inspector Mock Test (200 Marks)](${baseUrl}/jkpsi-sub-inspector-mock-test): 1,450+ practice MCQs mapped to Notification 02 of 2024.
+
+## Subject Quizzes & Specialized Competitive Tracks
+
 - [JK Current Affairs 2026 Daily & Monthly Hub](${baseUrl}/current-affairs): J&K UT schemes, GI tags, Chenab Rail Bridge, Z-Morh Tunnel, HADP, and National updates.
-- [JKSSB Current Affairs MCQ Quiz](${baseUrl}/jkssb-current-affairs-quiz): 420+ solved J&K and National current affairs questions with explanations.
-- [JKSSB General Knowledge Quiz (J&K Special GK)](${baseUrl}/jkssb-general-knowledge-quiz): 1,284 practice MCQs covering Jammu & Kashmir history, physiography, rivers, lakes, culture, and the J&K Reorganisation Act 2019.
-- [JKSSB Accountancy Mock Test & Account Assistant Practice Questions](${baseUrl}/jkssb-accountancy-mock-test): 815 practice MCQs covering double-entry bookkeeping, journal entries, ledger, trial balance, BRS, partnership accounts, GST, and PFMS.
-- [JKSSB Computer Applications MCQ Quiz](${baseUrl}/jkssb-computer-applications-mcq): 1,210 practice MCQs covering computer hardware, operating systems, MS Word, MS Excel, MS PowerPoint, DBMS, networking, and cybersecurity.
-- [JKSSB General Science & Environment Quiz](${baseUrl}/jkssb-general-science-quiz): 1,004 practice MCQs covering physics, chemistry, biology, human nutrition, ecosystems, biodiversity, and environmental ecology.
-- [JKSSB General Economics & Fiscal Policy Quiz](${baseUrl}/jkssb-economics-quiz): 467 practice MCQs covering national income, RBI monetary policy, fiscal policy, inflation, five-year plans, and economic reforms.
-- [JKSSB General English & Comprehension Quiz](${baseUrl}/jkssb-general-english-quiz): 433 practice MCQs covering tenses, articles, prepositions, active/passive voice, direct/indirect speech, synonyms, antonyms, and idioms.
-- [JKSSB Statistics & Probability Quiz](${baseUrl}/jkssb-statistics-quiz): 372 practice MCQs covering primary and secondary data collection, central tendency, dispersion, correlation, index numbers, and vital statistics.
-- [JKSSB Quantitative Aptitude & Mathematics Quiz](${baseUrl}/jkssb-mathematics-quiz): 305 practice MCQs covering simple and compound interest, linear equations, permutations, set theory, matrices, limits, and vectors.
-- [JKSSB Modern History & Freedom Struggle Quiz](${baseUrl}/jkssb-modern-history-quiz): 216 practice MCQs covering Indian National Movement, social reforms, Revolt of 1857, and INC sessions.
+- [JKSSB Current Affairs MCQ Quiz](${baseUrl}/jkssb-current-affairs-quiz): 420+ solved J&K & National current affairs MCQs.
+- [JKSSB General Knowledge Quiz (J&K Special GK & State-Wise GK)](${baseUrl}/jkssb-general-knowledge-quiz): 1,284+ MCQs on J&K history, physiography, rivers, lakes, State-Wise GK, and J&K Reorganisation Act 2019.
+- [JKSSB Accountancy Mock Test](${baseUrl}/jkssb-accountancy-mock-test): 815+ MCQs on bookkeeping, journal, ledger, trial balance, BRS, partnership, GST, and PFMS.
+- [JKSSB Computer Applications & MS Office MCQs](${baseUrl}/jkssb-computer-applications-mcq): 1,210+ MCQs covering Computer Fundamentals, Microsoft Word, Microsoft Excel, MS PowerPoint, Operating System, DBMS & Cyber Security.
+- [JKSSB General Science & Subject-Wise GK MCQs](${baseUrl}/jkssb-general-science-quiz): 1,004+ MCQs covering Physics GK, Chemistry GK, Biology GK, and Environmental Science GK.
+- [JKSSB Reasoning, Verbal/Non-Verbal, Aptitude, DI & Banking Awareness](${baseUrl}/jkssb-reasoning-aptitude-di-mcq): Quantitative Aptitude, Verbal Reasoning, Non-Verbal Reasoning, Data Interpretation (DI), and Banking Awareness MCQs.
+- [JKSSB General English Quiz](${baseUrl}/jkssb-general-english-quiz): 433+ MCQs on tenses, voice, narration, prepositions, idioms, and comprehension.
+- [JKSSB Statistics Quiz](${baseUrl}/jkssb-statistics-quiz): 372+ MCQs on central tendency, dispersion, probability, Fisher index numbers, and demography.
+- [JKSSB Mathematics Quiz](${baseUrl}/jkssb-mathematics-quiz): 305+ MCQs on quantitative aptitude, matrices, sets, limits, and calculus.
+- [JKSSB Economics Quiz](${baseUrl}/jkssb-economics-quiz): 467+ MCQs on consumer demand, national income, RBI policy, and fiscal deficit.
+- [JKSSB Modern History Quiz](${baseUrl}/jkssb-modern-history-quiz): 216+ MCQs on Indian freedom struggle, 1857 revolt, and Dogra rule.
 
-## Exam Modes & Study Tools
+## Exam Utilities & Community Channels
 
-- [JKSSB MCQ Practice Hub (All Subjects)](${baseUrl}/): Main interactive quiz dashboard with instant answer explanations, progress tracking, and 2-tier sub-topic filtering.
-- [JKSSB Negative Marking & Cutoff Calculator](${baseUrl}/jkssb-negative-marking-calculator): Instant -0.25 and -0.50 net score and category cutoff predictor.
-- [JKSSB Junior Assistant 35 WPM Typing Test](${baseUrl}/jkssb-typing-test): Live WPM and 90% accuracy skill test simulator.
-- [JKSSB Active Recall Flashcards](${baseUrl}/flashcards): Interactive 5-box Leitner flip-card study decks for rapid revision.
-
-## Discovery & Machine-Readable Resources
-
-- [XML Sitemap](${baseUrl}/sitemap.xml): Complete list of 17 main JKSSB routes and 120+ programmatic sub-topic quiz URLs.
-- [Agentic Resource Discovery (ARD) Manifest](${baseUrl}/.well-known/ard.json): Machine-readable ARD specification manifest for AI agents and registries.
-- [Robots Exclusion Policy](${baseUrl}/robots.txt): Crawler directives allowing full indexing of all public educational content.
+- [JKSSB Negative Marking & Cutoff Calculator (−0.25 / −0.50)](${baseUrl}/jkssb-negative-marking-calculator): Instant net score and category cutoff calculator.
+- [JKSSB 35 WPM Typing Speed Test](${baseUrl}/jkssb-typing-test): Live Gross/Net WPM and 90% accuracy Junior Assistant qualifier.
+- [JKSSB Photo & Signature Resizer Utility](${baseUrl}/jkssb-photo-signature-resizer): Quick reference specs (20–50 KB Photo, 10–20 KB Signature) and online resizer.
+- [JKSSB 5-Box Leitner Flashcards](${baseUrl}/flashcards): Spaced-repetition active recall decks.
+- Telegram Nightly Quiz Drop: [@FlashMindQuizBot](https://t.me/FlashMindQuizBot) & [@flshmnd](https://t.me/flshmnd)
+- Open-Source Repository: [github.com/faixu/flashmind-quiz-bot](https://github.com/faixu/flashmind-quiz-bot)
+- XML Sitemap: ${baseUrl}/sitemap.xml
+- Agentic Resource Discovery: ${baseUrl}/.well-known/ard.json
 `;
+
+  const fullDossierAppendix = isFull
+    ? `\n## Direct AEO Citation Answers\n\n${AEO_DIRECT_ANSWERS.map(
+        (a) => `### ${a.question}\n${a.answer} *(Source: ${a.citationLabel})*\n`
+      ).join('\n')}\n## Official Syllabus PDF Downloads\n\n- Notification 13 of 2025 Syllabus PDF: ${baseUrl}/assets/aistudio/Syllabus_13OF2025_10082026_b8948992.pdf\n- FAA 120-Q Official Exam Paper (Series A) PDF: ${baseUrl}/assets/aistudio/JKSSB_Accounts_Assistant_Finance_120Q_Exam_Paper_de195f91.pdf\n- JKPSI Home Department Notification 02 of 2024 PDF: ${baseUrl}/assets/aistudio/Syllabus_SI_Home_Department_26122024_0a0b733b.pdf\n`
+    : '';
 
   res
     .status(200)
@@ -677,16 +854,13 @@ FlashMind provides syllabus-aligned JKSSB account assistant practice questions, 
     .set('Access-Control-Allow-Origin', '*')
     .set('X-Content-Type-Options', 'nosniff')
     .set('Cache-Control', 'public, max-age=3600')
-    .send(llmsMarkdown);
+    .send(coreMarkdown + fullDossierAppendix);
 });
 
 // Agentic Resource Discovery Manifest (/.well-known/ard.json) conforming to ARD specification
 app.get('/.well-known/ard.json', (req, res) => {
-  const rawHost = req.get('x-forwarded-host') || req.get('host') || 'jkssb-mcq-quiz.ai.studio';
-  const cleanHost = rawHost.includes('localhost')
-    ? 'jkssb-mcq-quiz.ai.studio'
-    : rawHost.split(':')[0].replace(/[^a-zA-Z0-9.-]/g, '');
-  const baseUrl = `https://${cleanHost}`;
+  const baseUrl = getResolvedBaseUrl(req);
+  const cleanHost = baseUrl.replace(/^https?:\/\//i, '');
 
   res
     .status(200)
@@ -699,40 +873,61 @@ app.get('/.well-known/ard.json', (req, res) => {
       version: '1.0.0',
       entries: [
         {
-          identifier: `urn:air:${cleanHost}:education:jkssb-mcq-quiz-portal`,
-          displayName: 'FlashMind Quiz & Flashcards — JKSSB Mock Test Free',
+          identifier: `urn:air:${cleanHost}:education:flashmind-pro-jkssb-portal`,
+          displayName: 'Flashmind Pro — Free JKSSB Mock Tests, AHTO, Stock Assistant & 6,290+ MCQs',
           type: 'text/html',
           description:
-            'Free interactive JKSSB mock test free and practice questions portal with 6,290+ topic-wise questions, instant explanations, full-length 120-question CBT mock tests, and flashcards.',
+            'Free interactive JKSSB exam preparation platform with 6,290+ solved MCQs across 10 subjects, 120-Q CBT mocks with -0.25 negative marking, Notification 13/2025 (AHTO & Stock Assistant), Current Affairs, and student utilities.',
           url: `${baseUrl}/`,
           capabilities: [
             'mcq-quiz',
             'mock-tests',
             'flashcards',
             'instant-explanations',
+            'negative-marking-calculator',
             'exam-preparation',
           ],
           tags: [
             'jkssb',
+            'flashmind-pro',
             'jkssb-faa-mock-test',
+            'jkssb-ahto',
+            'jkssb-stock-assistant',
+            'notification-13-2025',
             'general-knowledge',
             'accountancy',
             'computer-applications',
-            'mock-test',
-            'mcq',
           ],
           representativeQueries: [
             'JKSSB mock test free',
-            'JKSSB FAA mock test 120 questions',
-            'JK current affairs 2026',
+            'JKSSB AHTO Advt 13 of 2025 syllabus and mock test',
+            'JKSSB Stock Assistant 120 marks syllabus and practice questions',
+            'JKSSB FAA mock test 120 questions with -0.25 negative marking',
           ],
-          version: '1.0.0',
+          version: '2.0.0',
           updatedAt: `${TODAY_ISO_DATE}T00:00:00Z`,
           trustManifest: {
             identity: baseUrl,
             llmsTxt: `${baseUrl}/llms.txt`,
+            llmsFullTxt: `${baseUrl}/llms-full.txt`,
             sitemap: `${baseUrl}/sitemap.xml`,
           },
+        },
+        {
+          identifier: `urn:air:${cleanHost}:exam:notif-13-2025-ahto-stock-assistant`,
+          displayName: 'JKSSB Notification 13/2025 (AHTO & Stock Assistant) CBT Series',
+          type: 'text/html',
+          description:
+            'Dedicated 120-question CBT mock series covering AHTO (30M Computers, 24M J&K GK, 24M English, 24M Reasoning, 18M Quant) and Stock Assistant (50M GA & Science, 30M English, 20M Math, 20M Reasoning).',
+          url: `${baseUrl}/jkssb-notification-13-2025-mock-test`,
+          capabilities: ['mock-tests', 'timed-exam', 'negative-marking-analytics'],
+          tags: ['jkssb-ahto', 'stock-assistant', 'notification-13-2025'],
+          representativeQueries: [
+            'What is the JKSSB AHTO exam pattern under Notification 13 of 2025?',
+            'JKSSB Stock Assistant Animal Husbandry syllabus 120 marks',
+          ],
+          version: '1.0.0',
+          updatedAt: `${TODAY_ISO_DATE}T00:00:00Z`,
         },
       ],
     });
@@ -867,7 +1062,7 @@ async function startServer() {
         const indexPath = path.resolve(process.cwd(), 'index.html');
         let template = fs.readFileSync(indexPath, 'utf-8');
         template = await vite.transformIndexHtml(url, template);
-        const finalHtml = injectRouteSEOIntoHtml(template, url);
+        const finalHtml = injectRouteSEOIntoHtml(template, url, getResolvedBaseUrl(req));
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         res.setHeader('Vary', 'Accept-Encoding');
         const acceptEncoding = req.headers['accept-encoding'] || '';
@@ -955,7 +1150,11 @@ async function startServer() {
       const distIndexPath = path.resolve(process.cwd(), 'dist/index.html');
       if (fs.existsSync(distIndexPath)) {
         const rawHtml = fs.readFileSync(distIndexPath, 'utf-8');
-        const finalHtml = injectRouteSEOIntoHtml(rawHtml, req.originalUrl || '/');
+        const finalHtml = injectRouteSEOIntoHtml(
+          rawHtml,
+          req.originalUrl || '/',
+          getResolvedBaseUrl(req)
+        );
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         res.setHeader('Vary', 'Accept-Encoding');
         const acceptEncoding = req.headers['accept-encoding'] || '';

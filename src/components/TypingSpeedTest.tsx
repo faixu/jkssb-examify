@@ -233,9 +233,9 @@ export const TypingSpeedTest: React.FC<TypingSpeedTestProps> = () => {
     const statusText = metrics.isQualified
       ? 'QUALIFIED (>=35 WPM & >=90% Accuracy)'
       : 'In Training (Target: 35 WPM)';
-    const shareMsg = `JKSSB Junior Assistant Typing Test Result (FlashMind):\n• Net Speed: ${metrics.netWpm} WPM (Gross: ${metrics.grossWpm} WPM)\n• Accuracy: ${metrics.accuracy}%\n• Keystrokes: ${metrics.totalTypedChars} chars (${metrics.cpm} CPM)\n• Status: ${statusText}\n\nPractice the 35 WPM JKSSB Typing Test free: https://jkssb-mcq-quiz.ai.studio/jkssb-typing-test`;
+    const shareMsg = `JKSSB Junior Assistant Typing Test Result (FlashMind):\n• Net Speed: ${metrics.netWpm} WPM (Gross: ${metrics.grossWpm} WPM)\n• Accuracy: ${metrics.accuracy}%\n• Keystrokes: ${metrics.totalTypedChars} chars (${metrics.cpm} CPM)\n• Status: ${statusText}\n\nPractice the 35 WPM JKSSB Typing Test free: https://flashmindpro.in/jkssb-typing-test`;
     const url = `https://t.me/share/url?url=${encodeURIComponent(
-      'https://jkssb-mcq-quiz.ai.studio/jkssb-typing-test'
+      'https://flashmindpro.in/jkssb-typing-test'
     )}&text=${encodeURIComponent(shareMsg)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };

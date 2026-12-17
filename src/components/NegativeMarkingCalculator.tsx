@@ -182,9 +182,9 @@ export const NegativeMarkingCalculator: React.FC<NegativeMarkingCalculatorProps>
   }, [activeCutoffBand, maxMarks, netFinalScore, netPercentage, safeMaxScore, safeMinScore]);
 
   const handleShareCalculation = () => {
-    const text = `JKSSB Negative Marking & Cutoff Calculation (FlashMind):\n• Total Questions: ${totalQuestions}\n• Attempted: ${attemptedCount} (${correctCount} Correct | ${wrongCount} Wrong)\n• Raw Marks: +${rawPositiveScore}\n• Negative Penalty (-${negativePerWrong}): -${negativeDeduction}\n• Net Official Score: ${netFinalScore} / ${maxMarks} (${netPercentage}%)\n• Accuracy: ${accuracyRate}% | Category (${selectedCategoryCode}): ${cutoffVerdict.status}\n\nCalculate your JKSSB score free: https://jkssb-mcq-quiz.ai.studio/jkssb-negative-marking-calculator`;
+    const text = `JKSSB Negative Marking & Cutoff Calculation (FlashMind):\n• Total Questions: ${totalQuestions}\n• Attempted: ${attemptedCount} (${correctCount} Correct | ${wrongCount} Wrong)\n• Raw Marks: +${rawPositiveScore}\n• Negative Penalty (-${negativePerWrong}): -${negativeDeduction}\n• Net Official Score: ${netFinalScore} / ${maxMarks} (${netPercentage}%)\n• Accuracy: ${accuracyRate}% | Category (${selectedCategoryCode}): ${cutoffVerdict.status}\n\nCalculate your JKSSB score free: https://flashmindpro.in/jkssb-negative-marking-calculator`;
     const url = `https://t.me/share/url?url=${encodeURIComponent(
-      'https://jkssb-mcq-quiz.ai.studio/jkssb-negative-marking-calculator'
+      'https://flashmindpro.in/jkssb-negative-marking-calculator'
     )}&text=${encodeURIComponent(text)}`;
     window.open(url, '_blank', 'noopener,noreferrer');
   };

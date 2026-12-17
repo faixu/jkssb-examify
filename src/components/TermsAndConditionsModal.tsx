@@ -51,12 +51,12 @@ export const TermsAndConditionsModal: React.FC<TermsAndConditionsModalProps> = (
             <p>
               Welcome to <strong className="text-white">FlashMind &ndash; JKSSB Mock Test &amp; MCQ Quiz</strong> (accessible at{' '}
               <a
-                href="https://jkssb-mcq-quiz.ai.studio/"
+                href="https://flashmindpro.in/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-indigo-400 hover:text-indigo-300 underline underline-offset-2"
               >
-                https://jkssb-mcq-quiz.ai.studio/
+                https://flashmindpro.in/
               </a>
               ), an educational portal, competitive exam-preparation platform, and interactive study tool suite (hereinafter referred to as the{' '}
               <strong className="text-white">&ldquo;Website,&rdquo; &ldquo;Platform,&rdquo; &ldquo;Service,&rdquo; &ldquo;we,&rdquo; &ldquo;us,&rdquo;</strong> or{' '}

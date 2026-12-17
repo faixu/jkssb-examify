@@ -27,7 +27,61 @@ export interface TopicSEOConfig {
   intro: string;
 }
 
-export const SITE_ORIGIN = 'https://jkssb-mcq-quiz.ai.studio';
+export const SITE_ORIGIN = 'https://flashmindpro.in';
+
+export function getActiveOrigin(overrideOrigin?: string): string {
+  if (overrideOrigin && /^https?:\/\//i.test(overrideOrigin)) {
+    return overrideOrigin.replace(/\/+$/, '');
+  }
+  if (typeof window !== 'undefined' && window.location?.origin) {
+    return window.location.origin.replace(/\/+$/, '');
+  }
+  return SITE_ORIGIN;
+}
+
+export const EXTRA_LANDING_PATHS: Record<
+  string,
+  {
+    mode: StudyMode;
+    category: CategoryId | 'all';
+    shortName: string;
+    marksWeightage: string;
+    intro: string;
+  }
+> = {
+  '/jkssb-ahto-mock-test': {
+    mode: 'mock',
+    category: 'cs',
+    shortName: 'JKSSB AHTO (Advt 13/2025)',
+    marksWeightage: '120 Marks • 2 Hours (-0.25)',
+    intro:
+      'Practice official Advt No. 13 of 2025 Assistant Handloom / Handicrafts Training Officer (AHTO) mock tests: 30 Marks Basic Computers, 24 Marks J&K GK, 24 Marks General English, 24 Marks General Intelligence & Reasoning (Verbal + Non-Verbal), and 18 Marks Quantitative Aptitude.',
+  },
+  '/jkssb-stock-assistant-mock-test': {
+    mode: 'mock',
+    category: 'science',
+    shortName: 'JKSSB Stock Assistant',
+    marksWeightage: '120 Marks • 2 Hours (-0.25)',
+    intro:
+      'Prepare for the JKSSB Stock Assistant (Animal & Sheep Husbandry / Fisheries Department) written test with Matric/10+2 Science-level mocks: 50 Marks General Awareness & Science, 30 Marks General English, 20 Marks Math, and 20 Marks Reasoning.',
+  },
+  '/jkssb-notification-13-2025-mock-test': {
+    mode: 'mock',
+    category: 'all',
+    shortName: 'JKSSB Notification 13/2025 (A–H)',
+    marksWeightage: 'Annexures A–H • 120 Marks CBT',
+    intro:
+      'Attempt full syllabus-mapped CBT mocks for all 8 Annexures (A–H) of JKSSB Notification No. 13 of 2025: AHTO, Supervisor (Mission Poshan), MVTA, Fitter, Greaser Washer, Mechanic, Stores Officer, and Upholster.',
+  },
+  '/jkssb-reasoning-aptitude-di-mcq': {
+    mode: 'quiz',
+    category: 'math',
+    shortName: 'Aptitude, Reasoning & DI',
+    marksWeightage: 'Competitive Exams Track',
+    intro:
+      'Drill high-yield Quantitative Aptitude, Verbal Reasoning, Non-Verbal Reasoning, Data Interpretation (DI), and Banking Awareness MCQs designed for JKSSB FAA, AHTO, Stock Assistant, JKPSI, and SSC examinations.',
+  },
+};
 
 export const TOPIC_SEO_MAP: Record<CategoryId | 'all', TopicSEOConfig> = {
   all: {
@@ -287,10 +341,41 @@ export function resolveRouteFromLocation(
   category: CategoryId | 'all';
   subTopic?: string;
   programmaticSlug?: string;
+  landingPath?: string;
 } {
   const cleanPath = pathname.replace(/\/+$/, '') || '/';
   const params = new URLSearchParams(search);
   const queryTopic = params.get('topic') as CategoryId | null;
+
+  // 0. Check high-intent Exam & Track Landing Routes (AHTO, Stock Assistant, Notif 13/2025, Reasoning/Aptitude/DI)
+  if (cleanPath === '/jkssb-ahto-mock-test' || cleanPath === '/ahto-mock-test') {
+    return {
+      mode: 'mock',
+      category: 'cs',
+      landingPath: '/jkssb-ahto-mock-test',
+    };
+  }
+  if (cleanPath === '/jkssb-stock-assistant-mock-test' || cleanPath === '/stock-assistant-mock-test') {
+    return {
+      mode: 'mock',
+      category: 'science',
+      landingPath: '/jkssb-stock-assistant-mock-test',
+    };
+  }
+  if (cleanPath === '/jkssb-notification-13-2025-mock-test' || cleanPath === '/notification-13-2025') {
+    return {
+      mode: 'mock',
+      category: 'all',
+      landingPath: '/jkssb-notification-13-2025-mock-test',
+    };
+  }
+  if (cleanPath === '/jkssb-reasoning-aptitude-di-mcq') {
+    return {
+      mode: 'quiz',
+      category: 'math',
+      landingPath: '/jkssb-reasoning-aptitude-di-mcq',
+    };
+  }
 
   // 1. Check programmatic /questions/:slug routes
   if (cleanPath.startsWith('/questions/')) {
@@ -390,19 +475,49 @@ export interface CanonicalSEOResult {
 export function getCanonicalSEO(
   mode: StudyMode,
   category: CategoryId | 'all',
-  programmaticSlug?: string | null
+  programmaticSlug?: string | null,
+  landingPath?: string | null,
+  originOverride?: string
 ): CanonicalSEOResult {
+  const origin = getActiveOrigin(originOverride);
+
+  if (landingPath && EXTRA_LANDING_PATHS[landingPath] && KEYWORD_MAP[landingPath]) {
+    const extra = EXTRA_LANDING_PATHS[landingPath];
+    const kwEntry = KEYWORD_MAP[landingPath];
+    const baseTopic = TOPIC_SEO_MAP[extra.category] || TOPIC_SEO_MAP.all;
+    return {
+      path: landingPath,
+      canonicalUrl: `${origin}${landingPath}`,
+      title: kwEntry.title,
+      h1: kwEntry.h1,
+      description: kwEntry.description,
+      keywords: [kwEntry.primary, ...kwEntry.secondary].join(', '),
+      ogImage: `${origin}${kwEntry.ogImage}`,
+      lastmod: kwEntry.lastmod || TODAY_ISO_DATE,
+      topic: {
+        ...baseTopic,
+        path: landingPath,
+        title: kwEntry.title,
+        h1: kwEntry.h1,
+        description: kwEntry.description,
+        shortName: extra.shortName,
+        marksWeightage: extra.marksWeightage,
+        intro: extra.intro,
+      },
+    };
+  }
+
   if (programmaticSlug && PROGRAMMATIC_QUESTION_ROUTES[programmaticSlug]) {
     const prog = PROGRAMMATIC_QUESTION_ROUTES[programmaticSlug];
     const baseTopic = TOPIC_SEO_MAP[prog.categoryId] || TOPIC_SEO_MAP.all;
     return {
       path: prog.path,
-      canonicalUrl: `${SITE_ORIGIN}${prog.path}`,
+      canonicalUrl: `${origin}${prog.path}`,
       title: prog.title,
       h1: prog.h1,
       description: prog.description,
       keywords: [prog.primary, ...prog.secondary].join(', '),
-      ogImage: `${SITE_ORIGIN}${prog.ogImage}`,
+      ogImage: `${origin}${prog.ogImage}`,
       lastmod: prog.lastmod,
       topic: {
         ...baseTopic,
@@ -422,12 +537,12 @@ export function getCanonicalSEO(
     const kwEntry = KEYWORD_MAP[modeConfig.path] || KEYWORD_MAP['/'];
     return {
       path: modeConfig.path,
-      canonicalUrl: `${SITE_ORIGIN}${modeConfig.path}`,
+      canonicalUrl: `${origin}${modeConfig.path}`,
       title: modeConfig.title,
       h1: modeConfig.h1,
       description: modeConfig.description,
       keywords: [kwEntry.primary, ...kwEntry.secondary].join(', '),
-      ogImage: `${SITE_ORIGIN}${kwEntry.ogImage}`,
+      ogImage: `${origin}${kwEntry.ogImage}`,
       lastmod: kwEntry.lastmod || TODAY_ISO_DATE,
       topic: baseTopic,
     };
@@ -437,12 +552,12 @@ export function getCanonicalSEO(
   const kwEntry = KEYWORD_MAP[topic.path] || KEYWORD_MAP['/'];
   return {
     path: topic.path,
-    canonicalUrl: `${SITE_ORIGIN}${topic.path}`,
+    canonicalUrl: `${origin}${topic.path}`,
     title: topic.title,
     h1: topic.h1,
     description: topic.description,
     keywords: [kwEntry.primary, ...kwEntry.secondary].join(', '),
-    ogImage: `${SITE_ORIGIN}${kwEntry.ogImage}`,
+    ogImage: `${origin}${kwEntry.ogImage}`,
     lastmod: kwEntry.lastmod || TODAY_ISO_DATE,
     topic,
   };

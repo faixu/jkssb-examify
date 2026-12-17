@@ -37,8 +37,20 @@ export default function App() {
   const [programmaticSlug, setProgrammaticSlug] = useState<string | null>(
     initialRoute.programmaticSlug || null
   );
+  const [landingPath, setLandingPath] = useState<string | null>(
+    initialRoute.landingPath || null
+  );
   const [activeSubTopic, setActiveSubTopic] = useState<string | undefined>(initialRoute.subTopic);
-  const [activeMockConfig, setActiveMockConfig] = useState<ActiveMockConfig | null>(null);
+  const [activeMockConfig, setActiveMockConfig] = useState<ActiveMockConfig | null>(() => {
+    if (
+      initialRoute.landingPath === '/jkssb-ahto-mock-test' ||
+      initialRoute.landingPath === '/jkssb-stock-assistant-mock-test' ||
+      initialRoute.landingPath === '/jkssb-notification-13-2025-mock-test'
+    ) {
+      return { type: 'notif13' };
+    }
+    return null;
+  });
   const [isFocusMode, setIsFocusMode] = useState<boolean>(false);
   const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
@@ -84,6 +96,7 @@ export default function App() {
       setCurrentMode(nextRoute.mode);
       setSelectedCategory(nextRoute.category);
       setProgrammaticSlug(nextRoute.programmaticSlug || null);
+      setLandingPath(nextRoute.landingPath || null);
       setActiveSubTopic(nextRoute.subTopic);
     };
     window.addEventListener('popstate', handlePopState);
@@ -92,7 +105,7 @@ export default function App() {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const seo = getCanonicalSEO(currentMode, selectedCategory, programmaticSlug);
+    const seo = getCanonicalSEO(currentMode, selectedCategory, programmaticSlug, landingPath);
 
     document.title = seo.title;
 
@@ -121,14 +134,17 @@ export default function App() {
     const twImg = document.querySelector('meta[name="twitter:image"]');
     if (twImg) twImg.setAttribute('content', seo.ogImage);
 
+    const hreflangEl = document.querySelector('link[rel="alternate"][hreflang="en-IN"]');
+    if (hreflangEl) hreflangEl.setAttribute('href', seo.canonicalUrl);
+
     if (window.location.pathname !== seo.path) {
       window.history.pushState(
-        { mode: currentMode, category: selectedCategory, programmaticSlug },
+        { mode: currentMode, category: selectedCategory, programmaticSlug, landingPath },
         '',
         seo.path
       );
     }
-  }, [currentMode, selectedCategory, programmaticSlug]);
+  }, [currentMode, selectedCategory, programmaticSlug, landingPath]);
 
   const handleUpdateStats = (newStats: UserStats) => {
     setUserStats(newStats);
@@ -137,6 +153,7 @@ export default function App() {
   const handleTopicLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, catId: CategoryId | 'all') => {
     e.preventDefault();
     setProgrammaticSlug(null);
+    setLandingPath(null);
     setActiveSubTopic(undefined);
     setSelectedCategory(catId);
     setCurrentMode('quiz');
@@ -148,14 +165,32 @@ export default function App() {
     const resolved = resolveRouteFromLocation(`/questions/${slug}`, '');
     setSelectedCategory(resolved.category);
     setProgrammaticSlug(resolved.programmaticSlug || null);
+    setLandingPath(null);
     setActiveSubTopic(resolved.subTopic);
     setCurrentMode('quiz');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleLandingPathClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    e.preventDefault();
+    const resolved = resolveRouteFromLocation(path, '');
+    setSelectedCategory(resolved.category);
+    setProgrammaticSlug(null);
+    setLandingPath(resolved.landingPath || path);
+    setActiveSubTopic(resolved.subTopic);
+    if (resolved.mode === 'mock') {
+      setActiveMockConfig({ type: 'notif13' });
+    } else {
+      setActiveMockConfig(null);
+    }
+    setCurrentMode(resolved.mode);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleMockLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     e.preventDefault();
     setProgrammaticSlug(null);
+    setLandingPath(null);
     setActiveSubTopic(undefined);
     setActiveMockConfig(null);
     setCurrentMode('mock');
@@ -165,6 +200,7 @@ export default function App() {
   const handleModeLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, mode: StudyMode) => {
     e.preventDefault();
     setProgrammaticSlug(null);
+    setLandingPath(null);
     setActiveSubTopic(undefined);
     setCurrentMode(mode);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -172,6 +208,7 @@ export default function App() {
 
   const handleOpenNotif13Mocks = () => {
     setProgrammaticSlug(null);
+    setLandingPath(null);
     setActiveSubTopic(undefined);
     setActiveMockConfig({ type: 'notif13' });
     setCurrentMode('mock');
@@ -180,6 +217,7 @@ export default function App() {
 
   const handleOpenFullMock = () => {
     setProgrammaticSlug(null);
+    setLandingPath(null);
     setActiveSubTopic(undefined);
     setActiveMockConfig(null);
     setCurrentMode('mock');
@@ -199,9 +237,9 @@ export default function App() {
     });
   };
 
-  const currentSEO = getCanonicalSEO(currentMode, selectedCategory, programmaticSlug);
+  const currentSEO = getCanonicalSEO(currentMode, selectedCategory, programmaticSlug, landingPath);
   const contentConfig = getPageContentConfig(currentSEO.path);
-  const isHomeRoute = currentMode === 'quiz' && selectedCategory === 'all' && !programmaticSlug;
+  const isHomeRoute = currentMode === 'quiz' && selectedCategory === 'all' && !programmaticSlug && !landingPath;
 
   return (
     <Layout
@@ -210,6 +248,7 @@ export default function App() {
       onToggleFocusMode={() => setIsFocusMode((prev) => !prev)}
       onSelectMode={(mode) => {
         setProgrammaticSlug(null);
+        setLandingPath(null);
         setActiveSubTopic(undefined);
         if (mode !== 'mock') setActiveMockConfig(null);
         setCurrentMode(mode);
@@ -328,6 +367,13 @@ export default function App() {
             onUpdateStats={handleUpdateStats}
             activeMockConfig={activeMockConfig}
             onClearActiveMockConfig={() => setActiveMockConfig(null)}
+            onBackToPractice={() => {
+              setProgrammaticSlug(null);
+              setActiveSubTopic(undefined);
+              setActiveMockConfig(null);
+              setCurrentMode('quiz');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
           />
         )}
 
@@ -386,6 +432,7 @@ export default function App() {
           onMockLinkClick={handleMockLinkClick}
           onModeLinkClick={handleModeLinkClick}
           onProgrammaticLinkClick={handleProgrammaticLinkClick}
+          onLandingPathClick={handleLandingPathClick}
         />
       )}
 

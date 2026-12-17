@@ -54,6 +54,13 @@ export interface PageContentConfig {
 
 const OFFICIAL_PDF_LINKS: PYQDownloadLink[] = [
   {
+    title: 'JKSSB Notification No. 13 of 2025 Official Syllabus PDF (Annexures A–H, AHTO & Technical Cadres)',
+    year: '2025–2026',
+    exam: 'JKSSB Notification 13/2025',
+    pdfUrl: '/assets/aistudio/Syllabus_13OF2025_10082026_b8948992.pdf',
+    fileSize: '1.1 MB PDF',
+  },
+  {
     title: 'JKSSB Accounts Assistant (Finance) Official 120-Question Exam Paper (Series A) Solved PDF',
     year: '2024–2026',
     exam: 'JKSSB FAA (Finance)',
@@ -68,9 +75,9 @@ const OFFICIAL_PDF_LINKS: PYQDownloadLink[] = [
     fileSize: '940 KB PDF',
   },
   {
-    title: 'JKSSB Computer Applications & FundamentalsSolved Practice Session Question Bank PDF',
+    title: 'JKSSB Computer Applications & Fundamentals Solved Practice Session Question Bank PDF',
     year: '2025–2026',
-    exam: 'JKSSB FAA / Junior Assistant',
+    exam: 'JKSSB FAA / AHTO / Junior Assistant',
     pdfUrl: '/assets/aistudio/1._Practice_Session_Introduction_to_Computer_22166149.pdf',
     fileSize: '1.2 MB PDF',
   },
@@ -1573,6 +1580,105 @@ const JKPSI_EXAM_PATTERN_TABLE: ExamPatternRow[] = [
   { section: 'Total (Notification 02 of 2024 — Home Department)', questions: 100, marks: 200, time: '120 Minutes (-0.50 Penalty)' },
 ];
 
+const AHTO_EXAM_PATTERN_TABLE: ExamPatternRow[] = [
+  { section: 'Basic Knowledge of Computers (Hardware, MS Office, e-Governance, Cyber Security)', questions: 30, marks: 30, time: 'Composite 120 Mins' },
+  { section: 'General Awareness with Special Reference to UT of J&K (Reorg Act 2019, GK, CA)', questions: 24, marks: 24, time: 'Composite 120 Mins' },
+  { section: 'General English & Comprehension (Tenses, Voice, Idioms, Reading)', questions: 24, marks: 24, time: 'Composite 120 Mins' },
+  { section: 'General Intelligence & Reasoning (Verbal & Non-Verbal Reasoning)', questions: 24, marks: 24, time: 'Composite 120 Mins' },
+  { section: 'Quantitative Aptitude (Percentage, Ratio, Time & Work, SI/CI, Mensuration)', questions: 18, marks: 18, time: 'Composite 120 Mins' },
+  { section: 'Total (JKSSB AHTO — Notification 13 of 2025 | OMR-Based)', questions: 120, marks: 120, time: '120 Minutes (-0.25 Penalty)' },
+];
+
+const STOCK_ASSISTANT_EXAM_PATTERN_TABLE: ExamPatternRow[] = [
+  { section: 'General Awareness & General Science (10+2 Matric Science & India/J&K GK)', questions: 50, marks: 50, time: 'Composite 120 Mins' },
+  { section: 'General English & Grammar Comprehension', questions: 30, marks: 30, time: 'Composite 120 Mins' },
+  { section: 'Quantitative Aptitude / Mathematics', questions: 20, marks: 20, time: 'Composite 120 Mins' },
+  { section: 'General Intelligence & Reasoning (Verbal & Non-Verbal)', questions: 20, marks: 20, time: 'Composite 120 Mins' },
+  { section: 'Total (JKSSB Stock Assistant — Animal/Sheep Husbandry | OMR)', questions: 120, marks: 120, time: '120 Minutes (-0.25 Penalty)' },
+];
+
+export interface ExamComparisonRow {
+  examName: string;
+  notification: string;
+  department: string;
+  marksAndTime: string;
+  negativeMarking: string;
+  highestWeightageSections: string;
+  practicePath: string;
+}
+
+export const EXAM_COMPARISON_MATRIX: ExamComparisonRow[] = [
+  {
+    examName: 'Finance Accounts Assistant (FAA)',
+    notification: 'JKSSB Graduate CBT',
+    department: 'Finance Department, J&K',
+    marksAndTime: '120 Qs · 120 Marks · 2 Hrs',
+    negativeMarking: '−0.25 per wrong',
+    highestWeightageSections: 'J&K GK (30M), Accountancy (30M), Science/Eng/Stat/Math/Econ/CS (10M each)',
+    practicePath: '/jkssb-faa-mock-test',
+  },
+  {
+    examName: 'Assistant Handloom / Handicrafts Training Officer (AHTO)',
+    notification: 'Advt No. 13 of 2025 (Tentative 2026)',
+    department: 'Industries & Commerce, J&K',
+    marksAndTime: '120 Qs · 120 Marks · 2 Hrs OMR',
+    negativeMarking: '−0.25 per wrong',
+    highestWeightageSections: 'Computers (30M), J&K GK (24M), English (24M), Reasoning (24M), Quant (18M)',
+    practicePath: '/jkssb-ahto-mock-test',
+  },
+  {
+    examName: 'Stock Assistant',
+    notification: 'Advt 13 of 2025 / Recurring Cadres',
+    department: 'Animal / Sheep Husbandry & Fisheries',
+    marksAndTime: '120 Qs · 120 Marks · 2 Hrs OMR',
+    negativeMarking: '−0.25 per wrong',
+    highestWeightageSections: 'GA & General Science (50M), English (30M), Math (20M), Reasoning (20M)',
+    practicePath: '/jkssb-stock-assistant-mock-test',
+  },
+  {
+    examName: 'J&K Police Sub-Inspector (JKPSI)',
+    notification: 'Notification No. 02 of 2024',
+    department: 'Home Department, J&K',
+    marksAndTime: '100 Qs · 200 Marks · 2 Hrs',
+    negativeMarking: '−0.50 per wrong',
+    highestWeightageSections: 'Reasoning (40M), General Awareness (40M), Quant/Eng/Math/CS (30M each)',
+    practicePath: '/jkpsi-sub-inspector-mock-test',
+  },
+];
+
+export interface AeoDirectAnswer {
+  question: string;
+  answer: string;
+  citationLabel: string;
+}
+
+export const AEO_DIRECT_ANSWERS: AeoDirectAnswer[] = [
+  {
+    question: 'What is the JKSSB AHTO Exam Pattern under Notification 13 of 2025?',
+    answer:
+      'The JKSSB Assistant Handloom/Handicrafts Training Officer (AHTO) exam under Advt No. 13 of 2025 (Industries & Commerce Department) carries 120 marks over 2 hours (OMR-based, −0.25 negative marking): Computers (30 marks), J&K GK (24 marks), General English (24 marks), Verbal & Non-Verbal Reasoning (24 marks), and Quantitative Aptitude (18 marks).',
+    citationLabel: 'Advt No. 13/2025 Official Syllabus',
+  },
+  {
+    question: 'What is the JKSSB Stock Assistant Syllabus & Marks Distribution?',
+    answer:
+      'The JKSSB Stock Assistant written examination (Animal & Sheep Husbandry / Fisheries Department) is a 120-mark, 2-hour OMR paper tailored for 10+2 Science candidates with −0.25 negative marking: General Awareness & General Science (50 marks), General English (30 marks), Quantitative Aptitude/Math (20 marks), and Reasoning (20 marks).',
+    citationLabel: 'Animal & Sheep Husbandry Pattern',
+  },
+  {
+    question: 'How is Negative Marking Calculated in JKSSB FAA, AHTO, and JKPSI Exams?',
+    answer:
+      'In 120-mark JKSSB exams (FAA, VLW, AHTO, Stock Assistant, Patwari), each right answer awards +1.00 mark and each wrong option deducts 0.25 mark: Net Score = Correct − (Wrong × 0.25). In JKPSI (200 marks), each right answer gives +2.00 marks and each wrong option deducts 0.50 mark.',
+    citationLabel: 'JKSSB CBT Marking Rule',
+  },
+  {
+    question: 'What are the Official JKSSB Photograph & Signature Upload Requirements?',
+    answer:
+      'JKSSB online exam application forms require a recent color Photograph in JPG/JPEG format (20 KB to 50 KB, 3.5 cm width × 4.5 cm height, plain white background) and a Signature in JPG/JPEG format (10 KB to 20 KB, 3.5 cm width × 1.5 cm height, black or blue ink on white paper).',
+    citationLabel: 'JKSSB Form Upload Standard',
+  },
+];
+
 const SUBJECT_WEIGHTAGE_MASTER: SubjectWeightageItem[] = [
   {
     subject: 'J&K Special General Knowledge & Current Affairs',
@@ -1716,11 +1822,11 @@ export function getPageContentConfig(routePath: string): PageContentConfig {
   let categoryKey: CategoryId | 'all' = 'all';
   if (cleanPath === '/jkssb-general-knowledge-quiz') categoryKey = 'general';
   else if (cleanPath === '/jkssb-accountancy-mock-test') categoryKey = 'accounting';
-  else if (cleanPath === '/jkssb-computer-applications-mcq') categoryKey = 'cs';
-  else if (cleanPath === '/jkssb-general-science-quiz') categoryKey = 'science';
+  else if (cleanPath === '/jkssb-computer-applications-mcq' || cleanPath === '/jkssb-ahto-mock-test') categoryKey = 'cs';
+  else if (cleanPath === '/jkssb-general-science-quiz' || cleanPath === '/jkssb-stock-assistant-mock-test') categoryKey = 'science';
   else if (cleanPath === '/jkssb-general-english-quiz') categoryKey = 'grammar';
   else if (cleanPath === '/jkssb-statistics-quiz') categoryKey = 'statistics';
-  else if (cleanPath === '/jkssb-mathematics-quiz') categoryKey = 'math';
+  else if (cleanPath === '/jkssb-mathematics-quiz' || cleanPath === '/jkssb-reasoning-aptitude-di-mcq') categoryKey = 'math';
   else if (cleanPath === '/jkssb-economics-quiz') categoryKey = 'economics';
   else if (cleanPath === '/jkssb-modern-history-quiz') categoryKey = 'history';
   else if (cleanPath === '/current-affairs' || cleanPath === '/jkssb-current-affairs-quiz') categoryKey = 'current_affairs';
@@ -1728,34 +1834,54 @@ export function getPageContentConfig(routePath: string): PageContentConfig {
 
   const questions = CATEGORY_QUESTIONS_POOL[categoryKey] || CATEGORY_QUESTIONS_POOL.all;
   const isJkpsi = cleanPath === '/jkpsi-sub-inspector-mock-test';
+  const isAhto = cleanPath === '/jkssb-ahto-mock-test';
+  const isStockAssistant = cleanPath === '/jkssb-stock-assistant-mock-test';
+
+  const examPatternTable = isJkpsi
+    ? JKPSI_EXAM_PATTERN_TABLE
+    : isAhto
+    ? AHTO_EXAM_PATTERN_TABLE
+    : isStockAssistant
+    ? STOCK_ASSISTANT_EXAM_PATTERN_TABLE
+    : FAA_EXAM_PATTERN_TABLE;
+
+  const markingSchemeSummary = isJkpsi
+    ? 'JKPSI Official Marking Scheme: +2.00 marks per correct answer | -0.50 marks per wrong answer | 100 Questions (200 Marks) in 120 Minutes.'
+    : isAhto
+    ? 'JKSSB AHTO (Advt 13/2025) Marking Scheme: +1.00 mark per correct answer | -0.25 marks per wrong answer | 120 Questions (Computers 30, J&K GK 24, English 24, Reasoning 24, Quant 18) in 2 Hours.'
+    : isStockAssistant
+    ? 'JKSSB Stock Assistant Marking Scheme: +1.00 mark per correct answer | -0.25 marks per wrong answer | 120 Questions (GA & Science 50, English 30, Math 20, Reasoning 20) in 2 Hours.'
+    : 'JKSSB Official CBT Marking Scheme: +1.00 mark per correct answer | -0.25 marks (1/4th penalty) per wrong answer | 120 Questions (120 Marks) in 120 Minutes.';
 
   return {
     path: cleanPath,
     examTitle: kw.h1,
     lastUpdated: kw.lastmod || TODAY_ISO_DATE,
     questionCount: kw.questionCount,
-    keyTakeaway: `${kw.h1}: Practice ${kw.questionCount.toLocaleString()}+ syllabus-mapped MCQs for "${kw.primary}" with instant answer verification, step-by-step conceptual explanations, and real ${isJkpsi ? '-0.50 (200-Mark JKPSI)' : '-0.25 (120-Mark JKSSB CBT)'} negative marking analytics.`,
-    examPatternTable: isJkpsi ? JKPSI_EXAM_PATTERN_TABLE : FAA_EXAM_PATTERN_TABLE,
-    markingSchemeSummary: isJkpsi
-      ? 'JKPSI Official Marking Scheme: +2.00 marks per correct answer | -0.50 marks per wrong answer | 100 Questions (200 Marks) in 120 Minutes.'
-      : 'JKSSB Official CBT Marking Scheme: +1.00 mark per correct answer | -0.25 marks (1/4th penalty) per wrong answer | 120 Questions (120 Marks) in 120 Minutes.',
+    keyTakeaway: `${kw.h1}: Practice ${kw.questionCount.toLocaleString()}+ syllabus-mapped MCQs for "${kw.primary}" on Flashmind Pro with instant answer verification, step-by-step conceptual explanations, and real ${isJkpsi ? '-0.50 (200-Mark JKPSI)' : '-0.25 (120-Mark JKSSB CBT)'} negative marking analytics.`,
+    examPatternTable,
+    markingSchemeSummary,
     sampleQuestions: questions.slice(0, 20),
     pyqLinks: OFFICIAL_PDF_LINKS,
     preparationStrategy: buildPreparationStrategyParagraphs(kw.h1, kw.primary, kw.secondary.join(', ')),
     subjectWeightage: SUBJECT_WEIGHTAGE_MASTER,
     faqs: buildRouteFAQs(cleanPath, kw.primary, kw.h1, kw.questionCount),
     leadMagnet: {
-      title: `Download Official JKSSB 120-Question Solved Paper & "${kw.primary}" PDF Guide`,
+      title: `Download Official JKSSB Syllabi, 120-Q Solved Paper & "${kw.primary}" PDF Guide`,
       subtitle:
-        'Get the complete 120-Question JKSSB Accounts Assistant (Finance) Series-A Exam Paper PDF, Official JKPSI Syllabus Notification, and Computer Applications MCQ Bank.',
+        'Includes Notification 13/2025 Official Syllabus PDF (AHTO & Annexures A–H), 120-Question JKSSB Accounts Assistant (Finance) Series-A Exam Paper PDF, and JKPSI Notification PDF.',
       badge: 'Updated for 2026 • Instant Direct Download',
       pdfUrl: isJkpsi
         ? '/assets/aistudio/Syllabus_SI_Home_Department_26122024_0a0b733b.pdf'
+        : isAhto || cleanPath === '/jkssb-notification-13-2025-mock-test'
+        ? '/assets/aistudio/Syllabus_13OF2025_10082026_b8948992.pdf'
         : cleanPath === '/jkssb-computer-applications-mcq'
         ? '/assets/aistudio/1._Practice_Session_Introduction_to_Computer_22166149.pdf'
         : '/assets/aistudio/JKSSB_Accounts_Assistant_Finance_120Q_Exam_Paper_de195f91.pdf',
       ctaLabel: isJkpsi
         ? 'Download Official JKPSI Syllabus PDF'
+        : isAhto || cleanPath === '/jkssb-notification-13-2025-mock-test'
+        ? 'Download Notification 13/2025 Syllabus PDF'
         : cleanPath === '/jkssb-computer-applications-mcq'
         ? 'Download Computer Practice Session PDF'
         : 'Download 120Q JKSSB FAA Solved Paper PDF',

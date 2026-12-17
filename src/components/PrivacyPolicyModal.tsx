@@ -50,7 +50,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
             <CheckCircle2 className="w-5 h-5 text-[#1D4ED8] shrink-0 mt-0.5" />
             <p className="text-xs leading-relaxed m-0">
               This Privacy Policy applies to <strong>FlashMind ExamPrep</strong> accessible at{' '}
-              <span className="font-mono font-semibold">https://jkssb-mcq-quiz.ai.studio/</span>. It adheres to Google AdSense
+              <span className="font-mono font-semibold">https://flashmindpro.in/</span>. It adheres to Google AdSense
               Publisher Policies, GDPR, and CCPA transparency standards.
             </p>
           </div>
@@ -144,7 +144,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
             </div>
             <div className="text-xs text-[#64748B] flex items-center gap-2">
               <Globe className="w-3.5 h-3.5 text-[#1D4ED8] shrink-0" />
-              <span>https://jkssb-mcq-quiz.ai.studio/ · FlashMind ExamPrep</span>
+              <span>https://flashmindpro.in/ · FlashMind ExamPrep</span>
             </div>
           </section>
         </div>

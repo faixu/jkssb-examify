@@ -1,30 +1,47 @@
-# FlashMind JKSSB MCQ Practice Quiz & Mock Tests
+# Flashmind Pro — JKSSB FAA, AHTO, Stock Assistant & 6,290+ Solved MCQs (2026)
 
-> Free interactive JKSSB exam preparation platform featuring 6,296+ topic-wise multiple-choice questions (MCQs), full-length 120-question OMR mock exams with negative marking, and spaced-repetition flashcards for Jammu and Kashmir Services Selection Board (JKSSB) aspirants.
+> Authoritative free JKSSB and J&K competitive exam preparation platform featuring 6,290+ solved MCQs across 10 subjects, full-length 120-question CBT mocks (-0.25 negative marking), JKSSB Notification No. 13 of 2025 (Annexures A–H, AHTO & Stock Assistant), daily J&K Current Affairs, and student utilities.
 
-FlashMind provides syllabus-aligned practice tests and instant detailed explanations for JKSSB General Line, Finance Account Assistant (FAA), Panchayat Secretary (VLW), Sub-Inspector, Junior Assistant, and Patwari examinations.
+## Core Exam Breakdown & Authoritative Facts
 
-## JKSSB Subject-Wise MCQ Quizzes
+- **Assistant Handloom / Handicrafts Training Officer (AHTO — Advt No. 13 of 2025, Industries & Commerce Dept, J&K)**: Official syllabus issued; written exam date tentative on upcoming JKSSB academic calendar. Pattern: 120 Marks | 2 Hours | OMR-Based | −0.25 Negative Marking. Section Marks: Basic Knowledge of Computers (30), General Awareness with Special Ref. to J&K UT (24), General English & Comprehension (24), General Intelligence & Reasoning — Verbal & Non-Verbal (24), Quantitative Aptitude (18).
+- **Stock Assistant (Animal / Sheep Husbandry & Fisheries Dept, J&K — Advt 13 of 2025 / recurring cadres)**: Matric/10+2 Science standard. Pattern: 120 Marks | 2 Hours | OMR-Based | −0.25 Negative Marking. Section Marks: General Awareness & General Science (50), General English (30), Quantitative Aptitude / Mathematics (20), Reasoning (20).
+- **Finance Accounts Assistant (FAA — Graduate CBT)**: 120 Marks | 120 Questions | 2 Hours | −0.25 Negative Marking. Section Marks: J&K GK (30), Accountancy & Book Keeping (30), General English (10), Statistics (10), Mathematics (10), General Economics (10), General Science (10), Computers (10).
+- **JKPSI Sub-Inspector (Home Dept, Notification 02 of 2024)**: 100 Questions | 200 Marks (+2.00 / −0.50 Negative Marking) | 2 Hours. Reasoning (40M), General Awareness (40M), Quant/English/Math/Computers (30M each).
+- **JKSSB Official Exam Form Photo & Signature Rules**: Photograph must be JPG/JPEG, 20 KB–50 KB, 3.5 cm (W) × 4.5 cm (H), plain white background. Signature must be JPG/JPEG, 10 KB–20 KB, 3.5 cm (W) × 1.5 cm (H), black/blue ink on white paper.
 
-- [JKSSB J&K Special GK Quiz (History, Geography & Reorganization Act 2019)](https://jkssb-mcq-quiz.ai.studio/quizzes/jk-special-gk): 1,284 practice MCQs covering Jammu & Kashmir history, physiography, rivers, lakes, climate, art, culture, and the J&K Reorganization Act 2019.
-- [JKSSB Computer Fundamentals & Applications Quiz](https://jkssb-mcq-quiz.ai.studio/quizzes/computer-fundamentals): 1,210 practice MCQs covering computer hardware, operating systems, MS Word, MS Excel, MS PowerPoint, DBMS, networking, and cybersecurity.
-- [JKSSB General Science & Environment Quiz](https://jkssb-mcq-quiz.ai.studio/quizzes/general-science): 1,004 practice MCQs covering physics, chemistry, biology, human nutrition, ecosystems, biodiversity, and environmental ecology.
-- [JKSSB Accountancy & Bookkeeping Quiz](https://jkssb-mcq-quiz.ai.studio/quizzes/accountancy): 815 practice MCQs covering double-entry bookkeeping, journal entries, ledger, trial balance, BRS, partnership accounts, GST, and auditing.
-- [JKSSB Indian Economy & Fiscal Policy Quiz](https://jkssb-mcq-quiz.ai.studio/quizzes/economics): 467 practice MCQs covering national income, RBI monetary policy, fiscal policy, inflation, five-year plans, and economic reforms.
-- [JKSSB General English & Comprehension Quiz](https://jkssb-mcq-quiz.ai.studio/quizzes/general-english): 433 practice MCQs covering tenses, articles, prepositions, active/passive voice, direct/indirect speech, synonyms, antonyms, and idioms.
-- [JKSSB Statistics & Probability Quiz](https://jkssb-mcq-quiz.ai.studio/quizzes/statistics): 372 practice MCQs covering primary and secondary data collection, central tendency, dispersion, correlation, index numbers, and vital statistics.
-- [JKSSB Quantitative Aptitude & Mathematics Quiz](https://jkssb-mcq-quiz.ai.studio/quizzes/mathematics): 305 practice MCQs covering percentage, ratio, profit and loss, simple and compound interest, linear equations, and mensuration.
-- [JKSSB General Knowledge & Current Affairs Quiz](https://jkssb-mcq-quiz.ai.studio/quizzes/general-knowledge): 216 practice MCQs covering Indian Constitution, history, geography, national events, international organizations, and awards.
-- [JKSSB Logical Reasoning & Mental Ability Quiz](https://jkssb-mcq-quiz.ai.studio/quizzes/reasoning): 190 practice MCQs covering number and letter series, coding-decoding, blood relations, direction sense, syllogisms, and analogies.
+## Primary Exam Routes & Mock Test Simulators
 
-## Exam Modes & Study Tools
+- [Flashmind Pro Home — 6,290+ JKSSB MCQs & CBT Preview](https://flashmindpro.in/): Instant interactive quiz simulator, 10-subject taxonomy directory, and Competitive/Subject-Wise GK/Computer tracks.
+- [JKSSB AHTO Mock Test 2026 (Notification 13/2025)](https://flashmindpro.in/jkssb-ahto-mock-test): Full 120-question mock mapped to the 30/24/24/24/18 AHTO marks distribution.
+- [JKSSB Stock Assistant Mock Test 2026](https://flashmindpro.in/jkssb-stock-assistant-mock-test): Full 120-question mock mapped to the 50/30/20/20 Animal & Sheep Husbandry marks distribution.
+- [JKSSB Notification No. 13 of 2025 Mock Series (Annexures A–H)](https://flashmindpro.in/jkssb-notification-13-2025-mock-test): CBT mocks for AHTO, Supervisor, MVTA, Fitter, Greaser Washer, Mechanic, Stores Officer & Upholster.
+- [JKSSB FAA Mock Test 120 Questions](https://flashmindpro.in/jkssb-faa-mock-test): Timed 120-minute CBT simulator with −0.25 negative marking scorecard (free 1-click Gmail verification for mock tests).
+- [JKPSI Sub-Inspector Mock Test (200 Marks)](https://flashmindpro.in/jkpsi-sub-inspector-mock-test): 1,450+ practice MCQs mapped to Notification 02 of 2024.
 
-- [JKSSB MCQ Practice Hub (All Subjects)](https://jkssb-mcq-quiz.ai.studio/): Main interactive quiz dashboard with instant answer explanations, progress tracking, and custom topic filtering.
-- [JKSSB Full-Length 120-Question Mock Tests](https://jkssb-mcq-quiz.ai.studio/mock-tests): Timed 120-minute OMR-style mock exams with 0.25 negative marking, section-wise score analytics, and detailed solutions.
-- [JKSSB Active Recall Flashcards](https://jkssb-mcq-quiz.ai.studio/flashcards): Interactive flip-card study decks for rapid revision of J&K GK, Computer shortcuts, Accountancy formulas, and Science facts.
+## Subject Quizzes & Specialized Competitive Tracks
 
-## Discovery & Machine-Readable Resources
+- [JK Current Affairs 2026 Daily & Monthly Hub](https://flashmindpro.in/current-affairs): J&K UT schemes, GI tags, Chenab Rail Bridge, Z-Morh Tunnel, HADP, and National updates.
+- [JKSSB Current Affairs MCQ Quiz](https://flashmindpro.in/jkssb-current-affairs-quiz): 420+ solved J&K & National current affairs MCQs.
+- [JKSSB General Knowledge Quiz (J&K Special GK & State-Wise GK)](https://flashmindpro.in/jkssb-general-knowledge-quiz): 1,284+ MCQs on J&K history, physiography, rivers, lakes, State-Wise GK, and J&K Reorganisation Act 2019.
+- [JKSSB Accountancy Mock Test](https://flashmindpro.in/jkssb-accountancy-mock-test): 815+ MCQs on bookkeeping, journal, ledger, trial balance, BRS, partnership, GST, and PFMS.
+- [JKSSB Computer Applications & MS Office MCQs](https://flashmindpro.in/jkssb-computer-applications-mcq): 1,210+ MCQs covering Computer Fundamentals, Microsoft Word, Microsoft Excel, MS PowerPoint, Operating System, DBMS & Cyber Security.
+- [JKSSB General Science & Subject-Wise GK MCQs](https://flashmindpro.in/jkssb-general-science-quiz): 1,004+ MCQs covering Physics GK, Chemistry GK, Biology GK, and Environmental Science GK.
+- [JKSSB Reasoning, Verbal/Non-Verbal, Aptitude, DI & Banking Awareness](https://flashmindpro.in/jkssb-reasoning-aptitude-di-mcq): Quantitative Aptitude, Verbal Reasoning, Non-Verbal Reasoning, Data Interpretation (DI), and Banking Awareness MCQs.
+- [JKSSB General English Quiz](https://flashmindpro.in/jkssb-general-english-quiz): 433+ MCQs on tenses, voice, narration, prepositions, idioms, and comprehension.
+- [JKSSB Statistics Quiz](https://flashmindpro.in/jkssb-statistics-quiz): 372+ MCQs on central tendency, dispersion, probability, Fisher index numbers, and demography.
+- [JKSSB Mathematics Quiz](https://flashmindpro.in/jkssb-mathematics-quiz): 305+ MCQs on quantitative aptitude, matrices, sets, limits, and calculus.
+- [JKSSB Economics Quiz](https://flashmindpro.in/jkssb-economics-quiz): 467+ MCQs on consumer demand, national income, RBI policy, and fiscal deficit.
+- [JKSSB Modern History Quiz](https://flashmindpro.in/jkssb-modern-history-quiz): 216+ MCQs on Indian freedom struggle, 1857 revolt, and Dogra rule.
 
-- [XML Sitemap](https://jkssb-mcq-quiz.ai.studio/sitemap.xml): Complete list of indexable JKSSB subject quiz URLs and study modes.
-- [Agentic Resource Discovery (ARD) Manifest](https://jkssb-mcq-quiz.ai.studio/.well-known/ard.json): Machine-readable ARD specification manifest for AI agents and registries.
-- [Robots Exclusion Policy](https://jkssb-mcq-quiz.ai.studio/robots.txt): Crawler directives allowing full indexing of all public educational content.
+## Exam Utilities & Community Channels
+
+- [JKSSB Negative Marking & Cutoff Calculator (−0.25 / −0.50)](https://flashmindpro.in/jkssb-negative-marking-calculator): Instant net score and category cutoff calculator.
+- [JKSSB 35 WPM Typing Speed Test](https://flashmindpro.in/jkssb-typing-test): Live Gross/Net WPM and 90% accuracy Junior Assistant qualifier.
+- [JKSSB Photo & Signature Resizer Utility](https://flashmindpro.in/jkssb-photo-signature-resizer): Quick reference specs (20–50 KB Photo, 10–20 KB Signature) and online resizer.
+- [JKSSB 5-Box Leitner Flashcards](https://flashmindpro.in/flashcards): Spaced-repetition active recall decks.
+- Telegram Nightly Quiz Drop: [@FlashMindQuizBot](https://t.me/FlashMindQuizBot) & [@flshmnd](https://t.me/flshmnd)
+- Open-Source Repository: [github.com/faixu/flashmind-quiz-bot](https://github.com/faixu/flashmind-quiz-bot)
+- XML Sitemap: https://flashmindpro.in/sitemap.xml
+- Full LLM Dossier: https://flashmindpro.in/llms-full.txt
+- Agentic Resource Discovery: https://flashmindpro.in/.well-known/ard.json

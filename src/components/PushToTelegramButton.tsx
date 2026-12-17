@@ -177,10 +177,10 @@ export const PushToTelegramButton: React.FC<PushToTelegramButtonProps> = ({
               compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-xs'
             } ${
               status === 'success'
-                ? 'bg-[#15803D] text-white border-[#15803D] cursor-default'
+                ? 'bg-[#059669] text-white border-[#059669] cursor-default'
                 : status === 'loading'
-                ? 'bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE] cursor-not-allowed opacity-80'
-                : 'bg-[#1D4ED8] hover:bg-[#1E40AF] text-white border-[#1D4ED8] cursor-pointer'
+                ? 'bg-[#F9FAFB] text-[#0F172A] border-[#CBD5E1] cursor-not-allowed opacity-80'
+                : 'bg-[#0F172A] hover:bg-[#1E293B] text-white border-[#0F172A] cursor-pointer'
             }`}
           >
             {status === 'loading' && (
@@ -228,11 +228,11 @@ export const PushToTelegramButton: React.FC<PushToTelegramButtonProps> = ({
               <button
                 type="button"
                 onClick={() => setShowIdPrompt(true)}
-                className={`inline-flex items-center gap-1 rounded-lg font-semibold border bg-[#FFFFFF] hover:bg-[#F8FAFC] text-[#0F172A] border-[#CBD5E1] transition-colors cursor-pointer ${
+                className={`inline-flex items-center gap-1 rounded-lg font-semibold border bg-[#FFFFFF] hover:bg-[#F9FAFB] text-[#0F172A] border-[#E2E8F0] transition-colors cursor-pointer ${
                   compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-xs'
                 }`}
               >
-                <KeyRound className="w-3 h-3 text-[#1D4ED8] shrink-0" />
+                <KeyRound className="w-3 h-3 text-[#0F172A] shrink-0" />
                 <span>Admin Sign In</span>
               </button>
             ) : (
@@ -242,11 +242,11 @@ export const PushToTelegramButton: React.FC<PushToTelegramButtonProps> = ({
                   value={adminIdInput}
                   onChange={(e) => setAdminIdInput(e.target.value)}
                   placeholder="Telegram ID"
-                  className="px-2 py-1 rounded-lg bg-[#FFFFFF] border border-[#CBD5E1] focus:border-[#1D4ED8] text-xs text-[#0F172A] w-28 font-mono outline-none"
+                  className="px-2 py-1 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] focus:border-[#0F172A] text-xs text-[#0F172A] w-28 font-mono outline-none"
                 />
                 <button
                   type="submit"
-                  className="px-2.5 py-1 rounded-lg bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs font-semibold cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-[#0F172A] hover:bg-[#1E293B] text-white text-xs font-semibold cursor-pointer"
                 >
                   Unlock
                 </button>

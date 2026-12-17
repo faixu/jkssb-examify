@@ -1,4 +1,26 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jkssb-mcq-quiz.ai.studio/sitemap.xml
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://flashmindpro.in/sitemap.xml
+# LLMs Discovery: https://flashmindpro.in/llms.txt

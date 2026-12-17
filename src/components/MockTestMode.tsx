@@ -25,7 +25,11 @@ import {
   Layers,
   ChevronDown,
   ClipboardList,
+  Send,
+  Loader2,
+  LogOut,
 } from 'lucide-react';
+import type { User } from '@firebase/auth';
 import { CategoryId, Flashcard, UserStats, MockTestResult, ActiveMockConfig } from '../types';
 import { CATEGORIES } from '../data/initialDecks';
 import { recordStudyActivity, saveMockTestResult, loadMockTestResults } from '../utils/storage';
@@ -46,6 +50,11 @@ import {
   Notif13MockMode,
 } from '../data/notif13Mocks/loader';
 import { Notif13MockHub } from './Notif13MockHub';
+import { BulkTelegramBroadcaster } from './BulkTelegramBroadcaster';
+import { PushToTelegramButton } from './PushToTelegramButton';
+import { TelegramMcqPayload } from '../services/telegramService';
+import { subscribeToGmailAuth, signOutGmail } from '../services/firebaseAuth';
+import { MockAuthGate } from './MockAuthGate';
 
 interface MockTestModeProps {
   cards: Flashcard[];
@@ -53,6 +62,7 @@ interface MockTestModeProps {
   onUpdateStats: (newStats: UserStats) => void;
   activeMockConfig?: ActiveMockConfig | null;
   onClearActiveMockConfig?: () => void;
+  onBackToPractice?: () => void;
 }
 
 const TOTAL_TEST_TIME = 120 * 60; // 120 minutes = 7200 seconds
@@ -74,7 +84,13 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
   onUpdateStats,
   activeMockConfig,
   onClearActiveMockConfig,
+  onBackToPractice,
 }) => {
+  // Gmail Authentication State
+  const [authUser, setAuthUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [isSigningOut, setIsSigningOut] = useState(false);
+
   // Test Setup Config
   const [selectedSection, setSelectedSection] = useState<CategoryId | 'all'>('all');
   const [currentTestNumber, setCurrentTestNumber] = useState<number | null>(1);
@@ -106,6 +122,46 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
   const [isMobilePaletteOpen, setIsMobilePaletteOpen] = useState(false);
   const [showSubmitModal, setShowSubmitModal] = useState(false);
   const [savedResults, setSavedResults] = useState<MockTestResult[]>([]);
+
+  // Bulk Push to Telegram drawer state (Portal, Active CBT, and Review views)
+  const [bulkPanelData, setBulkPanelData] = useState<{
+    title: string;
+    questions: Flashcard[];
+  } | null>(null);
+  const [loadingBulkKey, setLoadingBulkKey] = useState<string | null>(null);
+  const [showActiveExamTelegram, setShowActiveExamTelegram] = useState(false);
+
+  const toTelegramPayloads = useCallback((list: Flashcard[]): TelegramMcqPayload[] => {
+    return list.map((q) => ({
+      question: q.question,
+      options: q.options,
+      correctIndex: Math.max(0, q.options.indexOf(q.answer)),
+      explanation: q.explanation,
+    }));
+  }, []);
+
+  // Subscribe to Firebase Gmail authentication state
+  useEffect(() => {
+    const unsubscribe = subscribeToGmailAuth((user, ready) => {
+      setAuthUser(user);
+      setAuthReady(ready);
+    });
+    return () => unsubscribe();
+  }, []);
+
+  const handleGmailSignOut = useCallback(async () => {
+    setIsSigningOut(true);
+    try {
+      await signOutGmail();
+      setTestStatus('idle');
+      setTestResult(null);
+      setBulkPanelData(null);
+      setShowActiveExamTelegram(false);
+      setShowSubmitModal(false);
+    } finally {
+      setIsSigningOut(false);
+    }
+  }, []);
 
   // Load previous mock test results synchronously from localStorage without preloading 3.5 MB of question chunks
   useEffect(() => {
@@ -203,9 +259,72 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
     []
   );
 
-  // React to external activeMockConfig triggers from Header or navigation
+  // Handlers to load mock tests directly into Bulk Telegram Broadcaster (@flshmnd)
+  const handleBulkPushFullMock = useCallback(
+    async (testNum: number) => {
+      const meta = FULL_MOCKS_META.find((m) => m.testNumber === testNum) || FULL_MOCKS_META[0];
+      const key = `full-${testNum}`;
+      setLoadingBulkKey(key);
+      try {
+        let questions = getQuestionsForFullMock(cards, testNum);
+        if (questions.length < (meta.questionCount || 80)) {
+          questions = await loadQuestionsForFullMockAsync(cards, testNum);
+        }
+        if (questions.length > 0) {
+          setBulkPanelData({ title: meta.title, questions });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      } finally {
+        setLoadingBulkKey(null);
+      }
+    },
+    [cards]
+  );
+
+  const handleBulkPushSectionMock = useCallback(
+    async (catId: CategoryId) => {
+      const catMeta = CATEGORIES.find((c) => c.id === catId);
+      const key = `sec-${catId}`;
+      setLoadingBulkKey(key);
+      try {
+        let questions = getQuestionsForSectionMock(cards, catId);
+        if (questions.length < 50) {
+          questions = await loadQuestionsForSectionMockAsync(cards, catId);
+        }
+        if (questions.length > 0) {
+          setBulkPanelData({
+            title: `${catMeta?.name || catId} 120-Q Mock`,
+            questions,
+          });
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      } finally {
+        setLoadingBulkKey(null);
+      }
+    },
+    [cards]
+  );
+
+  const handleBulkPushNotif13 = useCallback(async (annexure: Notif13AnnexureCode) => {
+    const blueprint = getNotif13Blueprint(annexure);
+    setLoadingBulkKey(blueprint.examKey);
+    try {
+      const questions = await loadQuestionsForNotif13Exam(annexure, 'full');
+      if (questions.length > 0) {
+        setBulkPanelData({
+          title: `Annexure ${blueprint.annexure}: ${blueprint.shortTitle}`,
+          questions,
+        });
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    } finally {
+      setLoadingBulkKey(null);
+    }
+  }, []);
+
+  // React to external activeMockConfig triggers from Header or navigation once Gmail session is verified
   useEffect(() => {
-    if (!activeMockConfig) return;
+    if (!authReady || !authUser || !activeMockConfig) return;
 
     if (activeMockConfig.type === 'notif13') {
       if (activeMockConfig.annexure && activeMockConfig.autoStart) {
@@ -236,7 +355,7 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
     if (onClearActiveMockConfig) {
       onClearActiveMockConfig();
     }
-  }, [activeMockConfig, handleStartFullMock, handleStartSectionMock, handleStartNotif13Mock, onClearActiveMockConfig]);
+  }, [authReady, authUser, activeMockConfig, handleStartFullMock, handleStartSectionMock, handleStartNotif13Mock, onClearActiveMockConfig]);
 
   // Timer ticker
   useEffect(() => {
@@ -505,11 +624,81 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
   };
 
   // -------------------------------------------------------------
+  // GMAIL AUTH CHECK & LOGIN GATE FOR MOCK TESTS
+  // -------------------------------------------------------------
+  if (!authReady) {
+    return (
+      <div className="max-w-2xl mx-auto py-8">
+        <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl p-8 flex flex-col items-center justify-center gap-3 text-center">
+          <Loader2 className="w-6 h-6 animate-spin text-[#0F172A]" aria-hidden="true" />
+          <p className="text-sm font-medium text-[#334155] m-0">
+            Checking your Gmail session for Mock Tests...
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (!authUser) {
+    return <MockAuthGate onBackToPractice={onBackToPractice} />;
+  }
+
+  // -------------------------------------------------------------
   // VIEW 1: PORTAL / SELECTION DASHBOARD (10 FULL MOCKS + SECTIONALS)
   // -------------------------------------------------------------
   if (testStatus === 'idle') {
+    const userInitial = (authUser.displayName?.[0] || authUser.email?.[0] || 'G').toUpperCase();
+
     return (
       <div className="w-full space-y-6">
+        {/* Verified Gmail Session Bar */}
+        <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            {authUser.photoURL ? (
+              <img
+                src={authUser.photoURL}
+                alt={authUser.displayName || 'Gmail User'}
+                referrerPolicy="no-referrer"
+                className="w-8 h-8 rounded-full border border-[#E2E8F0] object-cover shrink-0"
+              />
+            ) : (
+              <div className="w-8 h-8 rounded-full bg-[#0F172A] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                {userInitial}
+              </div>
+            )}
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="text-xs sm:text-sm font-bold text-[#0F172A] truncate">
+                  {authUser.displayName || 'JKSSB Aspirant'}
+                </span>
+                <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold text-[#059669] bg-[#ECFDF5] border border-[#A7F3D0] px-2 py-0.5 rounded">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#059669]" aria-hidden="true" />
+                  Verified Gmail
+                </span>
+              </div>
+              {authUser.email && (
+                <p className="font-mono text-[11px] text-[#64748B] truncate m-0">
+                  {authUser.email}
+                </p>
+              )}
+            </div>
+          </div>
+
+          <button
+            type="button"
+            disabled={isSigningOut}
+            onClick={handleGmailSignOut}
+            className="btn-ghost py-1.5 px-3 text-xs shrink-0"
+          >
+            {isSigningOut ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+            ) : (
+              <LogOut className="w-3.5 h-3.5" aria-hidden="true" />
+            )}
+            <span>{isSigningOut ? 'Signing out...' : 'Sign Out'}</span>
+          </button>
+        </div>
+
         {/* Clean Editorial Overview Banner */}
         <div className="bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl p-5 sm:p-6">
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
@@ -544,7 +733,7 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
               </div>
             </div>
 
-            <div className="w-full lg:w-auto shrink-0 flex flex-col gap-1.5">
+            <div className="w-full lg:w-auto shrink-0 flex flex-col gap-2">
               <button
                 type="button"
                 onClick={() => handleStartFullMock(10)}
@@ -553,12 +742,52 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
                 <span>Launch FAA Series A (120-Q)</span>
                 <ChevronRight className="w-4 h-4" aria-hidden="true" />
               </button>
-              <p className="text-[11px] text-center text-[#475569] font-mono m-0">
-                30 GK + 30 Acc + 60 Other Sections
-              </p>
+              <button
+                type="button"
+                disabled={loadingBulkKey !== null}
+                onClick={() => {
+                  if (bulkPanelData) {
+                    setBulkPanelData(null);
+                  } else {
+                    handleBulkPushFullMock(10);
+                  }
+                }}
+                className="btn-ghost w-full sm:w-auto px-4 py-2 text-xs"
+              >
+                {loadingBulkKey === 'full-10' ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                ) : (
+                  <Send className="w-3.5 h-3.5 text-[#0F172A]" aria-hidden="true" />
+                )}
+                <span>
+                  {bulkPanelData ? 'Hide Telegram Broadcaster' : 'Bulk Push Mock to Telegram'}
+                </span>
+              </button>
             </div>
           </div>
         </div>
+
+        {/* Mock Portal Bulk Telegram Broadcaster Drawer */}
+        {bulkPanelData && (
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs px-1">
+              <span className="font-semibold text-[#0F172A]">
+                Ready to Broadcast:{' '}
+                <span className="font-mono text-[#059669]">{bulkPanelData.title}</span> (
+                {bulkPanelData.questions.length} MCQs loaded)
+              </span>
+              <span className="text-[11px] text-[#64748B]">
+                Tip: Click &ldquo;Bulk Push&rdquo; on any Notif. 13/2025, FAA, or Section card below to switch mock sets.
+              </span>
+            </div>
+            <BulkTelegramBroadcaster
+              mcqs={toTelegramPayloads(bulkPanelData.questions)}
+              batchTitle={bulkPanelData.title}
+              defaultCount={20}
+              onClose={() => setBulkPanelData(null)}
+            />
+          </div>
+        )}
 
         {/* Tab Navigation */}
         <div className="flex border-b border-[#E2E8F0] gap-1 sm:gap-2 overflow-x-auto">
@@ -632,7 +861,9 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
           <Notif13MockHub
             savedResults={savedResults}
             loadingExamKey={loadingNotif13Key}
+            loadingBulkKey={loadingBulkKey}
             onStartExam={handleStartNotif13Mock}
+            onBulkPushExam={handleBulkPushNotif13}
           />
         )}
 
@@ -732,7 +963,7 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
                         )}
                       </div>
 
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-2 flex-wrap">
                         {mock.pdfPath && (
                           <a
                             href={mock.pdfPath}
@@ -743,6 +974,20 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
                             PDF
                           </a>
                         )}
+                        <button
+                          type="button"
+                          disabled={loadingBulkKey !== null}
+                          onClick={() => handleBulkPushFullMock(mock.testNumber)}
+                          title={`Load ${mock.shortTitle} into Bulk Telegram Broadcaster`}
+                          className="btn-ghost py-1.5 px-2.5 text-xs"
+                        >
+                          {loadingBulkKey === `full-${mock.testNumber}` ? (
+                            <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                          ) : (
+                            <Send className="w-3.5 h-3.5 text-[#0F172A]" aria-hidden="true" />
+                          )}
+                          <span>Bulk Push</span>
+                        </button>
                         <button
                           type="button"
                           onClick={() => handleStartFullMock(mock.testNumber)}
@@ -777,15 +1022,13 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
               {CATEGORIES.map((cat) => {
                 const count = cards.filter((c) => c.categoryId === cat.id).length;
                 return (
-                  <button
+                  <div
                     key={cat.id}
-                    type="button"
-                    onClick={() => handleStartSectionMock(cat.id)}
-                    className="text-left p-5 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#1D4ED8] transition-colors cursor-pointer flex flex-col justify-between gap-4"
+                    className="p-5 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#CBD5E1] transition-colors flex flex-col justify-between gap-4"
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between text-xs font-mono">
-                        <span className="font-semibold text-[#1D4ED8]">{cat.badge}</span>
+                        <span className="font-semibold text-[#0F172A]">{cat.badge}</span>
                         <span className="text-[#64748B] tabular-nums">120 Qs · 120m</span>
                       </div>
 
@@ -793,17 +1036,37 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
                       <p className="text-xs text-[#475569] line-clamp-2 leading-relaxed m-0">
                         {cat.description}
                       </p>
+                      <div className="text-[11px] font-mono text-[#64748B] tabular-nums">
+                        Pool: {count.toLocaleString()} Qs
+                      </div>
                     </div>
 
-                    <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between w-full">
-                      <span className="text-xs font-mono text-[#64748B] tabular-nums">
-                        Pool: {count.toLocaleString()} Qs
-                      </span>
-                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D4ED8]">
-                        Take Mock <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
-                      </span>
+                    <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between gap-2">
+                      <button
+                        type="button"
+                        disabled={loadingBulkKey !== null}
+                        onClick={() => handleBulkPushSectionMock(cat.id)}
+                        className="btn-ghost py-1.5 px-2.5 text-xs"
+                        title={`Load ${cat.name} mock into Bulk Telegram Broadcaster`}
+                      >
+                        {loadingBulkKey === `sec-${cat.id}` ? (
+                          <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                        ) : (
+                          <Send className="w-3.5 h-3.5 text-[#0F172A]" aria-hidden="true" />
+                        )}
+                        <span>Bulk Push</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleStartSectionMock(cat.id)}
+                        className="btn-primary py-1.5 px-3 text-xs"
+                      >
+                        <span>Take Mock</span>
+                        <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
                     </div>
-                  </button>
+                  </div>
                 );
               })}
             </div>
@@ -955,6 +1218,18 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
 
               <button
                 type="button"
+                onClick={() => setShowActiveExamTelegram((prev) => !prev)}
+                className="btn-ghost py-1.5 px-2.5 text-xs"
+                title="Bulk Push Mock Questions to Telegram (@flshmnd)"
+              >
+                <Send className="w-3.5 h-3.5 text-[#0F172A]" aria-hidden="true" />
+                <span className="hidden md:inline">
+                  {showActiveExamTelegram ? 'Hide Telegram' : 'Telegram Bulk'}
+                </span>
+              </button>
+
+              <button
+                type="button"
                 onClick={() => setShowSubmitModal(true)}
                 className="btn-primary py-1.5 px-3.5 text-xs"
               >
@@ -984,6 +1259,34 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
             </button>
           </div>
         </div>
+
+        {/* Collapsible Telegram Single & Bulk Broadcaster during Active Mock Exam */}
+        {showActiveExamTelegram && testQuestions.length > 0 && (
+          <div className="space-y-3">
+            {currentQuestion && (
+              <div className="bg-[#FFFFFF] border border-[#E2E8F0] rounded-xl px-4 py-3 flex flex-wrap items-center justify-between gap-3 text-xs">
+                <span className="font-medium text-[#334155]">
+                  Push Active Question (<strong className="font-mono text-[#0F172A]">Q{currentIndex + 1}</strong>) or broadcast the full mock batch below:
+                </span>
+                <PushToTelegramButton
+                  mcq={{
+                    question: currentQuestion.question,
+                    options: currentQuestion.options,
+                    correctIndex: Math.max(0, currentQuestion.options.indexOf(currentQuestion.answer)),
+                    explanation: currentQuestion.explanation,
+                  }}
+                  compact={true}
+                />
+              </div>
+            )}
+            <BulkTelegramBroadcaster
+              mcqs={toTelegramPayloads(testQuestions)}
+              batchTitle={currentTestTitle.split('•')[0].trim()}
+              defaultCount={20}
+              onClose={() => setShowActiveExamTelegram(false)}
+            />
+          </div>
+        )}
 
         {/* Paused Overlay */}
         {isPaused ? (
@@ -1523,6 +1826,15 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
             </div>
           </div>
 
+          {/* Bulk Push Reviewed / Filtered Mock Questions to Telegram */}
+          {filteredReviewIndices.length > 0 && (
+            <BulkTelegramBroadcaster
+              mcqs={toTelegramPayloads(filteredReviewIndices.map((idx) => testQuestions[idx]))}
+              batchTitle={`${testResult.title} (${reviewFilter})`}
+              defaultCount={20}
+            />
+          )}
+
           <div className="space-y-3">
             {filteredReviewIndices.map((qIdx) => {
               const q = testQuestions[qIdx];
@@ -1565,7 +1877,18 @@ export const MockTestMode: React.FC<MockTestModeProps> = ({
                         {q.sectionLabel || cat?.name || q.categoryId}
                       </span>
                     </div>
-                    {statusBadge}
+                    <div className="flex items-center gap-2 flex-wrap">
+                      {statusBadge}
+                      <PushToTelegramButton
+                        mcq={{
+                          question: q.question,
+                          options: q.options,
+                          correctIndex: Math.max(0, q.options.indexOf(q.answer)),
+                          explanation: q.explanation,
+                        }}
+                        compact={true}
+                      />
+                    </div>
                   </div>
 
                   <h3 className="text-sm sm:text-base font-semibold text-[#0F172A] leading-[1.6] m-0">

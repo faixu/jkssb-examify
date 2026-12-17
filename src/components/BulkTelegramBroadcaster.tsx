@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
 import {
   Send,
   Loader2,
@@ -32,27 +32,41 @@ interface BulkTelegramBroadcasterProps {
   channelHandle?: string;
   defaultCount?: number;
   className?: string;
+  onClose?: () => void;
 }
 
 export const BulkTelegramBroadcaster: React.FC<BulkTelegramBroadcasterProps> = ({
   mcqs,
-  batchTitle = 'FlashMind JKSSB & J&K Daily Drill',
+  batchTitle = 'Flashmind Pro JKSSB Mock Test Drill',
   channelHandle = TELEGRAM_CONFIG.DEFAULT_CHANNEL,
   defaultCount = 20,
   className = '',
+  onClose,
 }) => {
   const [isAdmin, setIsAdmin] = useState<boolean>(() => {
     return getVerifiedTelegramAdminSession() !== null;
   });
   const [adminIdInput, setAdminIdInput] = useState<string>('');
   const [accessDeniedMessage, setAccessDeniedMessage] = useState<string | null>(null);
-  const [selectedCount, setSelectedCount] = useState<number>(defaultCount);
+  const [selectedCount, setSelectedCount] = useState<number>(() =>
+    mcqs.length > 0 ? Math.min(defaultCount, mcqs.length) : defaultCount
+  );
+  const [startFromIndex, setStartFromIndex] = useState<number>(0);
   const [isBroadcasting, setIsBroadcasting] = useState<boolean>(false);
   const [progress, setProgress] = useState<BulkTelegramProgress | null>(null);
   const [completedCount, setCompletedCount] = useState<number | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
   const widgetContainerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setStartFromIndex(0);
+    if (mcqs.length > 0) {
+      setSelectedCount((prev) => (prev > mcqs.length ? mcqs.length : prev || Math.min(defaultCount, mcqs.length)));
+    }
+    setCompletedCount(null);
+    setErrorMessage(null);
+  }, [mcqs.length, batchTitle, defaultCount]);
 
   useEffect(() => {
     const verifySessionFromStorage = () => {
@@ -138,13 +152,29 @@ export const BulkTelegramBroadcaster: React.FC<BulkTelegramBroadcasterProps> = (
     }
   };
 
-  const availableCount = mcqs.length;
-  const effectiveCount = Math.min(selectedCount, availableCount);
+  const remainingFromOffset = Math.max(0, mcqs.length - startFromIndex);
+  const effectiveCount = Math.min(selectedCount, remainingFromOffset);
+
+  const countPresets = useMemo(() => {
+    const base = [10, 20, 25, 30, 50].filter((n) => n < remainingFromOffset);
+    if (remainingFromOffset > 0) {
+      base.push(remainingFromOffset);
+    }
+    return Array.from(new Set(base));
+  }, [remainingFromOffset]);
+
+  const startOffsetOptions = useMemo(() => {
+    const opts: number[] = [];
+    for (let idx = 0; idx < mcqs.length; idx += 20) {
+      opts.push(idx);
+    }
+    return opts;
+  }, [mcqs.length]);
 
   const handleStartBulkPush = async () => {
     if (!isAdmin || isBroadcasting || effectiveCount === 0) return;
 
-    const batchToPush = mcqs.slice(0, effectiveCount);
+    const batchToPush = mcqs.slice(startFromIndex, startFromIndex + effectiveCount);
     const controller = new AbortController();
     abortControllerRef.current = controller;
 
@@ -159,9 +189,14 @@ export const BulkTelegramBroadcaster: React.FC<BulkTelegramBroadcasterProps> = (
       statusText: `Starting ${batchToPush.length}-question broadcast to ${channelHandle}...`,
     });
 
+    const rangeLabel =
+      startFromIndex > 0 || batchToPush.length < mcqs.length
+        ? `${batchTitle} (Q${startFromIndex + 1}–Q${startFromIndex + batchToPush.length})`
+        : batchTitle;
+
     const result = await publishBulkMcqsToTelegram(batchToPush, {
       channelHandle,
-      batchTitle,
+      batchTitle: rangeLabel,
       delayMs: 3100, // Respects Telegram's 20 messages/minute channel limit
       onProgress: (p) => setProgress(p),
       signal: controller.signal,
@@ -204,30 +239,31 @@ export const BulkTelegramBroadcaster: React.FC<BulkTelegramBroadcasterProps> = (
   if (!isAdmin) {
     return (
       <div
-        className={`rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3 sm:p-3.5 text-[#0F172A] flex flex-col lg:flex-row lg:items-center justify-between gap-3 ${className}`}
+        className={`rounded-xl bg-[#F9FAFB] border border-[#E2E8F0] p-3.5 sm:p-4 text-[#0F172A] flex flex-col lg:flex-row lg:items-center justify-between gap-3 ${className}`}
       >
-        <div className="flex items-center gap-2 text-xs text-[#475569]">
-          <ShieldCheck className="w-4 h-4 text-[#1D4ED8] shrink-0" />
+        <div className="flex items-center gap-2 text-xs text-[#334155]">
+          <ShieldCheck className="w-4 h-4 text-[#0F172A] shrink-0" aria-hidden="true" />
           <span>
-            <strong className="text-[#0F172A]">Telegram Channel Broadcaster ({channelHandle}):</strong> Sign in with authorized admin account to push MCQs.
+            <strong className="text-[#0F172A]">
+              Bulk Telegram Broadcaster ({channelHandle}):
+            </strong>{' '}
+            Sign in with authorized admin account to push {mcqs.length} mock MCQs.
           </span>
         </div>
 
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2 shrink-0">
-          {/* Official Telegram Login Widget container */}
           <div ref={widgetContainerRef} className="flex items-center justify-end" />
 
-          {/* Direct Admin Telegram ID Login */}
           <form onSubmit={handleManualIdSubmit} className="flex items-center gap-1.5">
             <div className="relative flex items-center">
-              <KeyRound className="w-3.5 h-3.5 text-[#475569] absolute left-2.5 pointer-events-none" />
+              <KeyRound className="w-3.5 h-3.5 text-[#64748B] absolute left-2.5 pointer-events-none" />
               <input
                 type="password"
                 value={adminIdInput}
                 onChange={(e) => setAdminIdInput(e.target.value)}
                 placeholder="Enter Admin Telegram ID"
                 aria-label="Enter Admin Telegram ID"
-                className="pl-8 pr-2.5 py-1.5 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] focus:border-[#1D4ED8] text-xs text-[#0F172A] placeholder:text-[#64748B] outline-none w-44 font-mono"
+                className="pl-8 pr-2.5 py-1.5 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] focus:border-[#0F172A] text-xs text-[#0F172A] placeholder:text-[#64748B] outline-none w-44 font-mono"
               />
             </div>
             <button
@@ -236,6 +272,16 @@ export const BulkTelegramBroadcaster: React.FC<BulkTelegramBroadcasterProps> = (
             >
               Admin Sign In
             </button>
+            {onClose && (
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close Telegram broadcaster"
+                className="p-1.5 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] text-[#64748B] hover:text-[#0F172A] cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" aria-hidden="true" />
+              </button>
+            )}
           </form>
 
           {accessDeniedMessage && (
@@ -262,19 +308,38 @@ export const BulkTelegramBroadcaster: React.FC<BulkTelegramBroadcasterProps> = (
 
   return (
     <div
-      className={`rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-3 sm:p-3.5 text-[#0F172A] space-y-2.5 ${className}`}
+      className={`rounded-xl bg-[#F9FAFB] border border-[#E2E8F0] p-3.5 sm:p-4 text-[#0F172A] space-y-3 ${className}`}
     >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-        {/* Left Label & Batch Size Selector */}
-        <div className="flex items-center gap-2 flex-wrap">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        {/* Left Label, Start Offset & Batch Size Selector */}
+        <div className="flex items-center gap-2.5 flex-wrap">
           <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0F172A]">
-            <Layers className="w-3.5 h-3.5 text-[#1D4ED8] shrink-0" />
-            <span>Bulk Telegram Push ({channelHandle}):</span>
+            <Layers className="w-3.5 h-3.5 text-[#059669] shrink-0" aria-hidden="true" />
+            <span>Bulk Push ({channelHandle}):</span>
           </div>
 
+          {startOffsetOptions.length > 1 && (
+            <label className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#334155]">
+              <span>From:</span>
+              <select
+                value={startFromIndex}
+                disabled={isBroadcasting}
+                onChange={(e) => setStartFromIndex(Number(e.target.value))}
+                className="px-2 py-0.5 rounded bg-[#FFFFFF] border border-[#E2E8F0] text-[11px] font-mono text-[#0F172A] outline-none"
+              >
+                {startOffsetOptions.map((offset) => (
+                  <option key={offset} value={offset}>
+                    Q{offset + 1}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+
           <div className="flex items-center gap-1 flex-wrap">
-            {[10, 20, 25, 30, 50].map((cnt) => {
-              const isSelected = selectedCount === cnt;
+            {countPresets.map((cnt) => {
+              const isAll = cnt === remainingFromOffset;
+              const isSelected = effectiveCount === cnt;
               return (
                 <button
                   key={cnt}
@@ -283,11 +348,11 @@ export const BulkTelegramBroadcaster: React.FC<BulkTelegramBroadcasterProps> = (
                   onClick={() => setSelectedCount(cnt)}
                   className={`px-2 py-0.5 rounded text-[11px] font-semibold font-mono tabular-nums transition cursor-pointer border ${
                     isSelected
-                      ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
-                      : 'bg-[#FFFFFF] text-[#475569] border-[#E2E8F0] hover:text-[#0F172A] hover:border-[#CBD5E1]'
+                      ? 'bg-[#0F172A] text-white border-[#0F172A]'
+                      : 'bg-[#FFFFFF] text-[#334155] border-[#E2E8F0] hover:text-[#0F172A] hover:border-[#CBD5E1]'
                   } ${isBroadcasting ? 'opacity-50 cursor-not-allowed' : ''}`}
                 >
-                  {cnt} Qs
+                  {isAll && cnt > 50 ? `All (${cnt} Qs)` : `${cnt} Qs`}
                 </button>
               );
             })}
@@ -300,13 +365,13 @@ export const BulkTelegramBroadcaster: React.FC<BulkTelegramBroadcasterProps> = (
             <button
               type="button"
               onClick={handleStopBulkPush}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] text-white text-xs font-semibold transition cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#B91C1C] hover:bg-[#991B1B] text-white text-xs font-semibold border-0 transition cursor-pointer"
             >
               <Square className="w-3 h-3 fill-white shrink-0" />
               <span>Stop Broadcast</span>
             </button>
           ) : completedCount !== null ? (
-            <div className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#F0FDF4] text-[#15803D] text-xs font-semibold border border-[#BBF7D0]">
+            <div className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#ECFDF5] text-[#059669] text-xs font-semibold border border-[#A7F3D0]">
               <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
               <span>Sent {completedCount} Polls to {channelHandle}</span>
             </div>
@@ -318,7 +383,9 @@ export const BulkTelegramBroadcaster: React.FC<BulkTelegramBroadcasterProps> = (
               className="btn-primary w-full sm:w-auto py-1.5 px-3.5 text-xs disabled:opacity-40 disabled:cursor-not-allowed"
             >
               <Send className="w-3.5 h-3.5 shrink-0" />
-              <span>Push {effectiveCount} Questions at Once</span>
+              <span>
+                Push {effectiveCount} Qs (Q{startFromIndex + 1}–Q{startFromIndex + effectiveCount})
+              </span>
             </button>
           )}
 
@@ -331,6 +398,17 @@ export const BulkTelegramBroadcaster: React.FC<BulkTelegramBroadcasterProps> = (
             <LogOut className="w-3.5 h-3.5 shrink-0" />
             <span>Admin Logout</span>
           </button>
+
+          {onClose && (
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close Telegram broadcaster"
+              className="p-1.5 rounded-lg border border-[#E2E8F0] bg-[#FFFFFF] text-[#64748B] hover:text-[#0F172A] cursor-pointer"
+            >
+              <X className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          )}
         </div>
       </div>
 
@@ -339,23 +417,23 @@ export const BulkTelegramBroadcaster: React.FC<BulkTelegramBroadcasterProps> = (
         <div className="space-y-1.5 pt-2 border-t border-[#E2E8F0]">
           <div className="flex items-center justify-between text-[11px] text-[#0F172A] font-medium">
             <span className="inline-flex items-center gap-1.5">
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#1D4ED8] shrink-0" />
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#0F172A] shrink-0" />
               <span>{progress.statusText}</span>
             </span>
-            <span className="font-mono font-semibold text-[#15803D] tabular-nums">
+            <span className="font-mono font-semibold text-[#059669] tabular-nums">
               {progress.succeeded} Sent / {progress.total} Total ({progressPercentage}%)
             </span>
           </div>
 
           <div className="w-full h-1.5 rounded-full bg-[#E2E8F0] overflow-hidden">
             <div
-              className="h-full bg-[#1D4ED8] transition-all duration-150"
+              className="h-full bg-[#059669] transition-all duration-150"
               style={{ width: `${progressPercentage}%` }}
             />
           </div>
 
-          <p className="text-[11px] text-[#475569]">
-            Smart Pacing Active (1 poll every 3s to respect Telegram&apos;s 20 messages/minute channel limit).
+          <p className="text-[11px] text-[#64748B] m-0">
+            Smart Pacing Active (1 poll every 3.1s to respect Telegram&apos;s 20 messages/minute channel limit).
           </p>
         </div>
       )}
