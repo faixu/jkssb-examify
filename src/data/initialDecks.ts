@@ -429,15 +429,17 @@ export async function loadCategoryQuestions(categoryId: CategoryId): Promise<Fla
     let raw: Flashcard[] = [];
     switch (categoryId) {
       case 'general': {
-        const [mod, mockMod, seriesAMod] = await Promise.all([
+        const [mod, mockMod, seriesAMod, compMod] = await Promise.all([
           import('./questions/general'),
           import('./questions/jkssbFaaFullMockPdfQuestions'),
           import('./questions/jkssbFaaSeriesA120ExamPaperQuestions'),
+          import('./questions/competitiveAndSubjectBank'),
         ]);
         raw = [
           ...seriesAMod.JKSSB_FAA_SERIES_A_120_EXAM_QUESTIONS.filter((q) => q.categoryId === 'general'),
           ...mod.GENERAL_QUESTIONS,
           ...mockMod.JKSSB_FAA_PDF_MOCK_QUESTIONS.filter((q) => q.categoryId === 'general'),
+          ...compMod.COMPETITIVE_AND_SUBJECT_QUESTIONS.filter((q) => q.categoryId === 'general'),
         ];
         break;
       }
@@ -481,28 +483,32 @@ export async function loadCategoryQuestions(categoryId: CategoryId): Promise<Fla
         break;
       }
       case 'math': {
-        const [mod, mockMod, seriesAMod] = await Promise.all([
+        const [mod, mockMod, seriesAMod, compMod] = await Promise.all([
           import('./questions/math'),
           import('./questions/jkssbFaaFullMockPdfQuestions'),
           import('./questions/jkssbFaaSeriesA120ExamPaperQuestions'),
+          import('./questions/competitiveAndSubjectBank'),
         ]);
         raw = [
           ...seriesAMod.JKSSB_FAA_SERIES_A_120_EXAM_QUESTIONS.filter((q) => q.categoryId === 'math'),
           ...mod.MATHEMATICS_QUESTIONS,
           ...mockMod.JKSSB_FAA_PDF_MOCK_QUESTIONS.filter((q) => q.categoryId === 'math'),
+          ...compMod.COMPETITIVE_AND_SUBJECT_QUESTIONS.filter((q) => q.categoryId === 'math'),
         ];
         break;
       }
       case 'economics': {
-        const [mod, mockMod, seriesAMod] = await Promise.all([
+        const [mod, mockMod, seriesAMod, compMod] = await Promise.all([
           import('./questions/economics'),
           import('./questions/jkssbFaaFullMockPdfQuestions'),
           import('./questions/jkssbFaaSeriesA120ExamPaperQuestions'),
+          import('./questions/competitiveAndSubjectBank'),
         ]);
         raw = [
           ...seriesAMod.JKSSB_FAA_SERIES_A_120_EXAM_QUESTIONS.filter((q) => q.categoryId === 'economics'),
           ...mod.ECONOMICS_QUESTIONS,
           ...mockMod.JKSSB_FAA_PDF_MOCK_QUESTIONS.filter((q) => q.categoryId === 'economics'),
+          ...compMod.COMPETITIVE_AND_SUBJECT_QUESTIONS.filter((q) => q.categoryId === 'economics'),
         ];
         break;
       }
@@ -543,8 +549,14 @@ export async function loadCategoryQuestions(categoryId: CategoryId): Promise<Fla
         break;
       }
       case 'jkpsi': {
-        const mod = await import('./questions/jkpsi');
-        raw = mod.buildJkpsiQuestionBank();
+        const [mod, compMod] = await Promise.all([
+          import('./questions/jkpsi'),
+          import('./questions/competitiveAndSubjectBank'),
+        ]);
+        raw = [
+          ...mod.buildJkpsiQuestionBank(),
+          ...compMod.COMPETITIVE_AND_SUBJECT_QUESTIONS.filter((q) => q.categoryId === 'jkpsi'),
+        ];
         break;
       }
     }

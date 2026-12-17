@@ -1,20 +1,15 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import {
   Keyboard,
-  Clock,
-  Target,
-  Zap,
   RotateCcw,
   Trophy,
   CheckCircle2,
-  XCircle,
   AlertTriangle,
   Share2,
-  ShieldCheck,
   Lock,
   Unlock,
   FileText,
-  Sparkles,
+  Info,
 } from 'lucide-react';
 
 interface TypingSpeedTestProps {
@@ -42,7 +37,7 @@ const OFFICIAL_PASSAGES: OfficialPassage[] = [
     title: 'Passage 2: J&K Reorganisation Act 2019 & Governance',
     category: 'Constitutional Framework',
     difficulty: 'Official Exam',
-    text: `The Jammu and Kashmir Reorganisation Act of 2019 reorganized the erstwhile state into two distinct Union Territories, namely the Union Territory of Jammu and Kashmir with a Legislative Assembly and the Union Territory of Ladakh without a legislature. Comprising one hundred and three sections and five comprehensive schedules, the legislation outlines the allocation of parliamentary seats, delimitation of assembly constituencies, and the applicability of central laws. Under the fifth schedule, over one hundred andacentral enactments were extended to ensure administrative uniformity, social justice, and accelerated economic development for residents across both regions.`,
+    text: `The Jammu and Kashmir Reorganisation Act of 2019 reorganized the erstwhile state into two distinct Union Territories, namely the Union Territory of Jammu and Kashmir with a Legislative Assembly and the Union Territory of Ladakh without a legislature. Comprising one hundred and three sections and five comprehensive schedules, the legislation outlines the allocation of parliamentary seats, delimitation of assembly constituencies, and the applicability of central laws. Under the fifth schedule, over one hundred central enactments were extended to ensure administrative uniformity, social justice, and accelerated economic development for residents across both regions.`,
   },
   {
     id: 'pfms-treasury',
@@ -88,7 +83,7 @@ const DURATION_OPTIONS = [
   { seconds: 600, label: '10 Min (Official JKSSB)' },
 ];
 
-export const TypingSpeedTest: React.FC<TypingSpeedTestProps> = ({ isDarkMode = false }) => {
+export const TypingSpeedTest: React.FC<TypingSpeedTestProps> = () => {
   const [selectedPassageId, setSelectedPassageId] = useState<string>(OFFICIAL_PASSAGES[0].id);
   const [durationSeconds, setDurationSeconds] = useState<number>(60);
   const [strictNoBackspace, setStrictNoBackspace] = useState<boolean>(false);
@@ -110,7 +105,6 @@ export const TypingSpeedTest: React.FC<TypingSpeedTestProps> = ({ isDarkMode = f
     return OFFICIAL_PASSAGES.find((p) => p.id === selectedPassageId) || OFFICIAL_PASSAGES[0];
   }, [selectedPassageId]);
 
-  // Repeat passage text if user types fast during 5 or 10 min tests so they never run out of words
   const targetText = useMemo(() => {
     return `${activePassage.text} ${activePassage.text}`;
   }, [activePassage]);
@@ -132,7 +126,6 @@ export const TypingSpeedTest: React.FC<TypingSpeedTestProps> = ({ isDarkMode = f
     [durationSeconds]
   );
 
-  // Timer effect
   useEffect(() => {
     if (!isRunning || isFinished) return;
     if (timeLeft <= 0) {
@@ -155,7 +148,6 @@ export const TypingSpeedTest: React.FC<TypingSpeedTestProps> = ({ isDarkMode = f
     return () => clearInterval(interval);
   }, [isRunning, isFinished, timeLeft]);
 
-  // Real-time WPM, Accuracy & JKSSB Marks calculation
   const metrics = useMemo(() => {
     const elapsedSeconds = Math.max(1, durationSeconds - timeLeft);
     const elapsedMinutes = elapsedSeconds / 60;
@@ -172,7 +164,6 @@ export const TypingSpeedTest: React.FC<TypingSpeedTestProps> = ({ isDarkMode = f
       }
     }
 
-    // Standard 5 characters = 1 word
     const grossWords = totalTypedChars / 5;
     const errorWords = errorChars / 5;
     const grossWpm = isRunning || isFinished ? Math.round(grossWords / elapsedMinutes) : 0;
@@ -182,10 +173,7 @@ export const TypingSpeedTest: React.FC<TypingSpeedTestProps> = ({ isDarkMode = f
       totalTypedChars > 0 ? Number(((correctChars / totalTypedChars) * 100).toFixed(1)) : 100;
     const cpm = isRunning || isFinished ? Math.round(totalTypedChars / elapsedMinutes) : 0;
 
-    // JKSSB Junior Assistant Qualification Check: >= 35 Net WPM AND >= 90% Accuracy
     const isQualified = netWpm >= 35 && accuracy >= 90;
-
-    // Estimated pro-rata marks out of 20 (35 WPM = ~10/20 qualifying baseline, 50+ WPM = 15-20/20)
     const estimatedSkillMarks = isQualified
       ? Math.min(20, Number(((netWpm / 60) * 20).toFixed(2)))
       : 0;
@@ -203,7 +191,6 @@ export const TypingSpeedTest: React.FC<TypingSpeedTestProps> = ({ isDarkMode = f
     };
   }, [durationSeconds, timeLeft, typedText, targetText, isRunning, isFinished]);
 
-  // Update personal best WPM on completion
   useEffect(() => {
     if (isFinished && metrics.netWpm > bestWpm && metrics.accuracy >= 90) {
       setBestWpm(metrics.netWpm);
@@ -244,9 +231,9 @@ export const TypingSpeedTest: React.FC<TypingSpeedTestProps> = ({ isDarkMode = f
 
   const handleShareScorecard = () => {
     const statusText = metrics.isQualified
-      ? '✅ QUALIFIED (≥35 WPM & ≥90% Accuracy)'
-      : '⚡ In Training (Target: 35 WPM)';
-    const shareMsg = `⌨️ JKSSB Junior Assistant Typing Test Result (FlashMind):\n• Net Speed: ${metrics.netWpm} WPM (Gross: ${metrics.grossWpm} WPM)\n• Accuracy: ${metrics.accuracy}%\n• Keystrokes: ${metrics.totalTypedChars} chars (${metrics.cpm} CPM)\n• Status: ${statusText}\n\nPractice the 35 WPM JKSSB Typing Test free: https://jkssb-mcq-quiz.ai.studio/jkssb-typing-test`;
+      ? 'QUALIFIED (>=35 WPM & >=90% Accuracy)'
+      : 'In Training (Target: 35 WPM)';
+    const shareMsg = `JKSSB Junior Assistant Typing Test Result (FlashMind):\n• Net Speed: ${metrics.netWpm} WPM (Gross: ${metrics.grossWpm} WPM)\n• Accuracy: ${metrics.accuracy}%\n• Keystrokes: ${metrics.totalTypedChars} chars (${metrics.cpm} CPM)\n• Status: ${statusText}\n\nPractice the 35 WPM JKSSB Typing Test free: https://jkssb-mcq-quiz.ai.studio/jkssb-typing-test`;
     const url = `https://t.me/share/url?url=${encodeURIComponent(
       'https://jkssb-mcq-quiz.ai.studio/jkssb-typing-test'
     )}&text=${encodeURIComponent(shareMsg)}`;
@@ -254,32 +241,31 @@ export const TypingSpeedTest: React.FC<TypingSpeedTestProps> = ({ isDarkMode = f
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
-      {/* Hero Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 border border-indigo-500/30 p-5 sm:p-6 text-white shadow-xl">
-        <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-          <div className="space-y-1.5 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold">
-              <Keyboard className="w-3.5 h-3.5 text-emerald-400" />
+    <div className="container-layout space-y-5">
+      {/* Control Header */}
+      <div className="ui-card space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1 max-w-2xl">
+            <div className="text-xs font-semibold text-[#1D4ED8] flex items-center gap-1.5">
+              <Keyboard className="w-3.5 h-3.5" aria-hidden="true" />
               <span>JKSSB Junior Assistant Stage-1 Skill Test Simulator</span>
             </div>
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-white">
-              Official 35 WPM Typing Speed Test (90% Accuracy Standard)
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Qualify the mandatory JKSSB Junior Assistant &amp; Computer Operator skill test. Practice on official Secretariat, Reorganisation Act, and PFMS passages with live <span className="text-emerald-400 font-semibold">35 WPM &amp; 90% accuracy</span> telemetry.
+            <h2 className="text-lg sm:text-xl font-bold text-[#0F172A] tracking-tight m-0">
+              35 WPM Typing Speed &amp; 90% Accuracy Drill
+            </h2>
+            <p className="text-xs sm:text-sm text-[#475569] leading-relaxed m-0">
+              Practice on Secretariat orders, Reorganisation Act, and PFMS passages with live WPM, accuracy, and skill-mark telemetry.
             </p>
           </div>
 
-          {/* Personal Best & Reset */}
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <div className="px-3.5 py-2 rounded-2xl bg-white/5 border border-white/10 text-xs flex items-center gap-2">
-              <Trophy className="w-4 h-4 text-amber-400" />
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <div className="px-3.5 py-2 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-xs flex items-center gap-2">
+              <Trophy className="w-4 h-4 text-[#B45309]" aria-hidden="true" />
               <div>
-                <span className="text-[10px] text-slate-400 block uppercase font-bold">
+                <span className="text-[11px] text-[#475569] block font-medium">
                   Personal Best (≥90% Acc)
                 </span>
-                <span className="font-mono font-black text-amber-300 text-sm">
+                <span className="font-mono font-bold tabular-nums text-[#0F172A] text-sm">
                   {bestWpm > 0 ? `${bestWpm} WPM` : 'Not set yet'}
                 </span>
               </div>
@@ -288,23 +274,23 @@ export const TypingSpeedTest: React.FC<TypingSpeedTestProps> = ({ isDarkMode = f
             <button
               type="button"
               onClick={() => handleReset()}
-              className="px-4 py-2.5 rounded-2xl bg-indigo-500 hover:bg-indigo-400 text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-lg shadow-indigo-500/25 transition cursor-pointer"
+              className="btn-primary text-xs py-2.5 px-4"
             >
-              <RotateCcw className="w-4 h-4" />
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Restart Test</span>
             </button>
           </div>
         </div>
 
         {/* Passage Selector & Duration Controls */}
-        <div className="mt-4 pt-3.5 border-t border-white/10 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          {/* Passage Dropdown */}
+        <div className="pt-3.5 border-t border-[#E2E8F0] flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex items-center gap-2 w-full lg:w-auto lg:flex-1 min-w-0">
-            <FileText className="w-4 h-4 text-indigo-400 shrink-0" />
+            <FileText className="w-4 h-4 text-[#1D4ED8] shrink-0" aria-hidden="true" />
             <select
+              aria-label="Select typing passage"
               value={selectedPassageId}
               onChange={(e) => handleReset(durationSeconds, e.target.value)}
-              className="w-full min-w-0 truncate bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-indigo-400 cursor-pointer"
+              className="w-full min-w-0 truncate bg-[#F8FAFC] border border-[#CBD5E1] rounded-lg px-3 py-2 text-xs font-semibold text-[#0F172A] focus:outline-none focus:border-[#1D4ED8] cursor-pointer"
             >
               {OFFICIAL_PASSAGES.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -314,17 +300,16 @@ export const TypingSpeedTest: React.FC<TypingSpeedTestProps> = ({ isDarkMode = f
             </select>
           </div>
 
-          {/* Duration & Strict Backspace Toggle */}
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             {DURATION_OPTIONS.map((opt) => (
               <button
                 key={opt.seconds}
                 type="button"
                 onClick={() => handleReset(opt.seconds, selectedPassageId)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer border ${
                   durationSeconds === opt.seconds
-                    ? 'bg-emerald-500 text-slate-950 shadow-sm'
-                    : 'bg-slate-900 text-slate-300 border border-slate-700 hover:text-white'
+                    ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
+                    : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:text-[#0F172A]'
                 }`}
               >
                 {opt.label}
@@ -334,155 +319,136 @@ export const TypingSpeedTest: React.FC<TypingSpeedTestProps> = ({ isDarkMode = f
             <button
               type="button"
               onClick={() => setStrictNoBackspace((prev) => !prev)}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold border inline-flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold border inline-flex items-center gap-1.5 whitespace-nowrap transition cursor-pointer ${
                 strictNoBackspace
-                  ? 'bg-rose-500/20 text-rose-300 border-rose-500/40'
-                  : 'bg-slate-900 text-slate-400 border-slate-700 hover:text-white'
+                  ? 'bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]'
+                  : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:text-[#0F172A]'
               }`}
               title="Lock Backspace key for strict accuracy training"
             >
-              {strictNoBackspace ? <Lock className="w-3.5 h-3.5 shrink-0" /> : <Unlock className="w-3.5 h-3.5 shrink-0" />}
+              {strictNoBackspace ? (
+                <Lock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              ) : (
+                <Unlock className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              )}
               <span>Backspace: {strictNoBackspace ? 'Locked' : 'Allowed'}</span>
             </button>
           </div>
         </div>
       </div>
 
-      {/* Live Telemetry Strip: Net WPM, Accuracy %, Timer, Errors & Qualification Status */}
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
-        {/* Net WPM (Target: 35+) */}
-        <div
-          className={`p-3.5 rounded-2xl border text-center ${
-            isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-sm'
-          }`}
-        >
-          <span className="text-[11px] font-bold text-slate-500 uppercase block">
-            Net Speed (Target ≥35)
+      {/* Live Telemetry Strip */}
+      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] text-center">
+          <span className="text-[11px] font-semibold text-[#475569] uppercase tracking-wider block">
+            Net Speed (≥35)
           </span>
           <div
-            className={`text-2xl sm:text-3xl font-black font-mono mt-0.5 ${
+            className={`text-2xl font-extrabold font-mono tabular-nums mt-0.5 ${
               metrics.netWpm >= 35
-                ? 'text-emerald-500'
+                ? 'text-[#15803D]'
                 : metrics.netWpm >= 28
-                ? 'text-amber-500'
-                : 'text-indigo-500'
+                ? 'text-[#B45309]'
+                : 'text-[#1D4ED8]'
             }`}
           >
-            {metrics.netWpm} <span className="text-xs font-bold">WPM</span>
+            {metrics.netWpm} <span className="text-xs font-semibold">WPM</span>
           </div>
-          <span className="text-[10px] text-slate-400 font-mono">Gross: {metrics.grossWpm} WPM</span>
+          <span className="text-[11px] text-[#475569] font-mono tabular-nums">
+            Gross: {metrics.grossWpm} WPM
+          </span>
         </div>
 
-        {/* Accuracy % (Target: 90%+) */}
-        <div
-          className={`p-3.5 rounded-2xl border text-center ${
-            isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-sm'
-          }`}
-        >
-          <span className="text-[11px] font-bold text-slate-500 uppercase block">
-            Accuracy (Target ≥90%)
+        <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] text-center">
+          <span className="text-[11px] font-semibold text-[#475569] uppercase tracking-wider block">
+            Accuracy (≥90%)
           </span>
           <div
-            className={`text-2xl sm:text-3xl font-black font-mono mt-0.5 ${
-              metrics.accuracy >= 90 ? 'text-emerald-500' : 'text-rose-500'
+            className={`text-2xl font-extrabold font-mono tabular-nums mt-0.5 ${
+              metrics.accuracy >= 90 ? 'text-[#15803D]' : 'text-[#B91C1C]'
             }`}
           >
             {metrics.accuracy}%
           </div>
-          <span className="text-[10px] text-slate-400 font-mono">
-            {metrics.errorChars} Errors • {backspaceCount} Backspaces
+          <span className="text-[11px] text-[#475569] font-mono tabular-nums">
+            {metrics.errorChars} Errors · {backspaceCount} Backspaces
           </span>
         </div>
 
-        {/* Countdown Timer */}
-        <div
-          className={`p-3.5 rounded-2xl border text-center ${
-            isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-sm'
-          }`}
-        >
-          <span className="text-[11px] font-bold text-slate-500 uppercase block">Time Remaining</span>
+        <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] text-center">
+          <span className="text-[11px] font-semibold text-[#475569] uppercase tracking-wider block">
+            Time Remaining
+          </span>
           <div
-            className={`text-2xl sm:text-3xl font-black font-mono mt-0.5 ${
-              timeLeft <= 15 && isRunning ? 'text-rose-500 animate-pulse' : 'text-amber-500'
+            className={`text-2xl font-extrabold font-mono tabular-nums mt-0.5 ${
+              timeLeft <= 15 && isRunning ? 'text-[#B91C1C]' : 'text-[#0F172A]'
             }`}
           >
             {formatTime(timeLeft)}
           </div>
-          <span className="text-[10px] text-slate-400">
-            {isRunning ? 'Timer Running...' : isFinished ? 'Time Up!' : 'Starts on 1st keystroke'}
+          <span className="text-[11px] text-[#475569]">
+            {isRunning ? 'Running' : isFinished ? 'Completed' : 'Starts on 1st key'}
           </span>
         </div>
 
-        {/* Keystrokes & CPM */}
-        <div
-          className={`p-3.5 rounded-2xl border text-center ${
-            isDarkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-sm'
-          }`}
-        >
-          <span className="text-[11px] font-bold text-slate-500 uppercase block">Keystrokes</span>
-          <div className="text-2xl sm:text-3xl font-black font-mono mt-0.5 text-sky-500">
+        <div className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] text-center">
+          <span className="text-[11px] font-semibold text-[#475569] uppercase tracking-wider block">
+            Keystrokes
+          </span>
+          <div className="text-2xl font-extrabold font-mono tabular-nums mt-0.5 text-[#1D4ED8]">
             {metrics.totalTypedChars}
           </div>
-          <span className="text-[10px] text-slate-400 font-mono">{metrics.cpm} Keystrokes/min</span>
+          <span className="text-[11px] text-[#475569] font-mono tabular-nums">
+            {metrics.cpm} chars/min
+          </span>
         </div>
 
-        {/* Live JKSSB Qualification Indicator */}
         <div
-          className={`col-span-2 sm:col-span-1 p-3.5 rounded-2xl border text-center flex flex-col justify-center ${
+          className={`col-span-2 sm:col-span-1 p-3.5 rounded-xl border text-center flex flex-col justify-center ${
             metrics.isQualified
-              ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-600 dark:text-emerald-300'
-              : isDarkMode
-              ? 'bg-slate-900 border-slate-800 text-slate-400'
-              : 'bg-slate-100 border-slate-200 text-slate-600'
+              ? 'bg-[#F0FDF4] border-[#BBF7D0] text-[#14532D]'
+              : 'bg-[#F8FAFC] border-[#E2E8F0] text-[#475569]'
           }`}
         >
-          <span className="text-[10px] font-extrabold uppercase tracking-wider block">
+          <span className="text-[11px] font-semibold uppercase tracking-wider block">
             JKSSB Standard
           </span>
-          <span className="text-xs sm:text-sm font-black mt-0.5 block">
-            {metrics.isQualified ? '✅ QUALIFYING PACE' : '🎯 Need 35 WPM / 90%'}
+          <span className="text-xs sm:text-sm font-bold mt-0.5 block">
+            {metrics.isQualified ? 'Qualifying Pace' : 'Target: 35 WPM / 90%'}
           </span>
-          <span className="text-[10px] font-mono mt-0.5 block">
-            Est. Skill Score: {metrics.estimatedSkillMarks} / 20
+          <span className="text-[11px] font-mono tabular-nums mt-0.5 block">
+            Est. Marks: {metrics.estimatedSkillMarks} / 20
           </span>
         </div>
       </div>
 
       {/* Main Typing Arena */}
-      <div
-        className={`rounded-3xl border p-5 sm:p-6 space-y-4 shadow-sm ${
-          isDarkMode ? 'bg-slate-900 border-slate-800 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
-        }`}
-      >
-        {/* Reference Passage Display with Character-by-Character Highlighting */}
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between text-xs text-slate-500">
-            <span className="font-bold">
-              Official Passage: <strong className="text-indigo-500">{activePassage.title}</strong>
+      <div className="ui-card space-y-4">
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569]">
+            <span className="font-semibold text-[#0F172A]">
+              {activePassage.title}
             </span>
-            <span className="font-mono text-[11px]">
-              绿色 = Correct • 红色 = Typo • Blue Cursor = Next Key
+            <span className="font-mono text-[11px] text-[#475569]">
+              Green = Correct · Red = Typo · Blue = Current Cursor
             </span>
           </div>
 
           <div
             onClick={() => textareaRef.current?.focus()}
-            className={`p-4 sm:p-5 rounded-2xl border font-mono text-sm sm:text-base leading-relaxed max-h-[210px] overflow-y-auto select-none cursor-text ${
-              isDarkMode ? 'bg-slate-950 border-slate-800' : 'bg-slate-50 border-slate-200'
-            }`}
+            className="p-4 sm:p-5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] font-mono text-sm sm:text-base leading-[1.7] max-h-[220px] overflow-y-auto select-none cursor-text"
           >
             {targetText.slice(0, Math.max(420, typedText.length + 220)).split('').map((char, idx) => {
-              let charStyle = isDarkMode ? 'text-slate-400' : 'text-slate-600';
+              let charStyle = 'text-[#475569]';
 
               if (idx < typedText.length) {
                 if (typedText[idx] === char) {
-                  charStyle = 'text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 font-bold';
+                  charStyle = 'text-[#15803D] bg-[#DCFCE7] font-semibold';
                 } else {
-                  charStyle = 'text-white bg-rose-600 rounded px-0.5 font-bold';
+                  charStyle = 'text-[#FFFFFF] bg-[#B91C1C] rounded px-0.5 font-semibold';
                 }
               } else if (idx === typedText.length) {
-                charStyle =
-                  'bg-indigo-600 text-white rounded px-0.5 font-bold underline decoration-2 animate-pulse';
+                charStyle = 'bg-[#1D4ED8] text-[#FFFFFF] rounded px-0.5 font-semibold underline decoration-2';
               }
 
               return (
@@ -494,8 +460,7 @@ export const TypingSpeedTest: React.FC<TypingSpeedTestProps> = ({ isDarkMode = f
           </div>
         </div>
 
-        {/* Typing Input Box */}
-        <div className="space-y-2">
+        <div>
           <textarea
             ref={textareaRef}
             rows={4}
@@ -507,47 +472,47 @@ export const TypingSpeedTest: React.FC<TypingSpeedTestProps> = ({ isDarkMode = f
             autoCapitalize="off"
             autoComplete="off"
             autoCorrect="off"
-            placeholder="Click here and start typing the official passage above... (The timer starts automatically on your first keystroke)"
-            className={`w-full rounded-2xl border p-4 font-mono text-sm sm:text-base leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500 transition ${
-              isDarkMode
-                ? 'bg-slate-950 border-slate-700 text-white placeholder:text-slate-500'
-                : 'bg-white border-slate-300 text-slate-900 placeholder:text-slate-400'
-            }`}
+            placeholder="Click here and start typing the passage above. The countdown begins on your first keystroke."
+            className="w-full rounded-xl border border-[#CBD5E1] bg-[#FFFFFF] p-4 font-mono text-sm sm:text-base leading-relaxed text-[#0F172A] placeholder:text-[#94A3B8] focus:outline-none focus:border-[#1D4ED8] transition"
           />
         </div>
 
         {/* End-of-Test Official JKSSB Qualification Scorecard */}
         {isFinished && (
-          <div className="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 border border-indigo-500/40 text-white space-y-4 shadow-xl">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-3">
+          <div
+            className={`p-5 rounded-xl border space-y-4 ${
+              metrics.isQualified
+                ? 'bg-[#F0FDF4] border-[#BBF7D0]'
+                : 'bg-[#FFFBEB] border-[#FDE68A]'
+            }`}
+          >
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#E2E8F0] pb-3">
               <div className="flex items-center gap-3">
                 <div
-                  className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${
+                  className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
                     metrics.isQualified
-                      ? 'bg-emerald-500 text-slate-950'
-                      : 'bg-amber-500 text-slate-950'
+                      ? 'bg-[#15803D] text-white'
+                      : 'bg-[#B45309] text-white'
                   }`}
                 >
                   {metrics.isQualified ? (
-                    <CheckCircle2 className="w-7 h-7" />
+                    <CheckCircle2 className="w-5 h-5" aria-hidden="true" />
                   ) : (
-                    <AlertTriangle className="w-7 h-7" />
+                    <AlertTriangle className="w-5 h-5" aria-hidden="true" />
                   )}
                 </div>
                 <div>
                   <span
-                    className={`text-[11px] font-black uppercase tracking-wider px-2 py-0.5 rounded ${
-                      metrics.isQualified
-                        ? 'bg-emerald-500/20 text-emerald-300'
-                        : 'bg-amber-500/20 text-amber-300'
+                    className={`text-xs font-bold uppercase tracking-wider block ${
+                      metrics.isQualified ? 'text-[#15803D]' : 'text-[#B45309]'
                     }`}
                   >
                     {metrics.isQualified
-                      ? 'QUALIFIED — Meets JKSSB 35 WPM & 90% Accuracy Norms'
-                      : 'NOT QUALIFIED YET — Target 35+ WPM & 90%+ Accuracy'}
+                      ? 'Qualified — Meets JKSSB 35 WPM & 90% Accuracy Norms'
+                      : 'Not Qualified Yet — Target 35+ WPM & 90%+ Accuracy'}
                   </span>
-                  <h3 className="text-lg sm:text-xl font-black mt-1">
-                    Net Speed: {metrics.netWpm} WPM • Accuracy: {metrics.accuracy}%
+                  <h3 className="text-base sm:text-lg font-bold text-[#0F172A] font-mono tabular-nums mt-0.5 m-0">
+                    Net Speed: {metrics.netWpm} WPM · Accuracy: {metrics.accuracy}%
                   </h3>
                 </div>
               </div>
@@ -556,38 +521,44 @@ export const TypingSpeedTest: React.FC<TypingSpeedTestProps> = ({ isDarkMode = f
                 <button
                   type="button"
                   onClick={() => handleReset()}
-                  className="px-4 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-extrabold text-xs flex items-center gap-1.5 cursor-pointer"
+                  className="btn-primary text-xs py-2 px-3.5"
                 >
-                  <RotateCcw className="w-3.5 h-3.5" />
+                  <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Try Again</span>
                 </button>
                 <button
                   type="button"
                   onClick={handleShareScorecard}
-                  className="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 cursor-pointer"
+                  className="btn-ghost text-xs py-2 px-3.5 bg-[#FFFFFF]"
                 >
-                  <Share2 className="w-3.5 h-3.5" />
+                  <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Share Result</span>
                 </button>
               </div>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs">
-              <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-                <span className="text-slate-400 block">Gross Speed</span>
-                <span className="text-base font-black font-mono text-white">{metrics.grossWpm} WPM</span>
+              <div className="p-3 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0]">
+                <span className="text-[#475569] block">Gross Speed</span>
+                <span className="text-base font-bold font-mono tabular-nums text-[#0F172A]">
+                  {metrics.grossWpm} WPM
+                </span>
               </div>
-              <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-                <span className="text-slate-400 block">Character Errors</span>
-                <span className="text-base font-black font-mono text-rose-400">{metrics.errorChars}</span>
+              <div className="p-3 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0]">
+                <span className="text-[#475569] block">Character Errors</span>
+                <span className="text-base font-bold font-mono tabular-nums text-[#B91C1C]">
+                  {metrics.errorChars}
+                </span>
               </div>
-              <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-                <span className="text-slate-400 block">Backspaces Used</span>
-                <span className="text-base font-black font-mono text-amber-300">{backspaceCount}</span>
+              <div className="p-3 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0]">
+                <span className="text-[#475569] block">Backspaces Used</span>
+                <span className="text-base font-bold font-mono tabular-nums text-[#B45309]">
+                  {backspaceCount}
+                </span>
               </div>
-              <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-                <span className="text-slate-400 block">Est. Skill Marks</span>
-                <span className="text-base font-black font-mono text-emerald-400">
+              <div className="p-3 rounded-lg bg-[#FFFFFF] border border-[#E2E8F0]">
+                <span className="text-[#475569] block">Est. Skill Marks</span>
+                <span className="text-base font-bold font-mono tabular-nums text-[#15803D]">
                   {metrics.estimatedSkillMarks} / 20
                 </span>
               </div>
@@ -596,25 +567,23 @@ export const TypingSpeedTest: React.FC<TypingSpeedTestProps> = ({ isDarkMode = f
         )}
       </div>
 
-      {/* JKSSB Junior Assistant Typing Rules & Strategy Card */}
-      <div
-        className={`rounded-2xl border p-4 sm:p-5 text-xs space-y-2 ${
-          isDarkMode ? 'bg-slate-900/80 border-slate-800 text-slate-300' : 'bg-slate-100/90 border-slate-200 text-slate-700'
-        }`}
-      >
-        <div className="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
-          <Sparkles className="w-4 h-4 text-indigo-500" />
-          <span>Official JKSSB Junior Assistant Skill Test Evaluation Rules:</span>
+      {/* Evaluation Rules */}
+      <div className="ui-card-muted text-xs space-y-2">
+        <div className="font-bold text-[#0F172A] flex items-center gap-1.5">
+          <Info className="w-4 h-4 text-[#1D4ED8]" aria-hidden="true" />
+          <span>Official JKSSB Junior Assistant Skill Test Evaluation Rules</span>
         </div>
-        <ul className="list-disc list-inside space-y-1 text-[11px] sm:text-xs text-slate-600 dark:text-slate-400">
+        <ul className="list-disc list-inside space-y-1 text-[#475569] m-0">
           <li>
-            <strong>Minimum Qualifying Threshold:</strong> Candidates must achieve at least <strong>35 Words Per Minute (WPM)</strong> net speed with a minimum of <strong>90% accuracy</strong>; candidates falling below either threshold are declared disqualified.
+            <strong className="text-[#0F172A]">Minimum Qualifying Threshold:</strong> At least{' '}
+            <strong className="text-[#0F172A]">35 Words Per Minute (WPM)</strong> net speed with{' '}
+            <strong className="text-[#0F172A]">90% accuracy</strong>; candidates below either threshold are disqualified.
           </li>
           <li>
-            <strong>5-Keystroke Word Standard:</strong> Every 5 keystrokes (including spaces and punctuation) count as 1 standard word.
+            <strong className="text-[#0F172A]">5-Keystroke Word Standard:</strong> Every 5 keystrokes (including spaces and punctuation) count as 1 standard word.
           </li>
           <li>
-            <strong>20-Mark Weightage Formula:</strong> In the 100-mark Junior Assistant selection criteria (80 Marks Written CBT + 20 Marks Typing Test), marks out of 20 are awarded proportionally to your qualified net speed.
+            <strong className="text-[#0F172A]">20-Mark Weightage:</strong> In the 100-mark Junior Assistant selection scheme (80 Written CBT + 20 Typing Test), skill marks out of 20 scale proportionally with your qualified speed.
           </li>
         </ul>
       </div>

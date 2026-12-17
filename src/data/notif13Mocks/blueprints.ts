@@ -1,4 +1,4 @@
-export type Notif13AnnexureCode = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
+export type Notif13AnnexureCode = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'SA';
 
 export interface Notif13SectionMeta {
   name: string;
@@ -13,6 +13,7 @@ export interface Notif13ExamBlueprint {
   shortTitle: string;
   department: string;
   itemNumbers: string;
+  statusNote?: string;
   officialMarks: number;
   officialDurationMins: number;
   mockQuestionCount: number;
@@ -36,43 +37,44 @@ export const NOTIF_13_EXAMS: Notif13ExamBlueprint[] = [
     shortTitle: 'AHTO (Handicrafts & Handlooms)',
     department: 'Industries & Commerce',
     itemNumbers: 'Item Nos. 300, 301 & 302',
+    statusNote: 'Tentative — Expected on upcoming JKSSB academic calendar (Official Syllabus Issued)',
     officialMarks: 120,
     officialDurationMins: 120,
     mockQuestionCount: 120,
     mockDurationMins: 120,
     negativeMark: 0.25,
     summary:
-      'Full 120-question CBT exam matching the exact official sectional weightage: 24 GK (J&K UT), 24 English, 24 Reasoning, 18 Quantitative Aptitude, and 30 Computers.',
+      'Full 120-question OMR/CBT exam matching the exact official weightage: 30 Computers, 24 General Awareness (J&K UT), 24 English, 24 Reasoning (incl. Non-Verbal), and 18 Quantitative Aptitude.',
     sections: [
       {
-        name: 'General Awareness (UT of J&K Special)',
+        name: 'Basic Knowledge of Computers',
+        marks: 30,
+        topics:
+          'Hardware, Software, MS Office (Word, Excel, PowerPoint), Internet & Email, Cyber Security, and J&K e-Governance initiatives.',
+      },
+      {
+        name: 'General Awareness with Special Reference to UT of J&K',
         marks: 24,
         topics:
-          'Current Events, Indian Polity & Constitution, Freedom Movement, Rivers/Lakes/Climate, Tax & GST, J&K History/Geography/Reorganisation Act 2019, MGNREGA/PMAY/SBM & Panchayati Raj.',
+          'J&K History, Geography, Culture, Economy, J&K Reorganisation Act 2019, Flora & Fauna, Tourism, and Current Affairs (National & UT).',
       },
       {
         name: 'General English & Comprehension',
         marks: 24,
         topics:
-          'Tenses, Narration, Modals, Articles, Reading Comprehension, Clauses, Synonyms/Antonyms, Jumbled Sentences, Idioms, Prepositions, Voice, Error Spotting.',
+          'Tenses, Articles, Prepositions, Active/Passive Voice, Synonyms/Antonyms, Idioms & Phrases, Reading Comprehension, and Sentence Correction.',
       },
       {
         name: 'General Intelligence & Reasoning',
         marks: 24,
         topics:
-          'Number/Letter/Semantic Series, Analogy, Classification, Statements & Conclusions, Venn Diagrams, Space Visualization, Pattern Folding, Speed/Distance/Time.',
+          'Analogies, Number/Letter Series, Coding-Decoding, Blood Relations, Venn Diagrams, Direction Sense, and Non-Verbal Reasoning.',
       },
       {
         name: 'Quantitative Aptitude',
         marks: 18,
         topics:
-          'Profit & Loss, Discount, Partnership, Mixture & Alligation, Time & Work, Percentage, Ratio, Interest, Algebra, Geometry, 3D Mensuration, Trigonometry, Charts.',
-      },
-      {
-        name: 'Basic Knowledge of Computers',
-        marks: 30,
-        topics:
-          'Computer Fundamentals, Hardware & Software, Open-Source Tech, I/O Devices, MS Word/Excel/Access/PowerPoint/PDF, Internet & Email, Virus/Anti-Virus, IT in Governance.',
+          'Percentage, Average, Ratio & Proportion, Time & Work, Time & Distance, Profit & Loss, Simple/Compound Interest, and Basic Mensuration.',
       },
     ],
   },
@@ -338,6 +340,48 @@ export const NOTIF_13_EXAMS: Notif13ExamBlueprint[] = [
         name: 'Automotive Interiors & Upholstery Maintenance',
         topics:
           'Seat contour measuring, Stretch allowance, Door trim, Headliner/Roof lining, Headrest/Armrest/Boot covers, Seam failure, Foam collapse, Fabric/Vinyl/Leather patch repair & Machine maintenance.',
+      },
+    ],
+  },
+  {
+    annexure: 'SA',
+    examKey: 'notif13-stock-assistant',
+    postTitle: 'Stock Assistant (Animal / Sheep Husbandry & Fisheries)',
+    shortTitle: 'Stock Assistant (120Q CBT)',
+    department: 'Animal & Sheep Husbandry',
+    itemNumbers: 'Advt No. 13/2025 & District/Divisional Cadres',
+    statusNote: 'Tentative — Scheduled on upcoming JKSSB written test calendar (Matric / 10+2 Science Level)',
+    officialMarks: 120,
+    officialDurationMins: 120,
+    mockQuestionCount: 120,
+    mockDurationMins: 120,
+    negativeMark: 0.25,
+    summary:
+      'Complete 120-question OMR/CBT simulation for Matric/10+2 Science candidates: 50 General Awareness & Science, 30 Basic English, 20 Basic Mathematics, and 20 Basic Reasoning.',
+    sections: [
+      {
+        name: 'General Awareness & Science',
+        marks: 50,
+        topics:
+          'History & Geography of India & J&K, J&K Culture & Heritage, Basic General Science (Physics, Chemistry, Biology up to Matric level), Environment & Ecology, and Current Affairs.',
+      },
+      {
+        name: 'Basic English',
+        marks: 30,
+        topics:
+          'Articles, Tenses, Prepositions, Verbs, Synonyms & Antonyms, Sentence Completion, Spellings, and Idioms.',
+      },
+      {
+        name: 'Basic Mathematics',
+        marks: 20,
+        topics:
+          'Percentage, Average, Ratio & Proportion, Time & Work, Speed & Distance, Age problems, LCM & HCF, and Mensuration.',
+      },
+      {
+        name: 'Basic Reasoning',
+        marks: 20,
+        topics:
+          'Number & Alphabet Series, Analogies, Coding-Decoding, Venn Diagrams, Direction Sense, and Blood Relations.',
       },
     ],
   },

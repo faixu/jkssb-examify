@@ -4,16 +4,11 @@ import {
   CheckCircle2,
   XCircle,
   MinusCircle,
-  Trophy,
-  Percent,
-  Target,
-  AlertTriangle,
   Share2,
   RotateCcw,
-  Sparkles,
   ClipboardCheck,
   ShieldCheck,
-  HelpCircle,
+  Info,
 } from 'lucide-react';
 
 interface NegativeMarkingCalculatorProps {
@@ -44,16 +39,16 @@ const EXAM_PRESETS: ExamPreset[] = [
   },
   {
     id: 'jkpsi',
-    name: 'JKPSI (Sub-Inspector - Home Dept)',
+    name: 'JKPSI (Sub-Inspector)',
     badge: '200 Marks (-0.50)',
     totalQuestions: 100,
     marksPerCorrect: 2,
     negativePerWrong: 0.5,
-    description: 'Official Notification 02 of 2024 pattern: 100 Questions for 200 Marks (+2.00 for correct, -0.50 for each wrong answer).',
+    description: 'Official Notification 02 of 2024 pattern: 100 Questions for 200 Marks (+2.00 correct, -0.50 wrong).',
   },
   {
     id: 'jr-assistant',
-    name: 'JKSSB Junior Assistant (Written CBT)',
+    name: 'Junior Assistant (Written CBT)',
     badge: '80 Marks (-0.25)',
     totalQuestions: 80,
     marksPerCorrect: 1,
@@ -62,8 +57,8 @@ const EXAM_PRESETS: ExamPreset[] = [
   },
   {
     id: 'forester-vlw',
-    name: 'JKSSB Forester / Panchayat Sec (VLW)',
-    badge: '100/120 Marks (-0.25)',
+    name: 'Forester / Panchayat Sec (VLW)',
+    badge: '100 Marks (-0.25)',
     totalQuestions: 100,
     marksPerCorrect: 1,
     negativePerWrong: 0.25,
@@ -82,15 +77,13 @@ const CATEGORY_CUTOFF_BANDS: CategoryCutoffBand[] = [
   { category: 'Open Merit', code: 'OM', minPct: 74, maxPct: 79 },
   { category: 'Resident of Backward Area', code: 'RBA', minPct: 69, maxPct: 74 },
   { category: 'Economically Weaker Section', code: 'EWS', minPct: 67, maxPct: 72 },
-  { category: 'Other Backward Classes / ALC-IB', code: 'OBC / ALC', minPct: 65, maxPct: 70 },
+  { category: 'OBC / ALC-IB', code: 'OBC / ALC', minPct: 65, maxPct: 70 },
   { category: 'Scheduled Caste', code: 'SC', minPct: 63, maxPct: 68 },
   { category: 'Scheduled Tribe', code: 'ST', minPct: 60, maxPct: 66 },
 ];
 
 export const NegativeMarkingCalculator: React.FC<NegativeMarkingCalculatorProps> = ({
-  isDarkMode = false,
   onNavigateToMock,
-  onNavigateToQuiz,
 }) => {
   const [selectedPresetId, setSelectedPresetId] = useState<string>('faa-patwari');
   const [totalQuestions, setTotalQuestions] = useState<number>(120);
@@ -107,7 +100,6 @@ export const NegativeMarkingCalculator: React.FC<NegativeMarkingCalculatorProps>
     setMarksPerCorrect(preset.marksPerCorrect);
     setNegativePerWrong(preset.negativePerWrong);
 
-    // Scale current correct/wrong proportionally so values stay valid
     const defaultCorrect = Math.round(preset.totalQuestions * 0.72);
     const defaultWrong = Math.round(preset.totalQuestions * 0.13);
     setCorrectCount(defaultCorrect);
@@ -144,7 +136,6 @@ export const NegativeMarkingCalculator: React.FC<NegativeMarkingCalculatorProps>
     handleSelectPreset(preset);
   };
 
-  // Calculations
   const attemptedCount = correctCount + wrongCount;
   const unattemptedCount = Math.max(0, totalQuestions - attemptedCount);
   const maxMarks = Number((totalQuestions * marksPerCorrect).toFixed(2));
@@ -156,7 +147,6 @@ export const NegativeMarkingCalculator: React.FC<NegativeMarkingCalculatorProps>
   const accuracyRate =
     attemptedCount > 0 ? Number(((correctCount / attemptedCount) * 100).toFixed(1)) : 0;
 
-  // Cutoff comparison for selected category
   const activeCutoffBand = useMemo(() => {
     return (
       CATEGORY_CUTOFF_BANDS.find((c) => c.code === selectedCategoryCode) ||
@@ -170,29 +160,29 @@ export const NegativeMarkingCalculator: React.FC<NegativeMarkingCalculatorProps>
   const cutoffVerdict = useMemo(() => {
     if (netPercentage >= activeCutoffBand.minPct) {
       return {
-        status: 'SAFE ZONE (High Selection Probability)',
-        color: 'text-emerald-400 bg-emerald-500/15 border-emerald-500/40',
+        status: 'Safe Zone (High Selection Probability)',
+        boxClass: 'text-[#14532D] bg-[#F0FDF4] border-[#BBF7D0]',
         message: `Your net score of ${netFinalScore}/${maxMarks} (${netPercentage}%) meets or exceeds the expected ${activeCutoffBand.code} safe cutoff range (${safeMinScore}–${safeMaxScore}).`,
       };
     }
     if (netPercentage >= activeCutoffBand.minPct - 6) {
       return {
-        status: 'BORDERLINE / TIE-BREAKER ZONE',
-        color: 'text-amber-300 bg-amber-500/15 border-amber-500/40',
+        status: 'Borderline / Tie-Breaker Zone',
+        boxClass: 'text-[#78350F] bg-[#FFFBEB] border-[#FDE68A]',
         message: `You are within ${(activeCutoffBand.minPct - netPercentage).toFixed(
           1
-        )}% of the expected ${activeCutoffBand.code} safe cutoff (${safeMinScore}–${safeMaxScore}). Reducing 6–8 negative errors will push you into the safe list!`,
+        )}% of the expected ${activeCutoffBand.code} safe cutoff (${safeMinScore}–${safeMaxScore}). Cutting 6–8 negative errors lifts you into the safe band.`,
       };
     }
     return {
-      status: 'NEEDS REVISION (Below Expected Cutoff)',
-      color: 'text-rose-300 bg-rose-500/15 border-rose-500/40',
-      message: `Target at least ${safeMinScore}+ marks (${activeCutoffBand.minPct}%) for ${activeCutoffBand.code}. Focus on high-weightage J&K GK (30M) and reducing blind guesses.`,
+      status: 'Needs Revision (Below Expected Cutoff)',
+      boxClass: 'text-[#7F1D1D] bg-[#FEF2F2] border-[#FECACA]',
+      message: `Target at least ${safeMinScore}+ marks (${activeCutoffBand.minPct}%) for ${activeCutoffBand.code}. Focus on high-weightage J&K GK and avoiding blind guesses.`,
     };
   }, [activeCutoffBand, maxMarks, netFinalScore, netPercentage, safeMaxScore, safeMinScore]);
 
   const handleShareCalculation = () => {
-    const text = `🧮 JKSSB Negative Marking & Cutoff Calculation (FlashMind):\n• Total Questions: ${totalQuestions}\n• Attempted: ${attemptedCount} (✅ ${correctCount} Correct | ❌ ${wrongCount} Wrong)\n• Raw Marks: +${rawPositiveScore}\n• Negative Penalty (-${negativePerWrong}): -${negativeDeduction}\n🏆 Net Official Score: ${netFinalScore} / ${maxMarks} (${netPercentage}%)\n🎯 Accuracy: ${accuracyRate}% | Category (${selectedCategoryCode}): ${cutoffVerdict.status}\n\nCalculate your JKSSB score free: https://jkssb-mcq-quiz.ai.studio/jkssb-negative-marking-calculator`;
+    const text = `JKSSB Negative Marking & Cutoff Calculation (FlashMind):\n• Total Questions: ${totalQuestions}\n• Attempted: ${attemptedCount} (${correctCount} Correct | ${wrongCount} Wrong)\n• Raw Marks: +${rawPositiveScore}\n• Negative Penalty (-${negativePerWrong}): -${negativeDeduction}\n• Net Official Score: ${netFinalScore} / ${maxMarks} (${netPercentage}%)\n• Accuracy: ${accuracyRate}% | Category (${selectedCategoryCode}): ${cutoffVerdict.status}\n\nCalculate your JKSSB score free: https://jkssb-mcq-quiz.ai.studio/jkssb-negative-marking-calculator`;
     const url = `https://t.me/share/url?url=${encodeURIComponent(
       'https://jkssb-mcq-quiz.ai.studio/jkssb-negative-marking-calculator'
     )}&text=${encodeURIComponent(text)}`;
@@ -200,20 +190,20 @@ export const NegativeMarkingCalculator: React.FC<NegativeMarkingCalculatorProps>
   };
 
   return (
-    <div className="w-full max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-6">
-      {/* Hero Header */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-slate-900 border border-indigo-500/30 p-5 sm:p-6 text-white shadow-xl">
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-1.5 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 text-xs font-extrabold">
-              <Calculator className="w-3.5 h-3.5 text-indigo-400" />
+    <div className="container-layout space-y-6">
+      {/* Top Toolbar & Exam Presets */}
+      <div className="ui-card space-y-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div className="space-y-1 max-w-2xl">
+            <div className="text-xs font-semibold text-[#1D4ED8] flex items-center gap-1.5">
+              <Calculator className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Official JKSSB OMR &amp; CBT Score Utility</span>
             </div>
-            <h1 className="text-xl sm:text-2xl md:text-3xl font-black tracking-tight text-white">
-              JKSSB Negative Marking (-0.25) &amp; Cutoff Calculator
-            </h1>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Enter your Total Questions, Correct Answers, and Incorrect Attempts to instantly compute your raw marks, exact <span className="text-rose-300 font-semibold">-0.25 negative deduction</span>, net percentage, and category-wise safe cutoff standing.
+            <h2 className="text-lg sm:text-xl font-bold text-[#0F172A] tracking-tight m-0">
+              Calculate Raw Marks, −0.25 Penalty &amp; Category Cutoff
+            </h2>
+            <p className="text-xs sm:text-sm text-[#475569] leading-relaxed m-0">
+              Select your exam pattern and enter correct and wrong counts to compute your exact net score and J&amp;K category standing.
             </p>
           </div>
 
@@ -221,18 +211,18 @@ export const NegativeMarkingCalculator: React.FC<NegativeMarkingCalculatorProps>
             <button
               type="button"
               onClick={handleReset}
-              className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer"
+              className="btn-ghost text-xs py-2 px-3"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
+              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Reset</span>
             </button>
             {onNavigateToMock && (
               <button
                 type="button"
                 onClick={onNavigateToMock}
-                className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs flex items-center gap-1.5 shadow-lg shadow-emerald-500/25 transition cursor-pointer"
+                className="btn-primary text-xs py-2 px-3.5"
               >
-                <ClipboardCheck className="w-4 h-4" />
+                <ClipboardCheck className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Test in 120Q CBT Simulator</span>
               </button>
             )}
@@ -240,8 +230,8 @@ export const NegativeMarkingCalculator: React.FC<NegativeMarkingCalculatorProps>
         </div>
 
         {/* Exam Pattern Presets */}
-        <div className="mt-4 pt-3.5 border-t border-white/10 flex flex-wrap items-center gap-2">
-          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0 mr-1">
+        <div className="pt-3.5 border-t border-[#E2E8F0] flex flex-wrap items-center gap-2">
+          <span className="text-xs font-semibold text-[#475569] shrink-0 mr-1">
             Exam Pattern:
           </span>
           {EXAM_PRESETS.map((preset) => {
@@ -251,16 +241,16 @@ export const NegativeMarkingCalculator: React.FC<NegativeMarkingCalculatorProps>
                 key={preset.id}
                 type="button"
                 onClick={() => handleSelectPreset(preset)}
-                className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition cursor-pointer inline-flex items-center gap-1.5 border ${
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition cursor-pointer inline-flex items-center gap-2 border ${
                   isActive
-                    ? 'bg-white text-slate-950 border-white shadow-sm'
-                    : 'bg-slate-900/80 text-slate-300 border-slate-700 hover:border-indigo-400 hover:text-white'
+                    ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
+                    : 'bg-[#F8FAFC] text-[#0F172A] border-[#E2E8F0] hover:border-[#94A3B8]'
                 }`}
               >
                 <span>{preset.name}</span>
                 <span
-                  className={`text-[10px] font-mono px-1.5 py-0.5 rounded leading-none ${
-                    isActive ? 'bg-indigo-100 text-indigo-900' : 'bg-slate-800 text-slate-400'
+                  className={`text-[11px] font-mono tabular-nums ${
+                    isActive ? 'text-[#DBEAFE]' : 'text-[#475569]'
                   }`}
                 >
                   {preset.badge}
@@ -271,243 +261,239 @@ export const NegativeMarkingCalculator: React.FC<NegativeMarkingCalculatorProps>
         </div>
       </div>
 
-      {/* Main Calculator Grid: Left = Inputs & Sliders, Right = Live Net Score & Cutoff Predictor */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      {/* Main Calculator Grid: Left = Inputs & Sliders, Right = Live Scorecard */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Interactive Inputs (7 cols) */}
-        <div
-          className={`lg:col-span-7 rounded-3xl border p-5 sm:p-6 space-y-5 shadow-sm ${
-            isDarkMode ? 'bg-slate-900 border-slate-800 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
-          }`}
-        >
-          <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+        <div className="lg:col-span-7 ui-card space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
             <div>
-              <h2 className="text-base sm:text-lg font-extrabold">1. Enter Your Exam Attempts</h2>
-              <p className="text-xs text-slate-500">
-                Use the sliders or type exact numbers from your OMR response sheet
+              <h3 className="text-base font-bold text-[#0F172A] m-0">
+                1. Enter Your Exam Attempts
+              </h3>
+              <p className="text-xs text-[#475569] m-0 mt-0.5">
+                Use sliders or enter exact counts from your OMR response sheet
               </p>
             </div>
-            <span className="text-xs font-mono font-bold px-2.5 py-1 rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/20">
+            <span className="text-xs font-mono font-semibold tabular-nums text-[#1D4ED8]">
               Attempted: {attemptedCount} / {totalQuestions}
             </span>
           </div>
 
-          {/* Input 1: Total Questions & Marking Scheme */}
+          {/* Marking Scheme Configuration */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-            <div
-              className={`p-3 rounded-2xl border ${
-                isDarkMode ? 'bg-slate-800/60 border-slate-700' : 'bg-slate-50 border-slate-200'
-              }`}
-            >
-              <label className="text-[11px] font-bold text-slate-500 uppercase block mb-1">
+            <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+              <label
+                htmlFor="calc-total-questions"
+                className="text-[11px] font-semibold text-[#475569] uppercase tracking-wider block mb-1"
+              >
                 Total Questions
               </label>
               <input
+                id="calc-total-questions"
                 type="number"
                 min={10}
                 max={200}
                 value={totalQuestions}
-                onChange={(e) => handleTotalQuestionsChange( Number(e.target.value))}
-                className={`w-full text-lg font-black font-mono rounded-xl px-2.5 py-1 border focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
-                  isDarkMode
-                    ? 'bg-slate-900 border-slate-700 text-white'
-                    : 'bg-white border-slate-300 text-slate-900'
-                }`}
+                onChange={(e) => handleTotalQuestionsChange(Number(e.target.value))}
+                className="w-full text-base font-bold font-mono tabular-nums rounded-lg px-2.5 py-1.5 bg-[#FFFFFF] border border-[#CBD5E1] text-[#0F172A] focus:outline-none focus:border-[#1D4ED8]"
               />
             </div>
 
-            <div
-              className={`p-3 rounded-2xl border ${
-                isDarkMode ? 'bg-slate-800/60 border-slate-700' : 'bg-slate-50 border-slate-200'
-              }`}
-            >
-              <label className="text-[11px] font-bold text-slate-500 uppercase block mb-1">
+            <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+              <label
+                htmlFor="calc-marks-correct"
+                className="text-[11px] font-semibold text-[#475569] uppercase tracking-wider block mb-1"
+              >
                 Marks / Correct (+)
               </label>
               <select
+                id="calc-marks-correct"
                 value={marksPerCorrect}
                 onChange={(e) => setMarksPerCorrect(Number(e.target.value))}
-                className={`w-full text-sm font-black font-mono rounded-xl px-2.5 py-1.5 border focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
-                  isDarkMode
-                    ? 'bg-slate-900 border-slate-700 text-emerald-400'
-                    : 'bg-white border-slate-300 text-emerald-700'
-                }`}
+                className="w-full text-xs sm:text-sm font-semibold font-mono tabular-nums rounded-lg px-2.5 py-2 bg-[#FFFFFF] border border-[#CBD5E1] text-[#15803D] focus:outline-none focus:border-[#1D4ED8]"
               >
-                <option value={1}>+1.00 Mark (FAA / Patwari)</option>
-                <option value={2}>+2.00 Marks (JKPSI 200M / JKPSC)</option>
+                <option value={1}>+1.00 (FAA / Patwari)</option>
+                <option value={2}>+2.00 (JKPSI / JKPSC)</option>
                 <option value={1.25}>+1.25 Marks</option>
               </select>
             </div>
 
-            <div
-              className={`p-3 rounded-2xl border ${
-                isDarkMode ? 'bg-slate-800/60 border-slate-700' : 'bg-slate-50 border-slate-200'
-              }`}
-            >
-              <label className="text-[11px] font-bold text-slate-500 uppercase block mb-1">
+            <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+              <label
+                htmlFor="calc-negative-penalty"
+                className="text-[11px] font-semibold text-[#475569] uppercase tracking-wider block mb-1"
+              >
                 Negative Penalty (-)
               </label>
               <select
+                id="calc-negative-penalty"
                 value={negativePerWrong}
                 onChange={(e) => setNegativePerWrong(Number(e.target.value))}
-                className={`w-full text-sm font-black font-mono rounded-xl px-2.5 py-1.5 border focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
-                  isDarkMode
-                    ? 'bg-slate-900 border-slate-700 text-rose-400'
-                    : 'bg-white border-slate-300 text-rose-700'
-                }`}
+                className="w-full text-xs sm:text-sm font-semibold font-mono tabular-nums rounded-lg px-2.5 py-2 bg-[#FFFFFF] border border-[#CBD5E1] text-[#B91C1C] focus:outline-none focus:border-[#1D4ED8]"
               >
-                <option value={0.25}>-0.25 (1/4 Official JKSSB 1M)</option>
-                <option value={0.5}>-0.50 (1/4 Official JKPSI 2M)</option>
+                <option value={0.25}>-0.25 (1/4 JKSSB 1M)</option>
+                <option value={0.5}>-0.50 (1/4 JKPSI 2M)</option>
                 <option value={0.3125}>-0.3125 (1/4 of 1.25M)</option>
                 <option value={0.33}>-0.33 (1/3 Penalty)</option>
-                <option value={0}>0.00 (No Negative Marking)</option>
+                <option value={0}>0.00 (No Negative)</option>
               </select>
             </div>
           </div>
 
-          {/* Input 2: Correct Answers Slider + Box */}
-          <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-2.5">
+          {/* Correct Answers Slider + Number Input */}
+          <div className="p-4 rounded-xl bg-[#F0FDF4] border border-[#BBF7D0] space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-[#15803D] shrink-0" aria-hidden="true" />
                 <div>
-                  <span className="text-sm font-extrabold text-emerald-800 dark:text-emerald-300 block">
+                  <label
+                    htmlFor="calc-correct-count"
+                    className="text-sm font-bold text-[#14532D] block"
+                  >
                     Correct Answers
-                  </span>
-                  <span className="text-[11px] text-emerald-700/80 dark:text-emerald-400/80">
-                    Each adds +{marksPerCorrect} mark(s) = +{rawPositiveScore} Raw Score
+                  </label>
+                  <span className="text-xs text-[#15803D] tabular-nums">
+                    +{marksPerCorrect} per answer = +{rawPositiveScore} Raw Score
                   </span>
                 </div>
               </div>
               <input
+                id="calc-correct-count"
                 type="number"
                 min={0}
                 max={totalQuestions}
                 value={correctCount}
                 onChange={(e) => handleCorrectChange(Number(e.target.value))}
-                className="w-20 text-center text-lg font-black font-mono rounded-xl py-1 px-2 bg-white dark:bg-slate-900 border border-emerald-500/50 text-emerald-700 dark:text-emerald-300"
+                className="w-20 text-center text-base font-bold font-mono tabular-nums rounded-lg py-1 px-2 bg-[#FFFFFF] border border-[#86EFAC] text-[#14532D] focus:outline-none focus:border-[#15803D]"
               />
             </div>
             <input
               type="range"
+              aria-label="Correct answers slider"
               min={0}
               max={totalQuestions}
               value={correctCount}
               onChange={(e) => handleCorrectChange(Number(e.target.value))}
-              className="w-full accent-emerald-500 cursor-pointer"
+              className="w-full accent-[#15803D] cursor-pointer"
             />
           </div>
 
-          {/* Input 3: Incorrect Answers Slider + Box */}
-          <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 space-y-2.5">
+          {/* Incorrect Answers Slider + Number Input */}
+          <div className="p-4 rounded-xl bg-[#FEF2F2] border border-[#FECACA] space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <XCircle className="w-5 h-5 text-rose-500 shrink-0" />
+                <XCircle className="w-4 h-4 text-[#B91C1C] shrink-0" aria-hidden="true" />
                 <div>
-                  <span className="text-sm font-extrabold text-rose-800 dark:text-rose-300 block">
+                  <label
+                    htmlFor="calc-wrong-count"
+                    className="text-sm font-bold text-[#7F1D1D] block"
+                  >
                     Incorrect Answers (Negative Penalty)
-                  </span>
-                  <span className="text-[11px] text-rose-700/80 dark:text-rose-400/80">
-                    Each deducts -{negativePerWrong} mark(s) = -{negativeDeduction.toFixed(2)} Deducted
+                  </label>
+                  <span className="text-xs text-[#B91C1C] tabular-nums">
+                    −{negativePerWrong} per answer = −{negativeDeduction.toFixed(2)} Deducted
                   </span>
                 </div>
               </div>
               <input
+                id="calc-wrong-count"
                 type="number"
                 min={0}
                 max={Math.max(0, totalQuestions - correctCount)}
                 value={wrongCount}
                 onChange={(e) => handleWrongChange(Number(e.target.value))}
-                className="w-20 text-center text-lg font-black font-mono rounded-xl py-1 px-2 bg-white dark:bg-slate-900 border border-rose-500/50 text-rose-700 dark:text-rose-300"
+                className="w-20 text-center text-base font-bold font-mono tabular-nums rounded-lg py-1 px-2 bg-[#FFFFFF] border border-[#FCA5A5] text-[#7F1D1D] focus:outline-none focus:border-[#B91C1C]"
               />
             </div>
             <input
               type="range"
+              aria-label="Incorrect answers slider"
               min={0}
               max={Math.max(0, totalQuestions - correctCount)}
               value={wrongCount}
               onChange={(e) => handleWrongChange(Number(e.target.value))}
-              className="w-full accent-rose-500 cursor-pointer"
+              className="w-full accent-[#B91C1C] cursor-pointer"
             />
           </div>
 
-          {/* Unattempted Questions Summary Bar */}
-          <div
-            className={`px-4 py-3 rounded-2xl border flex items-center justify-between text-xs ${
-              isDarkMode ? 'bg-slate-800/70 border-slate-700 text-slate-300' : 'bg-slate-100 border-slate-200 text-slate-700'
-            }`}
-          >
-            <div className="flex items-center gap-2 font-semibold">
-              <MinusCircle className="w-4 h-4 text-slate-400" />
-              <span>Unattempted / Skipped Questions (0.00 penalty):</span>
+          {/* Unattempted Questions Summary */}
+          <div className="px-4 py-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-between text-xs text-[#475569]">
+            <div className="flex items-center gap-2 font-medium">
+              <MinusCircle className="w-4 h-4 text-[#64748B]" aria-hidden="true" />
+              <span>Unattempted / Skipped Questions (0.00 penalty)</span>
             </div>
-            <span className="font-mono font-extrabold text-sm">{unattemptedCount} Qs</span>
+            <span className="font-mono font-bold tabular-nums text-sm text-[#0F172A]">
+              {unattemptedCount} Qs
+            </span>
           </div>
         </div>
 
-        {/* Right Column: Instant Net Score Breakdown & Category Cutoff Predictor (5 cols) */}
+        {/* Right Column: Instant Net Score Breakdown & Cutoff Predictor (5 cols) */}
         <div className="lg:col-span-5 space-y-5">
-          <div className="rounded-3xl bg-slate-900 border border-slate-800 p-5 sm:p-6 text-white shadow-xl space-y-5">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-extrabold uppercase tracking-wider text-indigo-400">
+          <div className="ui-card space-y-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E2E8F0] pb-3">
+              <h3 className="text-base font-bold text-[#0F172A] m-0">
                 2. Official Net Scorecard
-              </span>
-              <span className="text-[11px] font-mono text-slate-400">
-                Formula: ({correctCount}×{marksPerCorrect}) − ({wrongCount}×{negativePerWrong})
+              </h3>
+              <span className="text-xs font-mono tabular-nums text-[#475569]">
+                ({correctCount}×{marksPerCorrect}) − ({wrongCount}×{negativePerWrong})
               </span>
             </div>
 
-            {/* Big Net Score Highlight */}
-            <div className="p-5 rounded-2xl bg-gradient-to-br from-indigo-600/30 via-slate-900 to-emerald-600/20 border border-indigo-500/40 text-center space-y-1">
-              <span className="text-xs font-bold text-indigo-200 uppercase tracking-wider block">
+            {/* Net Score Highlight */}
+            <div className="p-5 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-center space-y-1.5">
+              <span className="text-xs font-semibold text-[#475569] uppercase tracking-wider block">
                 Final Net Official Marks
               </span>
-              <div className="text-4xl sm:text-5xl font-black font-mono tracking-tight text-white">
+              <div className="text-4xl font-extrabold font-mono tabular-nums tracking-tight text-[#0F172A]">
                 {netFinalScore}{' '}
-                <span className="text-lg sm:text-xl font-bold text-slate-400">/ {maxMarks}</span>
+                <span className="text-lg font-semibold text-[#64748B]">/ {maxMarks}</span>
               </div>
-              <div className="pt-1 flex items-center justify-center gap-3 text-xs font-bold">
-                <span className="text-emerald-400">📊 {netPercentage}% Score</span>
-                <span className="text-slate-600">•</span>
-                <span className="text-amber-300">🎯 {accuracyRate}% Accuracy</span>
+              <div className="pt-1 flex items-center justify-center gap-3 text-xs font-semibold tabular-nums">
+                <span className="text-[#15803D]">{netPercentage}% Score</span>
+                <span className="text-[#CBD5E1]">·</span>
+                <span className="text-[#1D4ED8]">{accuracyRate}% Accuracy</span>
               </div>
             </div>
 
-            {/* 3-Box Breakdown: Raw Score, Deducted Marks, Percentage */}
+            {/* 3-Metric Breakdown */}
             <div className="grid grid-cols-3 gap-2.5 text-center">
-              <div className="p-3 rounded-2xl bg-slate-800/90 border border-slate-700/80">
-                <span className="text-[10px] text-slate-400 font-semibold block">Raw Score</span>
-                <span className="text-base sm:text-lg font-black font-mono text-emerald-400">
+              <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+                <span className="text-[11px] text-[#475569] font-medium block">Raw Score</span>
+                <span className="text-base font-bold font-mono tabular-nums text-[#15803D]">
                   +{rawPositiveScore}
                 </span>
               </div>
-              <div className="p-3 rounded-2xl bg-slate-800/90 border border-slate-700/80">
-                <span className="text-[10px] text-slate-400 font-semibold block">Deducted (-0.25)</span>
-                <span className="text-base sm:text-lg font-black font-mono text-rose-400">
-                  -{negativeDeduction.toFixed(2)}
+              <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+                <span className="text-[11px] text-[#475569] font-medium block">Deducted</span>
+                <span className="text-base font-bold font-mono tabular-nums text-[#B91C1C]">
+                  −{negativeDeduction.toFixed(2)}
                 </span>
               </div>
-              <div className="p-3 rounded-2xl bg-slate-800/90 border border-slate-700/80">
-                <span className="text-[10px] text-slate-400 font-semibold block">Net %</span>
-                <span className="text-base sm:text-lg font-black font-mono text-indigo-300">
+              <div className="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+                <span className="text-[11px] text-[#475569] font-medium block">Net %</span>
+                <span className="text-base font-bold font-mono tabular-nums text-[#1D4ED8]">
                   {netPercentage}%
                 </span>
               </div>
             </div>
 
             {/* Category Cutoff Selector & Live Verdict */}
-            <div className="space-y-2.5 pt-2 border-t border-slate-800">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-300">Select Your J&amp;K Category:</span>
-                <div className="flex items-center gap-1 flex-wrap">
+            <div className="space-y-3 pt-3 border-t border-[#E2E8F0]">
+              <div className="flex flex-col gap-2">
+                <span className="text-xs font-semibold text-[#0F172A]">
+                  Select J&amp;K Category:
+                </span>
+                <div className="flex items-center gap-1.5 flex-wrap">
                   {CATEGORY_CUTOFF_BANDS.map((cat) => (
                     <button
                       key={cat.code}
                       type="button"
                       onClick={() => setSelectedCategoryCode(cat.code)}
-                      className={`px-2 py-0.5 rounded-lg text-[11px] font-bold transition cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition cursor-pointer border ${
                         selectedCategoryCode === cat.code
-                          ? 'bg-indigo-500 text-white'
-                          : 'bg-slate-800 text-slate-400 hover:text-white'
+                          ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
+                          : 'bg-[#F8FAFC] text-[#475569] border-[#E2E8F0] hover:text-[#0F172A]'
                       }`}
                     >
                       {cat.code}
@@ -516,14 +502,14 @@ export const NegativeMarkingCalculator: React.FC<NegativeMarkingCalculatorProps>
                 </div>
               </div>
 
-              <div className={`p-3.5 rounded-2xl border text-xs space-y-1 ${cutoffVerdict.color}`}>
-                <div className="font-black flex items-center justify-between">
+              <div className={`p-3.5 rounded-xl border text-xs space-y-1.5 ${cutoffVerdict.boxClass}`}>
+                <div className="font-bold flex flex-wrap items-center justify-between gap-2">
                   <span>{cutoffVerdict.status}</span>
-                  <span className="font-mono">
+                  <span className="font-mono tabular-nums">
                     Safe Target: {safeMinScore}–{safeMaxScore}
                   </span>
                 </div>
-                <p className="text-[11px] opacity-90 leading-relaxed">{cutoffVerdict.message}</p>
+                <p className="text-xs leading-relaxed m-0">{cutoffVerdict.message}</p>
               </div>
             </div>
 
@@ -531,77 +517,72 @@ export const NegativeMarkingCalculator: React.FC<NegativeMarkingCalculatorProps>
             <button
               type="button"
               onClick={handleShareCalculation}
-              className="w-full py-3 px-4 rounded-2xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-sky-500/20 transition cursor-pointer"
+              className="btn-ghost w-full justify-center text-xs py-2.5"
             >
-              <Share2 className="w-4 h-4" />
+              <Share2 className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Share Score Calculation to Telegram</span>
             </button>
           </div>
         </div>
       </div>
 
-      {/* Category-Wise Safe Cutoff Table & Mathematical Negative Marking Strategy */}
-      <div
-        className={`rounded-3xl border p-5 sm:p-6 space-y-4 ${
-          isDarkMode ? 'bg-slate-900 border-slate-800 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
-        }`}
-      >
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h3 className="text-base font-extrabold flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-emerald-500" />
-              <span>Expected JKSSB Category-Wise Safe Score Matrix (Out of {maxMarks} Marks)</span>
-            </h3>
-            <p className="text-xs text-slate-500">
-              Based on recent JKSSB OMR/CBT normalization and merit lists across J&amp;K districts
-            </p>
-          </div>
+      {/* Category-Wise Safe Cutoff Matrix & 2-Option Elimination Strategy */}
+      <div className="ui-card space-y-5">
+        <div>
+          <h3 className="text-base font-bold text-[#0F172A] flex items-center gap-2 m-0">
+            <ShieldCheck className="w-4 h-4 text-[#15803D]" aria-hidden="true" />
+            <span>Expected JKSSB Category-Wise Safe Score Matrix (Out of {maxMarks} Marks)</span>
+          </h3>
+          <p className="text-xs text-[#475569] mt-1 m-0">
+            Estimated reference bands based on recent JKSSB OMR/CBT merit lists across J&amp;K districts.
+          </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {CATEGORY_CUTOFF_BANDS.map((band) => {
             const minScore = ((band.minPct / 100) * maxMarks).toFixed(1);
             const maxScore = ((band.maxPct / 100) * maxMarks).toFixed(1);
             const isQualifying = netPercentage >= band.minPct;
+            const isSelected = selectedCategoryCode === band.code;
             return (
-              <div
+              <button
                 key={band.code}
-                className={`p-3 rounded-2xl border text-center transition ${
-                  selectedCategoryCode === band.code
-                    ? 'ring-2 ring-indigo-500 bg-indigo-500/10 border-indigo-500/40'
-                    : isDarkMode
-                    ? 'bg-slate-800/70 border-slate-700'
-                    : 'bg-slate-50 border-slate-200'
+                type="button"
+                onClick={() => setSelectedCategoryCode(band.code)}
+                className={`p-3 rounded-xl border text-left transition cursor-pointer ${
+                  isSelected
+                    ? 'border-[#1D4ED8] bg-[#EFF6FF]'
+                    : 'border-[#E2E8F0] bg-[#F8FAFC] hover:border-[#CBD5E1]'
                 }`}
               >
-                <span className="text-xs font-black text-indigo-500 block">{band.code}</span>
-                <span className="text-[10px] text-slate-500 block truncate mb-1">{band.category}</span>
-                <span className="text-sm font-black font-mono block">
+                <span className="text-xs font-bold text-[#1D4ED8] block">{band.code}</span>
+                <span className="text-[11px] text-[#475569] block truncate mb-1">
+                  {band.category}
+                </span>
+                <span className="text-sm font-bold font-mono tabular-nums text-[#0F172A] block">
                   {minScore} – {maxScore}
                 </span>
                 <span
-                  className={`inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                    isQualifying
-                      ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
-                      : 'bg-rose-500/15 text-rose-600 dark:text-rose-400'
+                  className={`block mt-1 text-[11px] font-semibold ${
+                    isQualifying ? 'text-[#15803D]' : 'text-[#B91C1C]'
                   }`}
                 >
-                  {isQualifying ? '✓ Above Safe Min' : 'Below Safe Min'}
+                  {isQualifying ? 'Above Safe Min' : 'Below Safe Min'}
                 </span>
-              </div>
+              </button>
             );
           })}
         </div>
 
-        {/* Pro Tip on 50-50 Elimination Strategy */}
-        <div className="p-4 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-start gap-3 text-xs">
-          <Sparkles className="w-5 h-5 text-indigo-500 shrink-0 mt-0.5" />
+        {/* 2-Option Elimination Strategy Note */}
+        <div className="p-4 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] flex items-start gap-3 text-xs">
+          <Info className="w-4 h-4 text-[#1D4ED8] shrink-0 mt-0.5" aria-hidden="true" />
           <div className="space-y-1">
-            <span className="font-extrabold text-indigo-700 dark:text-indigo-300 block">
-              The 2-Option Elimination Rule for -0.25 Negative Marking:
+            <span className="font-bold text-[#0F172A] block">
+              The 2-Option Elimination Rule for −0.25 Negative Marking
             </span>
-            <p className="text-slate-600 dark:text-slate-300 leading-relaxed">
-              In a `-0.25` exam, if you eliminate <strong>2 wrong options</strong> on 8 doubtful questions and make an educated 50/50 choice, statistically 4 will be right (`+4.00`) and 4 will be wrong (`-1.00`), yielding a <strong>net gain of +3.00 marks</strong>! Never guess blindly across all 4 options, but always attempt when narrowed down to 2.
+            <p className="text-[#475569] leading-relaxed m-0">
+              In a −0.25 exam, if you eliminate 2 wrong options on 8 doubtful questions and choose between the remaining 2, statistically 4 will be right (+4.00) and 4 will be wrong (−1.00), yielding a net gain of +3.00 marks. Avoid blind guessing across 4 options, and always attempt when narrowed down to 2.
             </p>
           </div>
         </div>

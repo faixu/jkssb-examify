@@ -221,38 +221,43 @@ export const CurrentAffairsSection: React.FC = () => {
     }
   };
 
+  const [showAdminBroadcaster, setShowAdminBroadcaster] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(15);
+
+  useEffect(() => {
+    setVisibleCount(15);
+  }, [selectedCategory, selectedTopic, selectedEdition, searchQuery, selectedExamTag, showOnlyBookmarked]);
+
+  const displayedMCQs = useMemo(
+    () => filteredMCQs.slice(0, visibleCount),
+    [filteredMCQs, visibleCount]
+  );
+
   return (
-    <div className="container-layout py-6 space-y-6">
-      {/* Header Banner */}
-      <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 sm:p-6">
+    <div className="space-y-6">
+      {/* Compact Header Summary */}
+      <div className="rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] p-5 sm:p-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-1.5">
-            <div className="text-xs font-semibold uppercase tracking-wider text-[#1D4ED8] flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>JK Current Affairs &amp; JKSSB Current Affairs 2026</span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A] tracking-tight">
+          <div className="space-y-1">
+            <h2 className="text-lg sm:text-xl font-bold text-[#0F172A] tracking-tight m-0">
               JK Current Affairs &amp; JKSSB Current Affairs 2026 MCQ Bank
             </h2>
-            <p className="text-xs sm:text-sm text-[#475569] max-w-2xl leading-relaxed">
-              Daily &amp; monthly <strong className="text-[#0F172A]">Jammu and Kashmir Current Affairs</strong>,{' '}
-              <strong className="text-[#0F172A]">JKSSB Current Affairs</strong>, National flagship policies, ISRO/DRDO science &amp; technology, and World events curated for JKSSB FAA, Patwari, JKPSI Sub-Inspector, Junior Assistant, JKPSC, and UPSC exams.
+            <p className="text-xs sm:text-sm text-[#475569] max-w-2xl leading-relaxed m-0">
+              Jammu &amp; Kashmir UT initiatives, national flagship schemes, science &amp; technology,
+              and global events curated for JKSSB FAA, Patwari, JKPSI, Junior Assistant, and JKPSC.
             </p>
           </div>
 
-          {/* Quick Metrics Bar */}
-          <div className="flex items-center gap-3 bg-[#FFFFFF] p-3 rounded-lg border border-[#E2E8F0] shrink-0 self-start md:self-auto">
-            <div className="text-center px-3 border-r border-[#E2E8F0]">
-              <div className="text-[11px] text-[#475569] font-medium">Available</div>
-              <div className="text-base sm:text-lg font-bold text-[#1D4ED8] tabular-nums">
-                {filteredMCQs.length} MCQs
-              </div>
+          <div className="flex items-center gap-4 text-xs font-mono text-[#475569] shrink-0 tabular-nums">
+            <div>
+              <span className="block text-[11px]">Available</span>
+              <span className="text-base font-bold text-[#1D4ED8]">{filteredMCQs.length} MCQs</span>
             </div>
-            <div className="text-center px-3">
-              <div className="text-[11px] text-[#475569] font-medium">Attempted</div>
-              <div className="text-base sm:text-lg font-bold text-[#15803D] tabular-nums">
+            <div className="pl-4 border-l border-[#E2E8F0]">
+              <span className="block text-[11px]">Attempted</span>
+              <span className="text-base font-bold text-[#15803D]">
                 {Object.keys(userAnswers).filter((id) => filteredMCQs.some((m) => m.id === id)).length}
-              </div>
+              </span>
             </div>
           </div>
         </div>
@@ -261,15 +266,15 @@ export const CurrentAffairsSection: React.FC = () => {
       {/* 2-Tier Dynamic Filtering Control Card */}
       <div className="bg-[#FFFFFF] rounded-xl border border-[#E2E8F0] p-4 sm:p-5 space-y-4">
         <div className="flex items-center justify-between pb-3 border-b border-[#E2E8F0]">
-          <div className="flex items-center gap-2 text-[#0F172A] font-semibold text-sm sm:text-base">
-            <SlidersHorizontal className="w-4 h-4 text-[#1D4ED8]" />
-            <span>Multi-Tier Category &amp; Topic Filter</span>
+          <div className="flex items-center gap-2 text-[#0F172A] font-semibold text-sm">
+            <SlidersHorizontal className="w-4 h-4 text-[#1D4ED8]" aria-hidden="true" />
+            <span>Category &amp; Topic Filter</span>
           </div>
 
           {(selectedTopic !== 'all' || selectedEdition !== 'all' || searchQuery || selectedExamTag !== 'all' || showOnlyBookmarked) && (
             <button
               onClick={handleResetFilters}
-              className="inline-flex items-center gap-1.5 text-xs text-[#475569] hover:text-[#1D4ED8] transition cursor-pointer font-medium"
+              className="inline-flex items-center gap-1.5 text-xs text-[#475569] hover:text-[#1D4ED8] transition cursor-pointer font-medium bg-transparent border-0 p-0"
               title="Reset all filters to default"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -316,16 +321,10 @@ export const CurrentAffairsSection: React.FC = () => {
 
         {/* 2-Tier Dropdown Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* Dropdown 1: Main Category (Tier 1) */}
           <div className="space-y-1.5">
-            <label className="flex items-center justify-between text-xs font-semibold text-[#0F172A]">
-              <span className="flex items-center gap-1.5">
-                <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#1D4ED8] text-white text-[10px] tabular-nums">1</span>
-                Primary Category (Tier 1)
-              </span>
-              <span className="text-[11px] text-[#475569]">3 Major Spheres</span>
+            <label className="block text-xs font-semibold text-[#0F172A]">
+              Primary Category
             </label>
-
             <div className="relative">
               <select
                 aria-label="Select Primary Current Affairs Category"
@@ -343,22 +342,16 @@ export const CurrentAffairsSection: React.FC = () => {
                 <ChevronDown className="w-4 h-4" />
               </div>
             </div>
-            <p className="text-[11px] text-[#475569] flex items-center gap-1">
+            <p className="text-[11px] text-[#475569] flex items-center gap-1 m-0">
               {renderCategoryIcon(selectedCategory, 'w-3 h-3 text-[#1D4ED8] shrink-0')}
               <span className="truncate">{currentCategoryMeta.description}</span>
             </p>
           </div>
 
-          {/* Dropdown 2: Dynamic Subcategory / Topic Menu (Tier 2) */}
           <div className="space-y-1.5">
-            <label className="flex items-center justify-between text-xs font-semibold text-[#0F172A]">
-              <span className="flex items-center gap-1.5">
-                <span className="flex items-center justify-center w-4 h-4 rounded-full bg-[#0F172A] text-white text-[10px] tabular-nums">2</span>
-                Subcategory / Specific Topic (Tier 2)
-              </span>
-              <span className="text-[11px] text-[#475569] font-mono">Dynamic Menu</span>
+            <label className="block text-xs font-semibold text-[#0F172A]">
+              Subcategory / Specific Topic
             </label>
-
             <div className="relative">
               <select
                 aria-label="Select Current Affairs Topic or Subcategory"
@@ -379,7 +372,7 @@ export const CurrentAffairsSection: React.FC = () => {
                 <ChevronDown className="w-4 h-4" />
               </div>
             </div>
-            <p className="text-[11px] text-[#475569]">
+            <p className="text-[11px] text-[#475569] m-0">
               {selectedTopic === 'all'
                 ? `Browsing all ${availableTopics.length} subcategories in ${currentCategoryMeta.shortName}`
                 : `Focused on: ${selectedTopic}`}
@@ -388,8 +381,7 @@ export const CurrentAffairsSection: React.FC = () => {
         </div>
 
         {/* Secondary Filter Row: Search & Exam Tag filters */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
-          {/* Keyword Search Input */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-[#475569] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
@@ -402,14 +394,13 @@ export const CurrentAffairsSection: React.FC = () => {
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#475569] hover:text-[#0F172A] text-xs cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#475569] hover:text-[#0F172A] text-xs cursor-pointer bg-transparent border-0"
               >
                 ✕
               </button>
             )}
           </div>
 
-          {/* Exam Tag Quick Filter Buttons */}
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 shrink-0">
             {['all', 'JKSSB', 'UPSC', 'SSC CGL', 'JKPSC'].map((tag) => (
               <button
@@ -425,7 +416,6 @@ export const CurrentAffairsSection: React.FC = () => {
               </button>
             ))}
 
-            {/* Bookmarks Toggle */}
             <button
               onClick={() => setShowOnlyBookmarked((prev) => !prev)}
               className={`px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1 whitespace-nowrap transition cursor-pointer border ${
@@ -442,11 +432,11 @@ export const CurrentAffairsSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Active Results Status Bar */}
-      <div className="flex items-center justify-between text-xs text-[#475569] px-1">
+      {/* Active Results Status Bar & Quiet Admin Toggle */}
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#475569] px-1">
         <div className="flex items-center gap-2 flex-wrap">
           <span className="font-semibold text-[#0F172A] tabular-nums">
-            {filteredMCQs.length} Question{filteredMCQs.length === 1 ? '' : 's'} Found
+            Showing {displayedMCQs.length} of {filteredMCQs.length} Questions
           </span>
           <span>·</span>
           <span>{currentCategoryMeta.name}</span>
@@ -459,14 +449,18 @@ export const CurrentAffairsSection: React.FC = () => {
         </div>
 
         {filteredMCQs.length > 0 && (
-          <div className="hidden sm:flex items-center gap-1.5 text-[#475569]">
-            <span>Instant Recall Mode</span>
-          </div>
+          <button
+            type="button"
+            onClick={() => setShowAdminBroadcaster((prev) => !prev)}
+            className="text-xs text-[#64748B] hover:text-[#1D4ED8] bg-transparent border-0 p-0 cursor-pointer font-medium transition-colors"
+          >
+            {showAdminBroadcaster ? 'Hide Admin Broadcaster' : 'Admin Broadcast (@flshmnd)'}
+          </button>
         )}
       </div>
 
-      {/* Bulk Push 20+ Current Affairs Questions at Once to @flshmnd */}
-      {filteredMCQs.length > 0 && (
+      {/* Collapsible Bulk Push to @flshmnd */}
+      {showAdminBroadcaster && filteredMCQs.length > 0 && (
         <BulkTelegramBroadcaster
           defaultCount={20}
           batchTitle={`JK & JKSSB Current Affairs 2026 (${currentCategoryMeta.shortName})`}
@@ -483,12 +477,12 @@ export const CurrentAffairsSection: React.FC = () => {
       {isLoading ? (
         <div className="space-y-4 min-h-[420px]">
           {[1, 2, 3].map((n) => (
-            <div key={n} className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-5 space-y-3">
+            <div key={n} className="rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] p-5 space-y-3">
               <div className="h-4 bg-[#E2E8F0] rounded w-1/4" />
               <div className="h-6 bg-[#E2E8F0] rounded w-3/4" />
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2">
                 {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="h-12 bg-[#FFFFFF] border border-[#E2E8F0] rounded-lg" />
+                  <div key={i} className="h-12 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg" />
                 ))}
               </div>
             </div>
@@ -496,8 +490,8 @@ export const CurrentAffairsSection: React.FC = () => {
         </div>
       ) : filteredMCQs.length === 0 ? (
         /* Empty State */
-        <div className="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-8 text-center space-y-4">
-          <div className="w-12 h-12 mx-auto rounded-lg bg-[#FFFFFF] border border-[#E2E8F0] flex items-center justify-center text-[#475569]">
+        <div className="rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] p-8 text-center space-y-4">
+          <div className="w-12 h-12 mx-auto rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] flex items-center justify-center text-[#475569]">
             <HelpCircle className="w-6 h-6" />
           </div>
           <div className="space-y-1">
@@ -515,8 +509,8 @@ export const CurrentAffairsSection: React.FC = () => {
         </div>
       ) : (
         /* MCQ List Container */
-        <div className="space-y-5">
-          {filteredMCQs.map((mcq, idx) => {
+        <div className="space-y-4">
+          {displayedMCQs.map((mcq, idx) => {
             const hasAnswered = userAnswers[mcq.id] !== undefined;
             const userAnswerIndex = userAnswers[mcq.id];
             const isRevealed = revealedAnswers[mcq.id];
@@ -530,50 +524,35 @@ export const CurrentAffairsSection: React.FC = () => {
                 className={`rounded-xl border transition bg-[#FFFFFF] overflow-hidden ${
                   hasAnswered
                     ? isCorrect
-                      ? 'border-[#15803D]'
-                      : 'border-[#B91C1C]'
+                      ? 'border-[#16A34A]'
+                      : 'border-[#DC2626]'
                     : 'border-[#E2E8F0]'
                 }`}
               >
-                {/* Question Header: Meta & Bookmark */}
+                {/* Clean Unboxed Question Metadata Header */}
                 <div className="px-4 sm:px-5 py-3 border-b border-[#E2E8F0] flex flex-wrap items-center justify-between gap-2 bg-[#F8FAFC]">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className="inline-flex items-center justify-center px-2 py-0.5 rounded bg-[#EFF6FF] text-[#1D4ED8] font-mono text-xs font-semibold border border-[#BFDBFE] tabular-nums">
+                  <div className="flex items-center gap-2 flex-wrap text-xs text-[#475569]">
+                    <span className="font-mono font-bold text-[#1D4ED8] tabular-nums">
                       Q{idx + 1}
                     </span>
-
-                    <span className="text-xs font-medium text-[#475569]">
-                      {mcq.topic}
-                    </span>
-
-                    {mcq.examTags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-[11px] font-semibold px-1.5 py-0.5 rounded bg-[#FFFFFF] text-[#475569] border border-[#E2E8F0]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
+                    <span aria-hidden="true">·</span>
+                    <span className="font-medium text-[#0F172A]">{mcq.topic}</span>
+                    {mcq.examTags.length > 0 && (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>{mcq.examTags.join(', ')}</span>
+                      </>
+                    )}
                   </div>
 
-                  <div className="flex items-center gap-2 flex-wrap">
+                  <div className="flex items-center gap-3">
                     <span className="text-[11px] text-[#475569] flex items-center gap-1 font-mono tabular-nums">
-                      <Calendar className="w-3 h-3" />
+                      <Calendar className="w-3 h-3" aria-hidden="true" />
                       {new Date(mcq.date).toLocaleDateString('en-US', {
                         month: 'short',
                         year: 'numeric',
                       })}
                     </span>
-
-                    <PushToTelegramButton
-                      compact
-                      mcq={{
-                        question: mcq.question,
-                        options: mcq.options,
-                        correctIndex: mcq.correctOptionIndex,
-                        explanation: mcq.explanation,
-                      }}
-                    />
 
                     <button
                       onClick={() => toggleBookmark(mcq.id)}
@@ -607,9 +586,9 @@ export const CurrentAffairsSection: React.FC = () => {
 
                       if (isRevealed || hasAnswered) {
                         if (isThisCorrect) {
-                          optionClasses += 'bg-[#F0FDF4] border-[#15803D] text-[#14532D]';
+                          optionClasses += 'bg-[#F0FDF4] border-[#16A34A] text-[#14532D]';
                         } else if (isSelected) {
-                          optionClasses += 'bg-[#FEF2F2] border-[#B91C1C] text-[#7F1D1D]';
+                          optionClasses += 'bg-[#FEF2F2] border-[#DC2626] text-[#7F1D1D]';
                         } else {
                           optionClasses += 'bg-[#F8FAFC] border-[#E2E8F0] text-[#64748B]';
                         }
@@ -662,7 +641,7 @@ export const CurrentAffairsSection: React.FC = () => {
                   </div>
 
                   {/* Action Bar (Reveal Answer & Toggle Explanation) */}
-                  <div className="flex items-center justify-between pt-3 border-t border-[#E2E8F0] text-xs">
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[#E2E8F0] text-xs">
                     <button
                       type="button"
                       onClick={() => toggleRevealAnswer(mcq.id)}
@@ -681,20 +660,34 @@ export const CurrentAffairsSection: React.FC = () => {
                       )}
                     </button>
 
-                    {isRevealed && (
-                      <button
-                        type="button"
-                        onClick={() => toggleExplanation(mcq.id)}
-                        className="inline-flex items-center gap-1 text-[#1D4ED8] hover:underline font-semibold transition cursor-pointer"
-                      >
-                        <span>{isExplanationExpanded ? 'Collapse Analysis' : 'Read Detailed Notes'}</span>
-                        <ChevronDown
-                          className={`w-3.5 h-3.5 transition-transform duration-150 ${
-                            isExplanationExpanded ? 'rotate-180' : ''
-                          }`}
+                    <div className="flex items-center gap-3">
+                      {isRevealed && (
+                        <button
+                          type="button"
+                          onClick={() => toggleExplanation(mcq.id)}
+                          className="inline-flex items-center gap-1 text-[#1D4ED8] hover:underline font-semibold transition cursor-pointer bg-transparent border-0 p-0"
+                        >
+                          <span>{isExplanationExpanded ? 'Collapse Analysis' : 'Read Detailed Notes'}</span>
+                          <ChevronDown
+                            className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                              isExplanationExpanded ? 'rotate-180' : ''
+                            }`}
+                          />
+                        </button>
+                      )}
+
+                      {showAdminBroadcaster && (
+                        <PushToTelegramButton
+                          compact
+                          mcq={{
+                            question: mcq.question,
+                            options: mcq.options,
+                            correctIndex: mcq.correctOptionIndex,
+                            explanation: mcq.explanation,
+                          }}
                         />
-                      </button>
-                    )}
+                      )}
+                    </div>
                   </div>
 
                   {/* Collapsible Detailed Explanation Accordion */}
@@ -704,7 +697,7 @@ export const CurrentAffairsSection: React.FC = () => {
                         <BookOpen className="w-3.5 h-3.5" />
                         <span>Exam Explanation &amp; Key Takeaway</span>
                       </div>
-                      <p className="text-xs sm:text-sm text-[#0F172A] leading-relaxed">
+                      <p className="text-xs sm:text-sm text-[#0F172A] leading-relaxed m-0">
                         {mcq.explanation}
                       </p>
                       <div className="flex items-center justify-between pt-1 text-[11px] text-[#475569] font-mono">
@@ -717,6 +710,25 @@ export const CurrentAffairsSection: React.FC = () => {
               </div>
             );
           })}
+
+          {visibleCount < filteredMCQs.length && (
+            <div className="pt-2 flex items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + 15)}
+                className="btn-primary text-xs"
+              >
+                Load Next 15 Questions ({filteredMCQs.length - visibleCount} remaining)
+              </button>
+              <button
+                type="button"
+                onClick={() => setVisibleCount(filteredMCQs.length)}
+                className="btn-ghost text-xs"
+              >
+                Show All {filteredMCQs.length}
+              </button>
+            </div>
+          )}
         </div>
       )}
 

@@ -88,30 +88,41 @@ export async function loadQuestionsForNotif13Exam(
 
   switch (annexure) {
     case 'A': {
-      // Annexure A — AHTO (120 Qs: 24 GK + 24 English + 24 Reasoning + 18 Quant + 30 Computers)
-      const [gkPool, engPool, mathPool, csPool, ahtoMod] = await Promise.all([
+      // Annexure A — AHTO (120 Qs: 30 Computers + 24 GK + 24 English + 24 Reasoning + 18 Quant)
+      const [gkPool, engPool, mathPool, csPool, ahtoMod, compMod] = await Promise.all([
         loadCategoryQuestions('general'),
         loadCategoryQuestions('grammar'),
         loadCategoryQuestions('math'),
         loadCategoryQuestions('cs'),
         import('./ahtoReasoningSupplement'),
+        import('../questions/competitiveAndSubjectBank'),
       ]);
 
-      const ahtoReasoning = ahtoMod.AHTO_REASONING_QUANT_QUESTIONS.filter(
-        (q) => q.sectionLabel === 'General Intelligence & Reasoning'
-      );
+      const ahtoReasoning = [
+        ...compMod.COMPETITIVE_AND_SUBJECT_QUESTIONS.filter(
+          (q) => q.sectionLabel === 'Non Verbal Reasoning'
+        ),
+        ...ahtoMod.AHTO_REASONING_QUANT_QUESTIONS.filter(
+          (q) => q.sectionLabel === 'General Intelligence & Reasoning'
+        ),
+      ];
       const ahtoQuant = ahtoMod.AHTO_REASONING_QUANT_QUESTIONS.filter(
         (q) => q.sectionLabel === 'Quantitative Aptitude'
       );
 
-      const s1 = pickUniqueShuffled(gkPool, 24, usedIds, 'General Awareness (UT of J&K Special)');
-      const s2 = pickUniqueShuffled(engPool, 24, usedIds, 'General English & Comprehension');
-      const s3 = pickUniqueShuffled(ahtoReasoning, 24, usedIds, 'General Intelligence & Reasoning');
-      const s4a = pickUniqueShuffled(ahtoQuant, 6, usedIds, 'Quantitative Aptitude');
-      const s4b = pickUniqueShuffled(mathPool, 18 - s4a.length, usedIds, 'Quantitative Aptitude');
-      const s5 = pickUniqueShuffled(csPool, 30, usedIds, 'Basic Knowledge of Computers');
+      const s1 = pickUniqueShuffled(csPool, 30, usedIds, 'Basic Knowledge of Computers');
+      const s2 = pickUniqueShuffled(
+        gkPool,
+        24,
+        usedIds,
+        'General Awareness with Special Reference to UT of J&K'
+      );
+      const s3 = pickUniqueShuffled(engPool, 24, usedIds, 'General English & Comprehension');
+      const s4 = pickUniqueShuffled(ahtoReasoning, 24, usedIds, 'General Intelligence & Reasoning');
+      const s5a = pickUniqueShuffled(ahtoQuant, 8, usedIds, 'Quantitative Aptitude');
+      const s5b = pickUniqueShuffled(mathPool, 18 - s5a.length, usedIds, 'Quantitative Aptitude');
 
-      fullExam = [...s1, ...s2, ...s3, ...fisherYatesShuffle([...s4a, ...s4b]), ...s5];
+      fullExam = [...s1, ...s2, ...s3, ...s4, ...fisherYatesShuffle([...s5a, ...s5b])];
       break;
     }
 
@@ -341,6 +352,51 @@ export async function loadQuestionsForNotif13Exam(
         const subset = uphMod.UPHOLSTER_QUESTIONS.filter((q) => q.sectionLabel === modName);
         fullExam.push(...pickUniqueShuffled(subset, subset.length, usedIds, modName));
       }
+      break;
+    }
+
+    case 'SA': {
+      // Stock Assistant (120 Qs: 50 GA & Science + 30 Basic English + 20 Basic Math + 20 Basic Reasoning)
+      const [gkPool, sciPool, histPool, caPool, engPool, mathPool, ahtoMod, compMod] =
+        await Promise.all([
+          loadCategoryQuestions('general'),
+          loadCategoryQuestions('science'),
+          loadCategoryQuestions('history'),
+          loadCategoryQuestions('current_affairs'),
+          loadCategoryQuestions('grammar'),
+          loadCategoryQuestions('math'),
+          import('./ahtoReasoningSupplement'),
+          import('../questions/competitiveAndSubjectBank'),
+        ]);
+
+      const gaPart = pickUniqueShuffled(
+        [...gkPool, ...histPool, ...caPool],
+        25,
+        usedIds,
+        'General Awareness & Science'
+      );
+      const sciPart = pickUniqueShuffled(sciPool, 25, usedIds, 'General Awareness & Science');
+      const s1 = fisherYatesShuffle([...gaPart, ...sciPart]);
+      const s2 = pickUniqueShuffled(engPool, 30, usedIds, 'Basic English');
+
+      const stockAptitude = compMod.COMPETITIVE_AND_SUBJECT_QUESTIONS.filter(
+        (q) => q.sectionLabel === 'Aptitude'
+      );
+      const s3a = pickUniqueShuffled(stockAptitude, 6, usedIds, 'Basic Mathematics');
+      const s3b = pickUniqueShuffled(mathPool, 20 - s3a.length, usedIds, 'Basic Mathematics');
+      const s3 = fisherYatesShuffle([...s3a, ...s3b]);
+
+      const reasoningPool = [
+        ...ahtoMod.AHTO_REASONING_QUANT_QUESTIONS.filter(
+          (q) => q.sectionLabel === 'General Intelligence & Reasoning'
+        ),
+        ...compMod.COMPETITIVE_AND_SUBJECT_QUESTIONS.filter(
+          (q) => q.sectionLabel === 'Non Verbal Reasoning'
+        ),
+      ];
+      const s4 = pickUniqueShuffled(reasoningPool, 20, usedIds, 'Basic Reasoning');
+
+      fullExam = [...s1, ...s2, ...s3, ...s4];
       break;
     }
   }

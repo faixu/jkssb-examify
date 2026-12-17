@@ -1,21 +1,24 @@
 :root {
-  /* Light Editorial Color System */
-  --bg: #ffffff;           /* pure white canvas */
-  --bg-elevated: #f8fafc;  /* subtle off-white card surface */
-  --border: #e2e8f0;       /* crisp 1px slate hairline */
-  --border-hover: #cbd5e1; /* hover border */
-  --fg: #0f172a;           /* crisp near-black primary text */
-  --fg-muted: #475569;     /* muted slate secondary text */
-  --accent: #1d4ed8;       /* disciplined deep blue primary CTA */
-  --accent-hover: #1e40af; /* deep blue hover */
-  --accent-soft: #eff6ff;  /* soft blue selection tint */
-  --success: #15803d;      /* accessible dark green text */
-  --success-border: #16a34a;
-  --success-bg: #f0fdf4;
-  --error: #b91c1c;        /* accessible dark red text */
-  --error-border: #dc2626;
-  --error-bg: #fef2f2;
-  --warning: #b45309;      /* accessible amber */
+  /* Nordic Editorial Light Mode Color System */
+  --bg: #ffffff;           /* primary crisp editorial canvas */
+  --bg-surface: #ffffff;   /* elevated study card surface */
+  --bg-subtle: #f9fafb;    /* alternating section & card header tint */
+  --bg-elevated: #f1f5f9;  /* hover subtle slate tint */
+  --border: #e2e8f0;       /* 1px solid hairline slate border */
+  --border-hover: #cbd5e1; /* interactive hover border */
+  --fg: #0f172a;           /* slate-900 primary ink */
+  --fg-body: #334155;      /* slate-700 readable body copy */
+  --fg-muted: #64748b;     /* slate-500 metadata & secondary labels */
+  --accent: #0f172a;       /* deep slate primary CTA fill */
+  --accent-hover: #1e293b; /* deep slate hover */
+  --accent-soft: #f8fafc;  /* soft selection tint */
+  --success: #059669;      /* emerald strictly for correct MCQ feedback & solved/live indicators */
+  --success-border: #059669;
+  --success-bg: #ecfdf5;
+  --error: #be123c;        /* rose-700 for incorrect MCQ feedback */
+  --error-border: #e11d48;
+  --error-bg: #fff1f2;
+  --warning: #b45309;
   --warning-bg: #fffbeb;
 
   /* 4px Base Spacing System */
@@ -38,10 +41,10 @@
 html,
 body {
   background-color: var(--bg);
-  color: var(--fg);
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  font-size: clamp(0.875rem, 0.875rem + 0.1vw, 1rem);
-  line-height: 1.6;
+  color: var(--fg-body);
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: clamp(0.9375rem, 0.9rem + 0.12vw, 1rem);
+  line-height: 1.65;
   margin: 0;
   padding: 0;
   -webkit-font-smoothing: antialiased;
@@ -53,25 +56,26 @@ h2,
 h3,
 h4 {
   color: var(--fg);
-  line-height: 1.25;
-  letter-spacing: -0.015em;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
   margin-top: 0;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
   font-weight: 800;
 }
 
 h2 {
-  font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.35rem);
+  font-size: clamp(1.25rem, 1.1rem + 0.55vw, 1.625rem);
   font-weight: 700;
 }
 
 code,
 pre,
 .font-mono {
-  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-variant-numeric: tabular-nums;
 }
 
@@ -93,7 +97,18 @@ pre,
 
 .container-layout {
   width: 100%;
-  max-width: 1120px;
+  max-width: 1180px;
   margin-inline: auto;
   padding-inline: var(--space-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

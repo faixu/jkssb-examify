@@ -25,7 +25,12 @@ interface Notif13MockHubProps {
   onStartExam: (annexure: Notif13AnnexureCode, mode: Notif13MockMode) => void;
 }
 
-type DepartmentFilter = 'all' | 'Industries & Commerce' | 'Social Welfare' | 'Transport';
+type DepartmentFilter =
+  | 'all'
+  | 'Industries & Commerce'
+  | 'Animal & Sheep Husbandry'
+  | 'Social Welfare'
+  | 'Transport';
 
 export const Notif13MockHub: React.FC<Notif13MockHubProps> = ({
   savedResults,
@@ -94,6 +99,7 @@ export const Notif13MockHub: React.FC<Notif13MockHubProps> = ({
             [
               { id: 'all', label: `All Posts (${NOTIF_13_EXAMS.length})` },
               { id: 'Industries & Commerce', label: 'Industries & Commerce (1)' },
+              { id: 'Animal & Sheep Husbandry', label: 'Animal & Sheep Husbandry (1)' },
               { id: 'Social Welfare', label: 'Social Welfare (1)' },
               { id: 'Transport', label: 'Transport Department (6)' },
             ] as const
@@ -106,8 +112,8 @@ export const Notif13MockHub: React.FC<Notif13MockHubProps> = ({
                 onClick={() => setDeptFilter(tab.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold border transition-colors cursor-pointer ${
                   isActive
-                    ? 'bg-[#1D4ED8] text-white border-[#1D4ED8]'
-                    : 'bg-[#FFFFFF] text-[#475569] border-[#E2E8F0] hover:text-[#0F172A] hover:border-[#CBD5E1]'
+                    ? 'bg-[#0F172A] text-white border-[#0F172A]'
+                    : 'bg-[#FFFFFF] text-[#334155] border-[#E2E8F0] hover:text-[#0F172A] hover:border-[#CBD5E1]'
                 }`}
               >
                 {tab.label}
@@ -144,6 +150,11 @@ export const Notif13MockHub: React.FC<Notif13MockHubProps> = ({
                   <h3 className="text-base font-bold text-[#0F172A] leading-snug m-0">
                     {exam.postTitle}
                   </h3>
+                  {exam.statusNote && (
+                    <p className="text-[11px] font-mono text-[#059669] font-medium m-0">
+                      ● {exam.statusNote}
+                    </p>
+                  )}
                   <p className="text-xs text-[#475569] leading-relaxed m-0">{exam.summary}</p>
                 </div>
 

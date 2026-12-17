@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { ArrowLeft, Maximize2, Minimize2 } from 'lucide-react';
 import { CategoryId, Flashcard, StudyMode, UserStats, ActiveMockConfig } from './types';
 import { getAllCards, loadCardsForCategory, loadUserStats } from './utils/storage';
 import { deduplicateFlashcards } from './data/initialDecks';
@@ -8,6 +9,10 @@ import {
 } from './utils/seo';
 import { getPageContentConfig } from './data/contentConfig';
 import { Layout } from './components/Layout';
+import { HeroNordic } from './components/HeroNordic';
+import { SyllabusGridSection } from './components/SyllabusGridSection';
+import { TelegramDropBand } from './components/TelegramDropBand';
+import { PracticeModal } from './components/PracticeModal';
 import { QuizCard } from './components/QuizCard';
 import { ContentSection } from './components/ContentSection';
 import { StudyFlipMode } from './components/StudyFlipMode';
@@ -34,17 +39,29 @@ export default function App() {
   );
   const [activeSubTopic, setActiveSubTopic] = useState<string | undefined>(initialRoute.subTopic);
   const [activeMockConfig, setActiveMockConfig] = useState<ActiveMockConfig | null>(null);
+  const [isFocusMode, setIsFocusMode] = useState<boolean>(false);
   const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false);
   const [isContactModalOpen, setIsContactModalOpen] = useState(false);
 
-  // Load full question bank so Hero, Subject dropdown, and Sub-Topic dropdown stay dynamically synced
+  const [practiceModalState, setPracticeModalState] = useState<{
+    isOpen: boolean;
+    subjectLabel: string;
+    subSectionLabel: string;
+    sourcePool: Flashcard[];
+  }>({
+    isOpen: false,
+    subjectLabel: '',
+    subSectionLabel: '',
+    sourcePool: [],
+  });
+
+  // Load full question bank so Hero, Syllabus Matrix, and QuizCard stay dynamically synced
   useEffect(() => {
     let cancelled = false;
 
     async function loadActiveQuestions() {
       const updated = await loadCardsForCategory(selectedCategory);
       if (!cancelled) setCards(updated);
-      // Also ensure full bank is cached in background when landing on a specific category
       if (selectedCategory !== 'all') {
         const fullBank = await loadCardsForCategory('all');
         if (!cancelled) setCards(fullBank);
@@ -58,10 +75,9 @@ export default function App() {
     };
   }, [selectedCategory, currentMode]);
 
-  // Dynamically calculated unique question count across the loaded bank
-  const totalUniqueMcqs = useMemo(() => deduplicateFlashcards(cards).length, [cards]);
+  const allUniqueCards = useMemo(() => deduplicateFlashcards(cards), [cards]);
+  const totalUniqueMcqs = allUniqueCards.length;
 
-  // Listen for browser back/forward navigation (popstate)
   useEffect(() => {
     const handlePopState = () => {
       const nextRoute = resolveRouteFromLocation(window.location.pathname, window.location.search);
@@ -74,7 +90,6 @@ export default function App() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Synchronize clean URL, <title>, <meta name="description">, <meta name="keywords">, OG tags, and <link rel="canonical">
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const seo = getCanonicalSEO(currentMode, selectedCategory, programmaticSlug);
@@ -160,14 +175,39 @@ export default function App() {
     setActiveSubTopic(undefined);
     setActiveMockConfig({ type: 'notif13' });
     setCurrentMode('mock');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenFullMock = () => {
+    setProgrammaticSlug(null);
+    setActiveSubTopic(undefined);
+    setActiveMockConfig(null);
+    setCurrentMode('mock');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleOpenPracticeModal = (
+    subjectLabel: string,
+    subSectionLabel: string,
+    sourcePool: Flashcard[]
+  ) => {
+    setPracticeModalState({
+      isOpen: true,
+      subjectLabel,
+      subSectionLabel,
+      sourcePool: sourcePool.length > 0 ? sourcePool : allUniqueCards,
+    });
   };
 
   const currentSEO = getCanonicalSEO(currentMode, selectedCategory, programmaticSlug);
   const contentConfig = getPageContentConfig(currentSEO.path);
+  const isHomeRoute = currentMode === 'quiz' && selectedCategory === 'all' && !programmaticSlug;
 
   return (
     <Layout
       currentMode={currentMode}
+      isFocusMode={isFocusMode}
+      onToggleFocusMode={() => setIsFocusMode((prev) => !prev)}
       onSelectMode={(mode) => {
         setProgrammaticSlug(null);
         setActiveSubTopic(undefined);
@@ -179,73 +219,89 @@ export default function App() {
       onOpenPrivacy={() => setIsPrivacyModalOpen(true)}
       onOpenContact={() => setIsContactModalOpen(true)}
     >
-      {/* Compact Editorial Hero — keeps Subject/Sub-Topic filters & Question 1 above the fold */}
-      <section className="container-layout mb-5 pb-4 border-b border-[#E2E8F0]">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
-          <div className="space-y-1.5 max-w-2xl">
-            <h1 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] leading-tight tracking-tight m-0">
-              {currentSEO.h1}
-            </h1>
-            <p className="text-sm text-[#475569] leading-relaxed m-0">
-              {currentSEO.path === '/' && totalUniqueMcqs > 500
-                ? `Practice ${totalUniqueMcqs.toLocaleString()} verified JKSSB MCQs, 120-question CBT mocks with −0.25 negative marking, and J&K Current Affairs — 100% free.`
-                : currentSEO.description}
-            </p>
-          </div>
+      {/* Nordic Editorial Homepage Hero & 10-Subject Directory on '/' */}
+      {isHomeRoute && !isFocusMode && (
+        <>
+          <HeroNordic
+            totalUniqueMcqs={totalUniqueMcqs}
+            previewPool={allUniqueCards}
+            onStartFullMock={handleOpenFullMock}
+            onExploreSubjects={() => {
+              document.getElementById('syllabus-directory')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            onOpenPracticeModal={handleOpenPracticeModal}
+          />
+          <SyllabusGridSection
+            allCards={allUniqueCards}
+            onPracticeSubSection={handleOpenPracticeModal}
+          />
+        </>
+      )}
 
-          {currentMode !== 'photo_resizer' && (
-            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+      {/* Compact Page Header for specific topic routes / secondary modes */}
+      {!isHomeRoute && !isFocusMode && (
+        <section className="container-layout pt-6 mb-5 pb-4 border-b border-[#E2E8F0]">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div className="space-y-1.5 max-w-2xl">
               <a
-                href="/jkssb-faa-mock-test"
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (currentMode === 'mock') {
-                    document.getElementById('quiz-container')?.scrollIntoView({ behavior: 'smooth' });
-                  } else {
-                    setProgrammaticSlug(null);
-                    setActiveSubTopic(undefined);
-                    setActiveMockConfig(null);
-                    setCurrentMode('mock');
-                  }
-                }}
-                className="btn-primary whitespace-nowrap"
+                href="/"
+                onClick={(e) => handleTopicLinkClick(e, 'all')}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F172A] hover:underline no-underline mb-0.5"
               >
-                Start Free Mock Test
+                <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Back to Flashmind Pro Home</span>
               </a>
-              <a
-                href="/jkssb-faa-mock-test"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleOpenNotif13Mocks();
-                }}
-                className="btn-ghost whitespace-nowrap"
-              >
-                Notif. 13/2025 &amp; 2026 Mocks
-              </a>
-              <a
-                href="#syllabus-section"
-                onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById('syllabus-section')?.scrollIntoView({ behavior: 'smooth' });
-                }}
-                className="btn-ghost whitespace-nowrap"
-              >
-                View Syllabus
-              </a>
+              <h1 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] leading-tight tracking-tight m-0">
+                {currentSEO.h1}
+              </h1>
+              <p className="text-sm text-[#334155] leading-relaxed m-0">
+                {currentSEO.description}
+              </p>
             </div>
-          )}
-        </div>
-      </section>
+
+            {currentMode !== 'photo_resizer' && (
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setIsFocusMode((prev) => !prev)}
+                  className="btn-ghost text-xs py-2 px-3"
+                >
+                  {isFocusMode ? (
+                    <>
+                      <Minimize2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Exit Focus</span>
+                    </>
+                  ) : (
+                    <>
+                      <Maximize2 className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>Focus Mode</span>
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* Primary Interactive Workspace (Quiz / Mock / Current Affairs / Tools) */}
       <section
         id="quiz-container"
         aria-labelledby="quiz-heading"
-        className="container-layout mb-12"
+        className={`container-layout ${isHomeRoute ? 'py-10' : 'pb-10'}`}
       >
-        <h2 id="quiz-heading" className="sr-only">
-          Interactive Practice Questions
-        </h2>
+        {isHomeRoute && !isFocusMode ? (
+          <div className="mb-5 space-y-1">
+            <p className="font-mono text-xs text-[#64748B] m-0">FULL INTERACTIVE PRACTICE DESK</p>
+            <h2 id="quiz-heading" className="text-2xl font-bold text-[#0F172A] tracking-tight m-0">
+              JKSSB Subject &amp; Sub-Topic Quiz Simulator
+            </h2>
+          </div>
+        ) : (
+          <h2 id="quiz-heading" className="sr-only">
+            Interactive Practice Workspace
+          </h2>
+        )}
 
         {currentMode === 'quiz' && (
           <QuizCard
@@ -260,6 +316,8 @@ export default function App() {
             }}
             initialSubTopic={activeSubTopic}
             pdfDownloadUrl={contentConfig.leadMagnet.pdfUrl}
+            isFocusMode={isFocusMode}
+            onToggleFocusMode={() => setIsFocusMode((prev) => !prev)}
           />
         )}
 
@@ -291,8 +349,12 @@ export default function App() {
             onNavigateToMock={() => {
               setActiveMockConfig(null);
               setCurrentMode('mock');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            onNavigateToQuiz={() => setCurrentMode('quiz')}
+            onNavigateToQuiz={() => {
+              setCurrentMode('quiz');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
           />
         )}
 
@@ -310,16 +372,31 @@ export default function App() {
         )}
       </section>
 
-      {/* Crawlable Editorial SEO Section (Exam Pattern, Subjects, 6 Collapsible FAQs) */}
-      <ContentSection
-        currentMode={currentMode}
-        selectedCategory={selectedCategory}
-        currentSEO={currentSEO}
-        totalUniqueMcqs={totalUniqueMcqs}
-        onTopicLinkClick={handleTopicLinkClick}
-        onMockLinkClick={handleMockLinkClick}
-        onModeLinkClick={handleModeLinkClick}
-        onProgrammaticLinkClick={handleProgrammaticLinkClick}
+      {/* Nightly Telegram Quiz Drop Band (@FlashMindQuizBot -> @flshmnd) */}
+      {isHomeRoute && !isFocusMode && <TelegramDropBand />}
+
+      {/* Crawlable Editorial SEO Section (Exam Pattern, Subjects, FAQs, Solved Samples) */}
+      {!isFocusMode && (
+        <ContentSection
+          currentMode={currentMode}
+          selectedCategory={selectedCategory}
+          currentSEO={currentSEO}
+          totalUniqueMcqs={totalUniqueMcqs}
+          onTopicLinkClick={handleTopicLinkClick}
+          onMockLinkClick={handleMockLinkClick}
+          onModeLinkClick={handleModeLinkClick}
+          onProgrammaticLinkClick={handleProgrammaticLinkClick}
+        />
+      )}
+
+      {/* Interactive Shuffled Practice Modal */}
+      <PracticeModal
+        isOpen={practiceModalState.isOpen}
+        subjectLabel={practiceModalState.subjectLabel}
+        subSectionLabel={practiceModalState.subSectionLabel}
+        sourcePool={practiceModalState.sourcePool}
+        onClose={() => setPracticeModalState((prev) => ({ ...prev, isOpen: false }))}
+        onOpenFullCbtMock={handleOpenFullMock}
       />
 
       {/* Privacy & Contact Modals */}

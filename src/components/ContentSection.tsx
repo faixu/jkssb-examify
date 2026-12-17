@@ -85,8 +85,8 @@ const CORE_JKSSB_2026_FAQS: Array<{ q: string; a: string }> = [
     a: 'In standard 120-mark JKSSB objective examinations, each correct answer awards +1.00 mark, each wrong response deducts 0.25 mark (1/4th penalty), and unattempted questions carry 0 marks. Net Score = (Correct × 1.00) − (Wrong × 0.25). You can also test JKPSI (+2.00 / −0.50) scenarios using our built-in Cutoff Calculator.',
   },
   {
-    q: 'Which exams are covered under JKSSB Notification No. 13 of 2025 & 2026 Mocks?',
-    a: 'FlashMind includes syllabus-mapped CBT mock tests for all 8 Annexures (A through H) of JKSSB Advertisement Notification No. 13 of 2025: Assistant Handicraft Training Officer (AHTO), Supervisor (Mission Poshan), Motor Vehicle Traffic Assistant (MVTA), Fitter, Greaser Washer, Mechanic, Stores Officer, and Upholster, alongside FAA, JKPSI, Patwari, and Junior Assistant mocks.',
+    q: 'Which exams are covered under JKSSB Notification No. 13 of 2025 & Stock Assistant Mocks?',
+    a: 'Flashmind Pro includes full 120-question CBT/OMR mock tests for all Notification 13/2025 Annexures (A–H) including Assistant Handloom/Handicrafts Training Officer (AHTO — official syllabus issued, tentative exam date on upcoming JKSSB calendar, 30M Computers, 24M J&K GK, 24M English, 24M Reasoning incl. Non-Verbal, 18M Quant), Supervisor, MVTA, Fitter, Greaser Washer, Mechanic, Stores Officer, Upholster, and the dedicated Stock Assistant (Animal & Sheep Husbandry / Fisheries — 50M GA & Science, 30M English, 20M Math, 20M Reasoning) mock test.',
   },
   {
     q: 'What are the official JKSSB Photograph and Signature upload size guidelines?',
@@ -446,11 +446,11 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                   }
                 }}
-                className="group rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#1D4ED8] p-4 flex flex-col justify-between gap-3 transition no-underline"
+                className="group rounded-xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#0F172A] p-4 flex flex-col justify-between gap-3 transition no-underline"
               >
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-sm font-bold text-[#0F172A] group-hover:text-[#1D4ED8] transition-colors">
+                    <h3 className="text-sm font-bold text-[#0F172A] group-hover:text-[#0F172A] transition-colors">
                       {subj.title}
                     </h3>
                   </div>
@@ -460,7 +460,7 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
                 </div>
                 <div className="pt-2 border-t border-[#E2E8F0] flex items-center justify-between text-xs">
                   <span className="font-mono text-[#475569] tabular-nums">{subj.weightage}</span>
-                  <span className="font-semibold text-[#1D4ED8] group-hover:underline">
+                  <span className="font-semibold text-[#0F172A] group-hover:underline">
                     Practice MCQs →
                   </span>
                 </div>
@@ -503,7 +503,7 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
             </p>
           </div>
           <div className="space-y-3">
-            {contentConfig.sampleQuestions.map((sq, idx) => (
+            {contentConfig.sampleQuestions.slice(0, 3).map((sq, idx) => (
               <div key={idx} className="ui-card space-y-3">
                 <h3 className="text-sm font-semibold text-[#0F172A] leading-relaxed">
                   Q{idx + 1}. {sq.question}
@@ -532,13 +532,62 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
                   })}
                 </ol>
                 <details className="pt-2 border-t border-[#E2E8F0] text-xs text-[#475569]" open={idx < 2}>
-                  <summary className="cursor-pointer font-semibold text-[#1D4ED8] hover:underline">
+                  <summary className="cursor-pointer font-semibold text-[#0F172A] hover:underline">
                     View Explanation (Answer: {sq.answer})
                   </summary>
                   <p className="mt-2 leading-relaxed text-[#0F172A]">{sq.explanation}</p>
                 </details>
               </div>
             ))}
+
+            {contentConfig.sampleQuestions.length > 3 && (
+              <details className="faq-item">
+                <summary>
+                  Show Remaining {contentConfig.sampleQuestions.length - 3} Solved Sample Questions (Q4–Q{contentConfig.sampleQuestions.length})
+                </summary>
+                <div className="mt-4 space-y-3">
+                  {contentConfig.sampleQuestions.slice(3).map((sq, offsetIdx) => {
+                    const idx = offsetIdx + 3;
+                    return (
+                      <div key={idx} className="ui-card space-y-3">
+                        <h3 className="text-sm font-semibold text-[#0F172A] leading-relaxed">
+                          Q{idx + 1}. {sq.question}
+                        </h3>
+                        <ol className="space-y-1.5 text-sm list-none p-0 m-0">
+                          {sq.options.map((opt, oIdx) => {
+                            const isAnswer = opt === sq.answer;
+                            return (
+                              <li
+                                key={oIdx}
+                                className={`px-3 py-2 rounded-lg border text-xs ${
+                                  isAnswer
+                                    ? 'border-[#15803D] bg-[#F0FDF4] text-[#14532D] font-semibold'
+                                    : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569]'
+                                }`}
+                              >
+                                <span className="font-mono mr-2">{String.fromCharCode(65 + oIdx)}.</span>
+                                {opt}
+                                {isAnswer && (
+                                  <span className="ml-2 text-[11px] font-semibold text-[#15803D]">
+                                    (Correct)
+                                  </span>
+                                )}
+                              </li>
+                            );
+                          })}
+                        </ol>
+                        <details className="pt-2 border-t border-[#E2E8F0] text-xs text-[#475569]">
+                          <summary className="cursor-pointer font-semibold text-[#0F172A] hover:underline">
+                            View Explanation (Answer: {sq.answer})
+                          </summary>
+                          <p className="mt-2 leading-relaxed text-[#0F172A]">{sq.explanation}</p>
+                        </details>
+                      </div>
+                    );
+                  })}
+                </div>
+              </details>
+            )}
           </div>
         </section>
 
@@ -594,7 +643,9 @@ export const ContentSection: React.FC<ContentSectionProps> = ({
               <div key={idx} className="ui-card space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-sm font-semibold text-[#0F172A]">{sw.subject}</h3>
-                  <span className="ui-badge ui-badge-accent font-mono tabular-nums">{sw.marks}</span>
+                  <span className="text-xs font-semibold text-[#0F172A] font-mono tabular-nums">
+                    {sw.marks}
+                  </span>
                 </div>
                 <p className="text-xs text-[#475569] leading-relaxed m-0">{sw.highYieldTopics}</p>
               </div>

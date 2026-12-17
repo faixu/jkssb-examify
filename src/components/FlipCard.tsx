@@ -61,13 +61,10 @@ export const FlipCard: React.FC<FlipCardProps> = ({
         {/* ================= FRONT SIDE ================= */}
         <div className="absolute inset-0 w-full h-full backface-hidden rounded-2xl bg-[#FFFFFF] border border-[#E2E8F0] hover:border-[#CBD5E1] p-5 sm:p-8 flex flex-col justify-between shadow-sm transition-colors">
           <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-4">
-            <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">
-                {category.name}
-              </span>
-              <span className="text-xs font-medium text-[#475569] capitalize px-2 py-0.5 rounded-md bg-[#F8FAFC] border border-[#E2E8F0]">
-                {card.difficulty}
-              </span>
+            <div className="flex items-center gap-2 text-xs">
+              <span className="font-semibold text-[#1D4ED8]">{category.name}</span>
+              <span className="text-[#CBD5E1]">·</span>
+              <span className="font-medium text-[#475569] capitalize">{card.difficulty}</span>
             </div>
 
             <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
@@ -146,12 +143,13 @@ export const FlipCard: React.FC<FlipCardProps> = ({
         {/* ================= BACK SIDE ================= */}
         <div className="absolute inset-0 w-full h-full backface-hidden rotate-y-180 rounded-2xl bg-[#F8FAFC] border border-[#BFDBFE] p-5 sm:p-8 flex flex-col justify-between shadow-sm">
           <div className="flex items-center justify-between gap-2 border-b border-[#E2E8F0] pb-4">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-semibold bg-[#F0FDF4] text-[#15803D] border border-[#BBF7D0]">
-                <CheckCircle className="w-3.5 h-3.5" />
+            <div className="flex items-center gap-2 text-xs">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#15803D]">
+                <CheckCircle className="w-3.5 h-3.5" aria-hidden="true" />
                 Correct Answer
               </span>
-              <span className="text-xs text-[#475569] font-medium">{category.name}</span>
+              <span className="text-[#CBD5E1]">·</span>
+              <span className="text-[#475569] font-medium">{category.name}</span>
             </div>
 
             <div className="flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>

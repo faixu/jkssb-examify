@@ -80,7 +80,7 @@ export interface ActiveMockConfig {
   type: 'full' | 'section' | 'notif13';
   testNumber?: number; // 1 to 10 for full syllabus tests
   sectionId?: CategoryId | 'all';
-  annexure?: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H';
+  annexure?: 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'SA';
   autoStart?: boolean;
 }
 
